@@ -160,3 +160,38 @@ Células seção × grupo da etapa 09 (estimativa principal I1): N [O]; c1 e c2 
 ### Avaliação do revisor
 - **1ª avaliação: 5,0 (falha grave)** — c1/c2 somados por seção chamados de observados. Corrigido; bisseção do lado admissível; sensibilidade por recorte; variante por idade.
 - **2ª avaliação: 9,4 — aprovada.** Ajustes finais aplicados: contagem de testes, dicionário dos artefatos, tolerâncias, redação do intervalo e pendência das 11 colunas.
+
+---
+
+## 12 · Perfil eleitoral e índices de exposição
+
+**Notebook:** `12_exposicao.ipynb` · **Código:** `scripts/exposicao12.py` · **Testes:** `scripts/testes_12_sinteticos.py` (8) · **Relatório:** `relatorios/exposicao/exposicao.md`
+
+### Pergunta
+Em que tipo de seção estavam os votos de cada opção, em cada turno, e os ganhos e perdas entre turnos? **[I] Associação contextual — não é como cada grupo votou (falácia ecológica).**
+
+### Dados
+Votos por seção instalada (destino, [O]); perfil por seção (origem): cadastral [O] e de quem compareceu [E, etapa 09 I1; sensibilidade com I3]. Universo: 498.818 seções com cadastro próprio; 389 seções especiais sem cadastro ficam fora (52.985 votos em Lula + Flávio no 2º turno, 0,04%).
+
+### Método
+- `E_v = Σ_i (V_ci/V_c)·p_ik` (exposição dos votos ao perfil) e `E_p = Σ_i (F_ik/F_k)·(V_ci/D_i)` (exposição do perfil à votação), com denominadores explícitos: cadastro — `p = N_ik/N_i`, `D` = aptos oficiais; comparecimento — `p = C_ik/C_i`, `D` = comparecimento oficial (abstenção usa o perfil de quem se absteve).
+- Ganhos/perdas: pesos `max(V2 − V1, 0)` / `max(V1 − V2, 0)`; indefinido se a soma for zero.
+- Decomposição simétrica exata `E2 − E1` = pesos eleitorais + composição; no cadastro, composição = 0 por construção.
+- Opções: Lula e Flávio (1º, 2º, ganhos, perdas), outros candidatos (1º), branco/nulo e abstenção (1º e 2º). Raça/cor não usada.
+
+### Conferências
+Testes 8/8 (exemplo manual, assimetria, ausência de associação, indefinido, decomposição exata, casos-limite). Perfil: categorias somam o total da seção (1.995.272 seção-variável); exposições somam 100% por variável e opção (desvio máximo 0,004 p.p.); decomposição exata em 28 casos. Sensibilidade I1 × I3: no máximo 0,008 p.p.
+
+**Erro encontrado e corrigido na execução:** a primeira versão dividia pelos votos só das seções que tinham a categoria (em vez de todas), o que inflava categorias raras (ex.: idade "sem informação" aparecia com 0,3% em vez de 0,0%). Corrigido e coberto pela conferência de soma 100%.
+
+### Resultados principais [I] (perfil cadastral, salvo indicação)
+- **Escolaridade:** votos de Lula no 1º turno em seções com 33,4% sem fundamental completo e 10,1% com superior (cadastro do país: 30,7% e 11,4%); Flávio, 28,5% e 12,5%. **Ganhos:** de Lula, 30,1% e 10,9%; de Flávio, 26,5% e 14,5% — os ganhos de Flávio vieram de seções mais escolarizadas que sua base; os de Lula, de seções próximas à média.
+- **Idade:** os ganhos de Flávio concentram-se em seções mais velhas (70+: 11,9%; 60–69: 13,7%; cadastro 10,9% e 12,7%). As **perdas** dos dois (votos que caíram) estão em seções mais jovens (16–24: 21,9% Lula, 18,5% Flávio; cadastro 12,1%).
+- **Gênero:** diferenças pequenas (ganhos de Lula 53,2% feminino; cadastro 52,8%).
+- **Decomposição (comparecimento):** a variação da exposição dos votos a 70+ entre turnos (+0,86 p.p. Lula; +0,83 Flávio) vem quase toda da **mudança da composição de quem compareceu** (+0,87 e +0,76), não da redistribuição dos votos entre seções (−0,00 e +0,06) — coerente com o aumento do comparecimento de 70+ (etapa 09).
+
+### Limites
+Associação contextual; votos no destino × perfil na origem; perfil de comparecimento estimado (limites largos por seção, etapa 09 §5b); perdas são volumes pequenos e concentrados.
+
+### Avaliação do revisor
+_(após a avaliação)_

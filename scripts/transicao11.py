@@ -109,25 +109,28 @@ def ajustar_lp_conjunto(blocos, lim_saida=None, metodo="highs-ipm"):
     A_P = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nE, nP))
     A_res = hstack([A_P, -identity(nE), identity(nE)]).tocsr()
     # linhas somam 1 e totais de coluna exatos, por bloco
+    # restrições de total normalizadas pela soma do bloco (escala ~1, para o método de pontos interiores)
     extra_r, extra_c, extra_v, extra_b = [], [], [], []
     rr = 0
     for k, (_, _, _, _, Xtot, Ytot) in enumerate(blocos):
+        sx = float(np.sum(Xtot))
         for i in range(10):
             extra_r += [rr] * 5; extra_c += [50 * k + i * 5 + j for j in range(5)]; extra_v += [1.0] * 5; extra_b.append(1.0); rr += 1
         for j in range(5):
-            extra_r += [rr] * 10; extra_c += [50 * k + i * 5 + j for i in range(10)]; extra_v += list(Xtot); extra_b.append(Ytot[j]); rr += 1
+            extra_r += [rr] * 10; extra_c += [50 * k + i * 5 + j for i in range(10)]; extra_v += list(np.asarray(Xtot) / sx); extra_b.append(Ytot[j] / sx); rr += 1
     A_ex = coo_matrix((extra_v, (extra_r, extra_c)), shape=(rr, nP + 2 * nE))
     A_eq = vstack([A_res, A_ex]).tocsr()
     b_eq = np.r_[np.concatenate(b_eq), extra_b]
     A_ub = b_ub = None
     if lim_saida is not None:
+        esc = float(sum(np.sum(b[4]) for b in blocos))
         v = np.zeros(nP + 2 * nE)
         for k, (_, _, _, _, Xtot, _) in enumerate(blocos):
             for i in range(10):
                 if i != I_ABS:
-                    v[50 * k + i * 5 + J_ABS] = Xtot[i]
+                    v[50 * k + i * 5 + J_ABS] = Xtot[i] / esc
         A_ub = csr_matrix(np.vstack([-v, v]))
-        b_ub = np.array([-lim_saida[0], lim_saida[1]])
+        b_ub = np.array([-lim_saida[0] / esc, lim_saida[1] / esc])
     c = np.r_[np.zeros(nP), np.ones(2 * nE)]
     r = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method=metodo)
     if r.status != 0:
