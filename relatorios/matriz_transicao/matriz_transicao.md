@@ -1,6 +1,6 @@
 # 11 · Matriz de transição de votos
 
-Gerado em 02/12/2026 03:25 pelo notebook `11_matriz_transicao.ipynb` · seções instaladas nos dois turnos (destino)
+Gerado em 02/12/2026 03:40 pelo notebook `11_matriz_transicao.ipynb` · seções instaladas nos dois turnos (destino)
 
 ## Testes sintéticos (§0)
 
@@ -20,43 +20,53 @@ Gerado em 02/12/2026 03:25 pelo notebook `11_matriz_transicao.ipynb` · seções
 | Modelo | **Erro fora do ajuste** | Flávio | Lula | Branco | Nulo | Abstenção |
 |---|---:|---:|---:|---:|---:|---:|
 | B0 · regra proporcional | **3,508%** | 0,870 | 1,068 | 0,235 | 0,363 | 0,971 |
-| M1 · LP nacional | **3,233%** | 0,830 | 0,907 | 0,206 | 0,313 | 0,976 |
-| M2 · LP por região | **3,040%** | 0,775 | 0,851 | 0,204 | 0,304 | 0,906 |
-| M3 · LP por UF | **2,956%** | 0,760 | 0,836 | 0,203 | 0,284 | 0,872 |
+| M1 · LP nacional | **3,209%** | 0,821 | 0,899 | 0,206 | 0,313 | 0,971 |
+| M2 · LP por região | **3,049%** | 0,778 | 0,854 | 0,204 | 0,305 | 0,908 |
+| M3 · LP por UF | **2,978%** | 0,766 | 0,844 | 0,205 | 0,286 | 0,878 |
+
+**Por parte** (só dados do treino entram no ajuste de cada parte; nenhum limite externo na validação)
+
+| Parte testada | Seções de treino | Seções de teste | Aptos do 2º turno no treino (margem usada) | Erro B0 | Erro M1 | Erro M2 | Erro M3 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 405.992 | 93.215 | 129.246.241 | 3,514% | 3,186% | 3,013% | 2,980% |
+| 1 | 387.208 | 111.999 | 122.613.671 | 3,459% | 3,208% | 3,109% | 3,083% |
+| 2 | 403.253 | 95.954 | 128.498.528 | 3,447% | 3,180% | 3,026% | 2,893% |
+| 3 | 385.902 | 113.305 | 122.446.326 | 3,513% | 3,170% | 2,986% | 2,945% |
+| 4 | 414.473 | 84.734 | 132.175.550 | 3,633% | 3,325% | 3,117% | 2,973% |
 
 ## Simulação com fluxos conhecidos (§3)
 
 | Modelo | Erro nos fluxos nacionais (simulação) | Abstenção→Lula | Abstenção→Flávio | Cury→Lula | Cury→Flávio | Renan→Flávio | Caiado→Flávio | Flávio→Lula | Lula→Flávio | Lula→Abstenção | Flávio→Abstenção |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Verdade** |  | 2.506.544 | 175.205 | 1.873.937 | 748.203 | 1.257.818 | 1.430.212 | 1.248 | 3.141 | 1.468 | 198.414 |
-| B0 · regra proporcional | 4,386% | 2.058.497 | 749.479 | 2.528.106 | 920.459 | 714.209 | 695.343 | 0 | 0 | 0 | 0 |
-| M1 · LP nacional | 0,603% | 2.539.201 | 95.583 | 1.934.346 | 716.470 | 1.285.317 | 1.481.401 | 0 | 0 | 0 | 0 |
-| M2 · LP por região | 0,462% | 2.477.926 | 146.692 | 1.919.734 | 719.334 | 1.286.504 | 1.474.681 | 8.390 | 857 | 28.713 | 7.215 |
-| M3 · LP por UF | 0,512% | 2.666.282 | 187.207 | 1.853.530 | 737.819 | 1.276.148 | 1.476.637 | 93.444 | 11.363 | 37.290 | 34.133 |
+| **Verdade** |  | 2.386.778 | 132.190 | 1.912.381 | 647.279 | 1.471.098 | 1.256.673 | 630 | 1.488 | 1.540 | 76.978 |
+| B0 · regra proporcional | 4,561% | 2.264.241 | 818.758 | 2.532.724 | 915.842 | 710.626 | 691.855 | 0 | 0 | 0 | 0 |
+| M1 · LP nacional | 0,739% | 2.803.128 | 19.524 | 1.870.370 | 665.513 | 1.490.476 | 1.290.045 | 54.815 | 0 | 0 | 0 |
+| M2 · LP por região | 0,647% | 2.700.203 | 80.848 | 1.921.989 | 651.826 | 1.509.085 | 1.290.689 | 16.634 | 15.646 | 30.387 | 20.848 |
+| M3 · LP por UF | 0,817% | 2.706.946 | 166.575 | 1.883.921 | 663.463 | 1.446.374 | 1.279.353 | 119.190 | 18.917 | 64.221 | 38.689 |
 
 ## Seleção (§4)
 
 | Modelo | Erro fora do ajuste | Melhor que B0? | Erro nos fluxos simulados | Melhor que B0? | Selecionado |
 |---|---:|---:|---:|---:|---:|
-| B0 · regra proporcional | 3,508% | — | 4,386% | — |  |
-| M1 · LP nacional | 3,233% | sim | 0,603% | sim |  |
-| M2 · LP por região | 3,040% | sim | 0,462% | sim |  |
-| M3 · LP por UF | 2,956% | sim | 0,512% | sim | **sim** |
+| B0 · regra proporcional | 3,508% | — | 4,561% | — |  |
+| M1 · LP nacional | 3,209% | sim | 0,739% | sim |  |
+| M2 · LP por região | 3,049% | sim | 0,647% | sim |  |
+| M3 · LP por UF | 2,978% | sim | 0,817% | sim | **sim** |
 
 ## Fluxos nacionais estimados — M3 · LP por UF (§5)
 
 | 1º turno → 2º turno | Flávio | Lula | Branco | Nulo | Abstenção | Total 1º turno |
 |---|---:|---:|---:|---:|---:|---:|
-| Flávio | 55.380.070 | 113.376 | 69.095 | 104.348 | 437.520 | 56.104.409 |
-| Lula | 0 | 53.292.455 | 7.309 | 87.595 | 491.810 | 53.879.169 |
-| Cury | 894.992 | 1.766.799 | 239.628 | 297.813 | 249.334 | 3.448.566 |
-| Renan | 820.584 | 1.084.580 | 141.392 | 340.879 | 288.398 | 2.675.833 |
-| Caiado | 1.315.338 | 842.835 | 130.632 | 176.498 | 139.848 | 2.605.151 |
-| Zema | 264.223 | 22.067 | 2.431 | 29.869 | 7.892 | 326.482 |
-| Outros 6 | 22.308 | 211.715 | 3.914 | 17.852 | 4.858 | 260.648 |
-| Branco | 32.436 | 1.517.029 | 575.762 | 60.983 | 114.612 | 2.300.821 |
-| Nulo | 83.349 | 2.005.698 | 77.292 | 1.388.329 | 119.639 | 3.674.307 |
-| Abstenção | 1.012.740 | 3.399.677 | 183.042 | 219.139 | 28.655.095 | 33.469.693 |
+| Flávio | 55.386.999 | 108.646 | 83.682 | 93.091 | 431.992 | 56.104.409 |
+| Lula | 24 | 53.271.365 | 4.382 | 76.195 | 527.204 | 53.879.169 |
+| Cury | 970.512 | 1.854.461 | 195.643 | 267.601 | 160.348 | 3.448.566 |
+| Renan | 898.027 | 1.029.791 | 113.225 | 323.797 | 310.993 | 2.675.833 |
+| Caiado | 1.289.741 | 827.257 | 124.034 | 158.514 | 205.604 | 2.605.151 |
+| Zema | 248.879 | 18.577 | 4.827 | 41.079 | 13.120 | 326.482 |
+| Outros 6 | 26.460 | 200.158 | 7.060 | 14.782 | 12.188 | 260.648 |
+| Branco | 45.148 | 1.439.007 | 612.406 | 119.155 | 85.105 | 2.300.821 |
+| Nulo | 63.630 | 2.101.352 | 64.757 | 1.337.213 | 107.355 | 3.674.307 |
+| Abstenção | 896.621 | 3.405.619 | 220.479 | 291.879 | 28.655.095 | 33.469.693 |
 | **Total 2º turno** | **59.826.041** | **64.256.232** | **1.430.496** | **2.723.305** | **30.509.005** | 158.745.079 |
 
 ## Limites de identificação de cada fluxo (§5)
@@ -76,22 +86,26 @@ Gerado em 02/12/2026 03:25 pelo notebook `11_matriz_transicao.ipynb` · seções
 
 ## Decomposição do ganho líquido (§5)
 
-| Modelo | Candidato | do outro finalista | de outros candidatos | de brancos e nulos | de abstencionistas | para o outro finalista | para branco/nulo | para abstenção | **Ganho líquido** |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| B0 · regra proporcional | Lula | 0 | 6.857.337 | 1.340.506 | 2.178.848 | -0 | -0 | -0 | **10.376.691** |
-| B0 · regra proporcional | Flávio | 0 | 2.459.342 | 480.764 | 781.431 | -0 | -0 | -0 | **3.721.537** |
-| M3 · LP por UF | Lula | 113.376 | 3.927.997 | 3.522.727 | 3.399.677 | -0 | -94.904 | -491.810 | **10.377.063** |
-| M3 · LP por UF | Flávio | 0 | 3.317.445 | 115.785 | 1.012.740 | -113.376 | -173.443 | -437.520 | **3.721.632** |
+| Modelo | Candidato | 1º turno | Retenção | do outro finalista | de outros candidatos | de brancos e nulos | de abstencionistas | para o outro finalista | para branco/nulo | para abstenção | 2º turno | **Ganho líquido** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 · regra proporcional | Lula | 53.879.169 | 53.879.169 | 0 | 6.857.356 | 1.340.551 | 2.179.155 | -0 | -0 | -0 | 64.256.232 | **10.377.063** |
+| B0 · regra proporcional | Flávio | 56.104.409 | 56.104.409 | 0 | 2.459.323 | 480.776 | 781.533 | -0 | -0 | -0 | 59.826.041 | **3.721.632** |
+| M3 · LP por UF | Lula | 53.879.169 | 53.271.365 | 108.646 | 3.930.244 | 3.540.358 | 3.405.619 | -24 | -80.576 | -527.204 | 64.256.232 | **10.377.063** |
+| M3 · LP por UF | Flávio | 56.104.409 | 55.386.999 | 24 | 3.433.620 | 108.778 | 896.621 | -108.646 | -176.773 | -431.992 | 59.826.041 | **3.721.632** |
 
 ## Sensibilidade aos cenários de comparecimento da etapa 10 (§6)
 
+**Universos.** Os limites do 07 e os cenários do 10 contam quem votou só no 1º turno na **origem** (seção do cadastro); a matriz usa as seções do **destino**. Só os transferidos temporários podem ser contados de forma diferente: 560.236 votaram como transferidos no 1º turno e 549.184 no 2º (etapa 08). A diferença entre os dois universos no total de quem votou só no 1º turno é, portanto, de no máximo cerca de 0,56 milhão — 30% do piso e 2% do teto; o piso aplicado ao destino é uma aproximação dessa ordem.
+
 | Cenário (etapa 10) | Só 1º turno imposto | Lula: de abstencionistas | Lula: de outros candidatos | Lula: de Flávio | Lula: para abstenção | Flávio: de abstencionistas | Flávio: de outros candidatos | Flávio: de Lula | Flávio: para abstenção |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mínimo admissível | 1.853.910 | 3.387.439 | 3.944.581 | 134.850 | 516.557 | 942.717 | 3.458.211 | 0 | 480.061 |
-| Alta persistência | 6.113.746 | 5.522.213 | 3.593.707 | 91.472 | 2.065.479 | 2.342.964 | 3.098.095 | 0 | 1.575.185 |
-| Persistência intermediária | 11.600.325 | 8.334.485 | 3.534.587 | 86.224 | 4.285.764 | 4.475.939 | 2.789.276 | 0 | 3.413.419 |
-| Independência condicional | 21.338.336 | 14.776.427 | 2.670.221 | 60.500 | 9.305.605 | 6.845.306 | 2.410.676 | 0 | 5.466.312 |
-| Máximo admissível | 25.931.252 | 17.647.107 | 2.701.314 | 36.768 | 11.664.044 | 8.192.403 | 2.175.534 | 0 | 6.607.220 |
+| Mínimo admissível | 1.853.910 | 3.293.022 | 3.932.009 | 142.714 | 528.914 | 974.804 | 3.374.838 | 24 | 403.425 |
+| Alta persistência | 6.113.746 | 5.443.452 | 3.686.695 | 112.525 | 1.902.923 | 2.417.349 | 3.150.803 | 24 | 1.749.532 |
+| Persistência intermediária | 11.600.325 | 8.490.175 | 3.486.546 | 101.428 | 4.462.353 | 4.291.938 | 2.765.437 | 4.960 | 3.216.577 |
+| Independência condicional | 21.338.336 | 15.090.033 | 2.593.082 | 72.140 | 9.451.231 | 6.546.732 | 2.478.746 | 24 | 5.208.175 |
+| Máximo admissível | 25.931.252 | 17.579.018 | 2.672.427 | 46.890 | 11.696.621 | 8.362.735 | 2.245.511 | 24 | 6.837.839 |
+
+Nota do ajuste final: {'M3': 'ajuste conjunto (amostra de 2.000 seções por unidade) com a restrição nacional do 07 e os limites de identificação de cada fluxo'}
 
 ## Conferências
 
@@ -101,16 +115,27 @@ Gerado em 02/12/2026 03:25 pelo notebook `11_matriz_transicao.ipynb` · seções
 | Categorias do 2º turno somam os aptos em cada seção | §1 | 499.207 | 0 | OK |
 | Totais de Lula e Flávio iguais aos da etapa 04 | §1 | 4 | 0 | OK |
 | B0 reproduz o erro de referência da etapa 06 (3,508%, ±0,0005 p.p.) | §1 | 1 | 0 | OK |
-| Linhas da matriz de fluxos = totais do 1º turno (escala dos aptos do 2º) | §5 | 10 | 0 | OK |
-| Colunas da matriz de fluxos = totais oficiais do 2º turno (±1 eleitor) | §5 | 5 | 0 | OK |
-| Quem votou no 1º turno e se absteve no 2º dentro dos limites da etapa 07 | §5 | 1 | 0 | OK |
-| Fluxos estimados dentro dos limites de identificação (Duncan–Davis) | §5 | 50 | 1 | ATENÇÃO |
+| B0: linhas da matriz de fluxos = totais do 1º turno (escala dos aptos do 2º) | §5 | 10 | 0 | OK |
+| B0: colunas = totais oficiais do 2º turno (±1 eleitor) | §5 | 5 | 0 | OK |
+| B0: nenhum fluxo negativo | §5 | 50 | 0 | OK |
+| B0: fluxos dentro dos limites de identificação (±1 eleitor) | §5 | 50 | 9 | ATENÇÃO |
+| M3: linhas da matriz de fluxos = totais do 1º turno (escala dos aptos do 2º) | §5 | 10 | 0 | OK |
+| M3: colunas = totais oficiais do 2º turno (±1 eleitor) | §5 | 5 | 0 | OK |
+| M3: nenhum fluxo negativo | §5 | 50 | 0 | OK |
+| M3: fluxos dentro dos limites de identificação (±1 eleitor) | §5 | 50 | 0 | OK |
+| Modelo selecionado: quem votou no 1º turno e se absteve no 2º dentro dos limites da etapa 07 | §5 | 1 | 0 | OK |
+| B0 · Lula: 2º turno = retenção + entradas e 1º turno = retenção + saídas | §5 | 1 | 0 | OK |
+| B0 · Flávio: 2º turno = retenção + entradas e 1º turno = retenção + saídas | §5 | 1 | 0 | OK |
+| M3 · Lula: 2º turno = retenção + entradas e 1º turno = retenção + saídas | §5 | 1 | 0 | OK |
+| M3 · Flávio: 2º turno = retenção + entradas e 1º turno = retenção + saídas | §5 | 1 | 0 | OK |
 
 ## Limites
 
 - Os fluxos são **estimativas** sob a hipótese de que a matriz é comum dentro da unidade ajustada (país, região ou UF); a heterogeneidade dentro da unidade é absorvida no erro.
 - Bom desempenho nos totais por seção não garante fluxos corretos; por isso a simulação com fluxos conhecidos.
-- Universo do destino (resultado oficial); os limites do 07 e os cenários do 10 estão no universo da origem (diferença: cerca de 0,5 milhão de transferidos por turno).
+- Universo do destino (resultado oficial); os limites do 07 e os cenários do 10 estão no universo da origem (diferença máxima de cerca de 0,56 milhão no total de quem votou só no 1º turno).
+- Os fluxos do B0 publicados usam a regra derivada na escala dos aptos do 2º turno (colunas exatas); a previsão do B0 (3,508%) usa a regra original da etapa 06.
+- Sementes: amostras de ajuste com `numpy.random.default_rng(2026)`; simulação com semente 7.
 - O voto é secreto: nenhuma trajetória individual é observada.
 
 ## Versões
@@ -119,4 +144,4 @@ Gerado em 02/12/2026 03:25 pelo notebook `11_matriz_transicao.ipynb` · seções
 - duckdb: 2.0.1
 - numpy: 2.5.5
 - scipy: 1.18.1
-- transicao11.py (sha256): 4d7171d8c74c9db5
+- transicao11.py (sha256): 4ebcbac4c159229c

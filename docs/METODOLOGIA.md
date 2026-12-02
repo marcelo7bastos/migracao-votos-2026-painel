@@ -222,10 +222,14 @@ Associação contextual; votos no destino × perfil na origem; perfil de compare
 `dados.tratados/13_agrupamento/grupos_secoes.parquet`: chave `uf, mun, zona, secao`; `grupo_perfil` e `grupo_mudanca` (rótulos da partição de referência, semente 2026).
 
 ### Limites
-Sem componente espacial explícito (pendência) — a etapa 14 usa os grupos só como descrição; estabilidade ao bootstrap menor que entre sementes; (b) mistura efeitos de comparecimento e de voto.
+Sem componente espacial explícito (pendência) — a etapa 14 usa os grupos só como descrição; em **(b)**, estabilidade ao bootstrap (0,75) menor que entre sementes (0,92) — em (a) é o contrário (0,90 e 0,83); (b) mistura efeitos de comparecimento e de voto. A solução k = 8 de (a) é sobreposição **parcial** dos 3 grupos (o grupo 3 divide-se 46% / 53% entre os perfis 0 e 1).
+
+### Rastreabilidade e tolerâncias
+Fechamento de (b) em §1 (assert, tolerância 1e-9); composições do cadastro: contagens não negativas e soma por variável = total da seção conferidas na etapa 12 (§1, 1.995.272 seção-variável, 0 diferenças); proporções somam 1 por construção. Tabelas de estabilidade em §2; descrição, cruzamento, robustez, concordância e k = 8 em §3. Concordância por grupo = fração das seções do grupo de referência que recebem o mesmo rótulo (após alinhamento) em cada ajuste alternativo, sem ponderação; média e mínimo dos 10 ajustes.
 
 ### Avaliação do revisor
-_(após a avaliação)_
+- **1ª avaliação: 7,9 — não aprovada.** Variável redundante em (b), falta de dispersão do ARI, robustez do contraste e ponderação do cruzamento. Corrigido.
+- **2ª avaliação: 9,4 — aprovada.** Ajustes finais aplicados: rastreabilidade das tabelas, tolerâncias, ressalva do bootstrap restrita a (b), k = 8 como sobreposição parcial. Comparação seção a seção com a versão anterior de (b) não feita (pendência menor).
 
 ---
 
