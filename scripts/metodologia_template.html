@@ -69,7 +69,8 @@ footer{border-top:1px solid var(--rule);padding-block:16px 40px;color:var(--ink2
 
 <h2>Como os fluxos são estimados</h2>
 <p>Para cada estado, o modelo procura uma <strong>matriz de transição</strong>: que fração dos eleitores de cada opção do 1º turno foi para cada opção do 2º. A matriz é a mesma em todas as seções do estado e é escolhida para errar o mínimo possível os resultados reais do 2º turno, seção por seção (programação linear). Ela também tem de reproduzir exatamente os totais do 2º turno do estado e respeitar os limites garantidos acima.</p>
-<p>Região e Brasil são a soma das estimativas dos estados.</p>
+<p>A matriz é ajustada com os limites do país inteiro. Para que nenhum fluxo de um estado saia da faixa compatível com os dados <em>daquele estado</em>, cada estado recebe um pequeno ajuste final: a reconstrução mais próxima da matriz que respeita a faixa estadual e os totais oficiais. No Brasil, esse ajuste move ao todo <span id="desl"></span> eleitores entre fluxos (cerca de 0,05% do eleitorado). Região e Brasil são a soma dos estados.</p>
+<p><strong>Escala do 1º turno.</strong> Em algumas seções o número de aptos muda entre os turnos (eleitores transferidos temporariamente). O modelo usa o 1º turno de cada seção na escala dos aptos do 2º turno. Por isso, no diagrama, as barras do 1º turno podem diferir do total oficial em algumas centenas de votos (no Brasil, até 449 numa categoria); os rótulos mostram sempre o total oficial.</p>
 <h3>Como sabemos que o modelo funciona</h3>
 <div class="scroll"><table>
   <thead><tr><th>Teste</th><th>Modelo por estado</th><th>Regra proporcional simples</th></tr></thead>
@@ -119,7 +120,7 @@ const p = x => (100 * x).toLocaleString("pt-BR", {minimumFractionDigits: 2, maxi
 const t = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
 t("nSecoes", f(R.unidades.BR.secoes)); t("pis", f(R.limites07[0])); t("tet", f(R.limites07[1])); t("ent", f(R.entradas07));
 document.querySelectorAll(".pis2").forEach(e => e.textContent = f(R.limites07[0]));
-t("e1", p(R.erros.M3)); t("e0", p(R.erros.B0)); t("s1", p(R.erro_sim.M3)); t("s0", p(R.erro_sim.B0));
+t("desl", f(R.deslocamento_nacional)); t("e1", p(R.erros.M3)); t("e0", p(R.erros.B0)); t("s1", p(R.erro_sim.M3)); t("s0", p(R.erro_sim.B0));
 document.getElementById("listaHip").innerHTML = R.cenarios.map(c => {
   const li = document.createElement("li"); const b = document.createElement("strong"); b.textContent = c.nome + ": ";
   li.append(b, c.descricao + " Brasil: " + f(R.unidades.BR.fluxos[c.id].slice(0, 9).reduce((a, r) => a + r[4], 0)) + " teriam votado só no 1º turno.");

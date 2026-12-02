@@ -45,7 +45,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;line-heig
 .hip button{min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:22px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
 .hip button:hover{border-color:var(--ink2)}
 .hip button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-.hip button:focus-visible,.lk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hip button:focus-visible,.lk:focus-visible,.no:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .eixo{position:relative;height:74px;margin:14px 8px 4px}
 .eixo .linha{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--rule)}
 .eixo .pt{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--ink2)}
@@ -258,6 +258,29 @@ function montarHipoteses() {
 }
 
 // ---------- render ----------
+function gravarEndereco() {
+  const q = new URLSearchParams();
+  for (const k of ["regiao", "uf", "mun", "zona", "secao"]) if (est[k]) q.set(k, est[k]);
+  if (est.hip !== "principal") q.set("hip", est.hip);
+  const h = q.toString();
+  try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {}
+}
+async function lerEndereco() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("hip") && R.cenarios.some(c => c.id === q.get("hip"))) est.hip = q.get("hip");
+  const u = q.get("uf");
+  if (u && R.ufs[u]) {
+    est.uf = u; est.regiao = R.ufs[u].regiao; $("selRegiao").value = est.regiao; atualizarUFs(); $("selUF").value = u;
+    await atualizarMun();
+    const D = window.DADOS_UF[u];
+    const mun = D && D.m.find(x => String(x[0]) === q.get("mun"));
+    if (mun) { est.mun = String(mun[0]); $("selMun").value = est.mun; atualizarZonas();
+      const z = mun[2].find(z => String(z[0]) === q.get("zona"));
+      if (z) { est.zona = String(z[0]); $("selZona").value = est.zona; atualizarSecoes();
+        const sc = z[1].find(r => String(r[0]) === q.get("secao"));
+        if (sc) { est.secao = String(sc[0]); $("selSecao").value = est.secao; } } }
+  } else if (q.get("regiao") && R.regioes.includes(q.get("regiao"))) { est.regiao = q.get("regiao"); $("selRegiao").value = est.regiao; atualizarUFs(); }
+}
 function render(anunciar) {
   const o = observado(), U = unidade();
   if (!o) return;
@@ -269,11 +292,12 @@ function render(anunciar) {
   faixa(U);
   $("tSankey").textContent = "Fluxos estimados — " + nivelU(U);
   $("notaSankey").innerHTML = (est.mun ? `<span class="tag">atenção</span>Os fluxos são do estado inteiro, não de ${esc(o.nome)}. ` : "") +
-    `<span class="tag es">estimado</span>As barras dos dois lados são os totais oficiais de cada turno; as faixas entre elas são estimadas. Nós na ordem do 2º turno.`;
+    `<span class="tag es">estimado</span>As faixas entre os turnos são estimadas. À direita, as barras são os <strong>totais oficiais do 2º turno</strong>. À esquerda, as barras mostram o 1º turno <strong>na escala do modelo</strong> (ajustado ao número de aptos do 2º turno de cada seção); o rótulo traz o total oficial. Diferença máxima entre os dois, neste lugar: ${fmt(U.dif1_max)} votos numa categoria (passe o mouse ou o foco num nó para ver). Nós na ordem do 2º turno.`;
   desenhar();
   filme(o, U, F);
   tabela(F, U);
   $("nivel").textContent = est.mun ? "Nível: " + o.nivel + " — números oficiais." : "Nível: " + nivelU(U) + " — números oficiais e fluxos estimados.";
+  gravarEndereco();
   if (anunciar) $("anuncio").textContent = `Hipótese ${R.cenarios.find(c => c.id === est.hip).nome}: votos de Lula vindos de quem não votou no 1º turno, ${mi(F[9][1])}.`;
 }
 function cartoes(o) {
@@ -335,7 +359,7 @@ function desenhar() {
     return r + `<text x="${x}" y="${y - 2}" text-anchor="${anc}">${esc(l1)}</text><text class="v" x="${x}" y="${y + 13}" text-anchor="${anc}">${esc(l2)}</text>`;
   };
   ORD_O.forEach(i => {
-    s += `<rect class="no" data-o="${i}" x="${x0}" y="${yo[i]}" width="${nw}" height="${Math.max(totO[i] * k, 1.5)}" rx="2" fill="var(--${COR[ORI[i]]})" style="cursor:pointer"/>`;
+    s += `<rect class="no lk2" tabindex="0" role="button" aria-pressed="${est.foco === i}" aria-label="${esc(NO[ORI[i]])}: total oficial ${fmt(U.t1[i])}, na escala do modelo ${fmt(totO[i])}. Enter destaca os fluxos." data-o="${i}" x="${x0}" y="${yo[i]}" width="${nw}" height="${Math.max(totO[i] * k, 1.5)}" rx="2" fill="var(--${COR[ORI[i]]})" style="cursor:pointer"/>`;
     s += rot(NO[ORI[i]], mi(U.t1[i]), x0 - 8, lo_[i], "end", yo[i] + totO[i] * k / 2);
   });
   ORD_D.forEach(j => {
@@ -356,7 +380,17 @@ function desenhar() {
     p.addEventListener("mouseleave", () => { dica.hidden = true; });
     p.addEventListener("blur", () => { dica.hidden = true; });
   });
-  fig.querySelectorAll(".no").forEach(n => n.onclick = () => { const i = +n.dataset.o; est.foco = est.foco === i ? -1 : i; desenhar(); });
+  fig.querySelectorAll(".no").forEach(n => {
+    const i = +n.dataset.o;
+    const alterna = () => { est.foco = est.foco === i ? -1 : i; desenhar(); const nn = fig.querySelector(`.no[data-o="${i}"]`); if (nn) nn.focus(); };
+    n.onclick = alterna;
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alterna(); } });
+    const txt = `<strong>${esc(NO[ORI[i]])}</strong><br>Total oficial do 1º turno: <strong>${fmt(U.t1[i])}</strong><br>Na escala do modelo: ${fmt(totO[i])} (diferença de ${sn(totO[i] - U.t1[i])})<br>Clique ou Enter: destacar os fluxos`;
+    const mostra = (x, y) => { dica.innerHTML = txt; dica.hidden = false; dica.style.left = Math.min(x + 14, innerWidth - 330) + "px"; dica.style.top = (y + 14) + "px"; };
+    n.addEventListener("mousemove", e => mostra(e.clientX, e.clientY));
+    n.addEventListener("focus", () => { const r = n.getBoundingClientRect(); mostra(r.right, r.top); });
+    n.addEventListener("mouseleave", () => { dica.hidden = true; }); n.addEventListener("blur", () => { dica.hidden = true; });
+  });
 }
 
 // ---------- o filme ----------
@@ -384,10 +418,10 @@ function filme(o, U, F) {
   // novos eleitores e quem saiu
   const novos = F[9][0] + F[9][1] + F[9][2] + F[9][3], sairam = [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + F[i][4], 0);
   const faixaH = (f) => { const v = R.cenarios.map(cn => f(U.fluxos[cn.id])); return `${mi(Math.min(...v))} a ${mi(Math.max(...v))}`; };
-  const br = U.nivel === "pais" ? ` Para o Brasil, os dados garantem que pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º; somadas ao aumento do comparecimento, isso dá pelo menos cerca de 4,8 milhões de novos eleitores.` : "";
-  h += `<article><h3>Novos eleitores do 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.aptos1 - o.t1[9])} votaram no 1º turno e ${fmt(o.aptos2 - o.t2[4])} no 2º (${sn((o.aptos2 - o.t2[4]) - (o.aptos1 - o.t1[9]))}). O saldo não diz quantos entraram e quantos saíram.`) +
+  const br = U.nivel === "pais" ? ` Para o Brasil, os dados garantem que pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º; somadas ao aumento do comparecimento, isso dá pelo menos cerca de 4,8 milhões que só votaram no 2º turno.` : "";
+  h += `<article><h3>Quem só votou no 2º turno</h3><p class="sub2">Pessoas que não votaram no 1º turno e votaram no 2º — não são novos inscritos no cadastro.</p>` + of(`${esc(o.nome)}: ${fmt(o.aptos1 - o.t1[9])} votaram no 1º turno e ${fmt(o.aptos2 - o.t2[4])} no 2º (${sn((o.aptos2 - o.t2[4]) - (o.aptos1 - o.t1[9]))}). O saldo não diz quantos entraram e quantos saíram.`) +
     `<p><span class="tag es">estimado</span>${onde}: <strong>${fmt(novos)}</strong> pessoas votaram só no 2º turno (faixa entre as hipóteses: ${faixaH(G => G[9][0] + G[9][1] + G[9][2] + G[9][3])}).${br}</p>` +
-    linhas([["votaram em Lula", fmt(F[9][1])], ["votaram em Flávio", fmt(F[9][0])], ["votaram branco ou nulo", fmt(F[9][2] + F[9][3])], ["Total de novos eleitores", fmt(novos), true]]) +
+    linhas([["votaram em Lula", fmt(F[9][1])], ["votaram em Flávio", fmt(F[9][0])], ["votaram branco ou nulo", fmt(F[9][2] + F[9][3])], ["Total que só votou no 2º turno", fmt(novos), true]]) +
     `<p>Na direção contrária, <strong>${fmt(sairam)}</strong> votaram no 1º turno e não no 2º (faixa entre as hipóteses: ${faixaH(G => [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + G[i][4], 0))}).</p></article>`;
   h += `<article><h3>Quem não votou no 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[9])} não votaram no 1º turno e ${fmt(o.t2[4])} no 2º (${pct(o.t2[4], o.aptos2)} dos aptos).`) +
     `<p><span class="tag es">estimado</span>${onde}: dos ${fmt(U.t2[4])} que não votaram no 2º turno,</p>` +
@@ -408,7 +442,8 @@ function tabela(F, U) {
 $("rodape").innerHTML = `Dados: Tribunal Superior Eleitoral (resultados por seção, 2026). Fluxos entre turnos são estimativas de um modelo estatístico; o voto é secreto. <a href="metodologia.html">Metodologia</a>. Versão 2, gerada em ${esc(R.gerado_em)}.`;
 let rz = 0;
 const obs = new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(desenhar); });
-montarFiltros(); montarHipoteses(); render(); obs.observe($("fig"));
+montarFiltros(); montarHipoteses();
+lerEndereco().catch(() => {}).then(() => { render(); obs.observe($("fig")); document.documentElement.dataset.pronto = "1"; });
 }
 </script>
 </body>

@@ -101,3 +101,12 @@ Aprovada: sim/não
 Correções prioritárias (no máximo 3), em ordem de impacto na nota
 Conselho técnico (só se pedido no dossiê)
 ```
+
+### Painel público (v2 em diante) — acrescentado em 02/12/2026
+Os critérios gerais C1–C6 valem com esta leitura: C1 = números do painel conferem com os artefatos e entre si; C3 = o leitor distingue oficial, garantido e estimado em todos os blocos; C4 = o painel é regenerado pelo notebook 15; C6 = clareza para o público geral.
+1. Sankey com totais oficiais nas duas pontas, escala única, nós na ordem do 2º turno, fluxos marcados como estimados e faixa compatível com os dados acessível.
+2. Hipóteses de comparecimento com nomes compreensíveis, efeito visível e explicado; nenhuma hipótese apresentada como verdade.
+3. Recortes claros: fluxos só até UF; município, zona e seção só com números oficiais, e o lugar de cada número sempre identificado.
+4. Textos ("o filme") coerentes com a tabela e o Sankey; entradas e saídas separadas; nenhuma afirmação que contradiga números mostrados.
+5. Acessibilidade e responsividade: teclado, leitores de tela, contraste, modo escuro, celular sem rolagem lateral.
+6. Página de metodologia correta e compreensível; publicação no GitHub Pages viável sem expor material interno.
