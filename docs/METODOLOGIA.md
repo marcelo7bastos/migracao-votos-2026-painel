@@ -297,4 +297,5 @@ Seções instaladas nos dois turnos (destino, 499.207). [O] totais de cada turno
 Colunas = totais oficiais do 2º turno (±1), linhas iguais às do B0 e nenhum fluxo negativo para B0, M3 e os 5 cenários; B0 original com 9 fluxos fora dos limites (ATENÇÃO, registrado); B0 projetado dentro dos limites.
 
 ### Avaliação do revisor
-_(após a avaliação)_
+- **1ª avaliação: 5,0 (falha grave)** — fluxos inadmissíveis do B0 original publicados; resumo com afirmação não testada (Caiado); 0,56 mi desatualizado; diferença de escala sem explicação. Corrigido.
+- **2ª avaliação: 8,9 — aprovada.** Ajustes finais aplicados: três painéis e margens reescaladas explicadas, resíduos máximos da projeção (≤ 7,2e-7 eleitor), faixas que incluem zero descritas como "de zero a X". Pendência menor: teste sintético dedicado da projeção do B0.

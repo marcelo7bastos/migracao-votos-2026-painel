@@ -1,6 +1,6 @@
 # Relatório final — o que mudou entre o 1º e o 2º turno da eleição presidencial de 2026
 
-Gerado em 02/12/2026 04:28 pelo notebook `14_sankey_relatorio.ipynb`. Metodologia completa e auditável em `docs/METODOLOGIA.md`; cada número abaixo vem do artefato indicado.
+Gerado em 02/12/2026 04:30 pelo notebook `14_sankey_relatorio.ipynb`. Metodologia completa e auditável em `docs/METODOLOGIA.md`; cada número abaixo vem do artefato indicado.
 
 > **Como ler.** [O] dado observado ou identidade contábil · [L] limite matemático garantido · [E] estimativa sob hipótese explícita · [I] associação/interpretação. O voto é secreto: nenhuma trajetória individual é observada; os fluxos entre turnos são reconstruções compatíveis com os totais.
 
@@ -270,21 +270,21 @@ V de Cramér: 0,193 (seções) e 0,184 (ponderado pelos aptos do 2º turno). Per
 
 ## 6. Conclusões robustas × dependentes de hipóteses
 
-| Candidato | Componente | O volume varia de … a … (B0 projetado e M3 em todos os cenários) | Direção | Magnitude depende muito da hipótese (maior/menor > 3)? |
+| Candidato | Componente | O volume varia de … a … (B0 projetado e M3 em todos os cenários) | Direção | Magnitude depende muito da hipótese (maior/menor > 3, em valor absoluto)? |
 |---|---:|---:|---:|---:|
 | Lula | do outro finalista | 45.872 a 157.705 | direção aparece em todos os cenários testados | **sim** |
 | Lula | de outros candidatos | 2.689.399 a 6.857.356 | direção aparece em todos os cenários testados | não |
 | Lula | de brancos e nulos | 1.340.551 a 3.558.591 | direção aparece em todos os cenários testados | não |
 | Lula | de abstencionistas | 2.179.155 a 17.564.788 | direção aparece em todos os cenários testados | **sim** |
-| Lula | para o outro finalista | -56.251 a -24 | direção aparece em todos os cenários testados | valor próximo de zero (< 0,1 mi): não aplicável |
-| Lula | para branco ou nulo | -101.098 a -0 | pode ser zero em algum cenário testado | **sim** |
+| Lula | para o outro finalista | -56.251 a -24 | direção aparece em todos os cenários testados | valores pequenos (maior < 0,1 mi): não aplicável |
+| Lula | para branco ou nulo | de zero a 101.098 | pode ser zero em algum cenário testado | inclui zero: ver a faixa |
 | Lula | para abstenção | -11.679.405 a -2.380 | direção aparece em todos os cenários testados | **sim** |
-| Flávio | do outro finalista | 24 a 56.251 | direção aparece em todos os cenários testados | valor próximo de zero (< 0,1 mi): não aplicável |
+| Flávio | do outro finalista | 24 a 56.251 | direção aparece em todos os cenários testados | valores pequenos (maior < 0,1 mi): não aplicável |
 | Flávio | de outros candidatos | 2.226.039 a 3.513.067 | direção aparece em todos os cenários testados | não |
 | Flávio | de brancos e nulos | 15.126 a 480.776 | direção aparece em todos os cenários testados | **sim** |
 | Flávio | de abstencionistas | 936.097 a 8.323.511 | direção aparece em todos os cenários testados | **sim** |
 | Flávio | para o outro finalista | -157.705 a -45.872 | direção aparece em todos os cenários testados | **sim** |
-| Flávio | para branco ou nulo | -173.384 a -0 | pode ser zero em algum cenário testado | **sim** |
+| Flávio | para branco ou nulo | de zero a 173.384 | pode ser zero em algum cenário testado | inclui zero: ver a faixa |
 | Flávio | para abstenção | -6.832.713 a -323.958 | direção aparece em todos os cenários testados | **sim** |
 
 ## 7. Limites e pendências
@@ -334,3 +334,4 @@ V de Cramér: 0,193 (seções) e 0,184 (ponderado pelos aptos do 2º turno). Per
 | Máximo admissível: nenhum fluxo negativo | 50 | 0 | OK |
 | B0 original: fluxos fora dos limites de identificação (regra, não reconstrução) | 50 | 9 | ATENÇÃO |
 | B0 projetado: margens exatas (1e-6 relativo) e 50 fluxos dentro dos limites (1e-6 eleitor) | 1 | 0 | OK |
+| B0 projetado: resíduos máximos (eleitores) — colunas 7.19e-07, linhas 0.00e+00, abaixo do limite inferior 0.00e+00, acima do superior 0.00e+00 | 4 | 0 | OK |

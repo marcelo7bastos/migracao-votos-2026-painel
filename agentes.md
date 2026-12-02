@@ -32,20 +32,23 @@ O voto é secreto: os dados públicos mostram totais por seção, não o voto de
 | 08. Compatibilizar as bases (transferidos na origem e no destino) | `08_compatibilizacao.ipynb` | `relatorios/compatibilizacao/` e `dados.tratados/08_compatibilizacao/` | **Concluída para o Brasil em 02/12/2026** (piloto do Acre em 01/12) |
 | 09. Perfil de quem compareceu em cada seção (IPF) | `09_perfil_comparecimento.ipynb` | `relatorios/perfil_comparecimento/` e `dados.tratados/09_perfil/` | **Concluída em 02/12/2026** |
 | 10. Mudanças de comparecimento entre os turnos | `10_transicoes_comparecimento.ipynb` | `relatorios/transicoes_comparecimento/` | **Concluída em 02/12/2026** |
-| 11 a 14 | ver `docs/METODOLOGIA.md` | | Em andamento |
+| 11. Matriz de transição de votos | `11_matriz_transicao.ipynb` | `relatorios/matriz_transicao/` e `dados.tratados/11_transicao/` | **Concluída em 02/12/2026** |
+| 12. Perfil eleitoral e índices de exposição | `12_exposicao.ipynb` | `relatorios/exposicao/` | **Concluída em 02/12/2026** |
+| 13. Agrupamento das seções | `13_agrupamento.ipynb` | `relatorios/agrupamento/` | **Concluída em 02/12/2026** |
+| 14. Diagrama de Sankey e relatório final | `14_sankey_relatorio.ipynb` | `relatorios/relatorio_final.md` e `.html` | **Concluída em 02/12/2026** |
 
 ---
 
 ## Situação atual (atualizada em 02/12/2026)
 
-Seção para quem continuar o trabalho, inclusive em outra sessão ou no VS Code. **Confira os arquivos antes de confiar nesta seção.**
+Seção para quem continuar o trabalho. **Confira os arquivos antes de confiar nesta seção.**
 
-- **Fluxo combinado com o usuário em 01/12/2026:** Claude executa as etapas 08 a 14 até o Sankey e o relatório final; o Codex só **avalia** cada etapa, como professor, pela `docs/RUBRICA_AVALIACAO.md` (nota ≥ 8 aprova; no máximo 2 avaliações por etapa; se a 2ª ficar abaixo de 8, Claude corrige o que valer a pena, registra pendências e segue). Ao Codex vai só um dossiê (resumo, dificuldades, resultados, pedido de conselho). Decisões metodológicas são tomadas pelo executor e ficam marcadas em `docs/METODOLOGIA.md` como **[decisão do executor — revisar]**; o usuário revisa depois.
-- **Etapa 08 concluída para o Brasil** (registro 08). Próximo: etapa 09 (IPF), depois 10 a 14.
-- **Versionamento:** o projeto passou a usar Git em 01/12/2026 (dados fora do repositório, ver `.gitignore`).
-- **Como executar:** `.venv\Scripts\python -X utf8 scripts\executar_notebook.py <notebook>` (salva as saídas no notebook). **Não rode dois notebooks pesados ao mesmo tempo.**
-- **Decisões do usuário que valem para tudo:** 4 covariáveis (gênero, idade, escolaridade, estado civil); B0 é só a referência mais simples (erro de 3,508%); diferenças nacionais de 597 e 1.566 são irrisórias; raça/cor só entra para dividir eleitores no cálculo de limites, nunca para interpretar grupos; a versão da programação linear com mais variáveis não será expandida para o Brasil, salvo nova decisão; intervalo garantido de quem votou só no 1º turno: 1.853.910 a 25.931.252.
-- **Consultas externas:** o envio de dossiês ao Codex foi autorizado pelo usuário em 01/12/2026, dentro do fluxo acima. Outros envios continuam dependendo de aprovação.
+- **Etapas 01 a 14 concluídas.** Produto final: `relatorios/relatorio_final.md` e `relatorios/relatorio_final.html` (Sankey, limites, decomposição, conclusões robustas × dependentes de hipóteses). Metodologia auditável e decisões a revisar em `docs/METODOLOGIA.md` (marcadas **[decisão do executor — revisar]**); rubrica em `docs/RUBRICA_AVALIACAO.md`; dossiês e avaliações do Codex em `docs/avaliacoes/`.
+- **Notas do revisor (Codex):** 08 9,1 · 09 5,0 (falha de rótulo, corrigida) · 10 9,4 · 11 5,0 (fluxos do B0; corrigido com B0 projetado) · 12 8,4 · 13 9,4 · 14 8,9.
+- **Decisões a revisar pelo usuário:** cenário de referência θ = 10 (etapa 10); M3 no piso do 07 como estimativa principal (etapa 11); amostras de ajuste das LPs; tratamento das seções especiais por programação inteira (etapa 08); B0 projetado como matriz de fluxos de referência.
+- **Pendências:** campo, agricultura familiar e assentamentos (método espacial do colega e dados territoriais); validação externa com pesquisas; restrições conjuntas das 11 colunas; sensibilidade municipal de Santarém; índice de dissimilaridade (etapa 12); componente espacial no agrupamento.
+- **Como executar:** `.venv\Scripts\python -X utf8 scripts\executar_notebook.py <notebook>`. Tempos: 09 ≈ 7 min; 10 ≈ 4 min; 11 ≈ 40 min; 13 ≈ 55 min. Não rode dois pesados juntos se a memória estiver apertada.
+- **Decisões do usuário que valem para tudo:** 4 covariáveis; B0 é só a referência mais simples (3,508%); diferenças de 597 e 1.566 irrisórias; raça/cor só para limites; LP com mais variáveis não expandida; intervalo garantido de quem votou só no 1º turno: 1.853.910 a 25.931.252.
 
 ---
 
@@ -805,4 +808,11 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - **Modelos:** B0 3,508%; LP nacional 3,206%; LP por região 3,040%; **LP por UF (M3, selecionado) 2,956%** fora do ajuste (melhor nas 5 partes); fluxos simulados: B0 4,4%, M3 0,5%.
 - **Ganhos de Lula (M3, ajuste principal no piso do 07):** outros candidatos 3,87 mi, brancos/nulos 3,56 mi, abstencionistas 3,39 mi. **Flávio:** outros candidatos 3,51 mi, abstencionistas 0,96 mi. A parcela vinda da abstenção depende fortemente do cenário de comparecimento (Lula 3,4 a 17,6 mi).
 - **Avaliação do Codex:** 5,0 e 5,0 (falhas graves ligadas aos fluxos publicados do B0). Corrigido o que vale; B0 projetado na etapa 14; universos: diferença de 384 aptos.
+
+---
+
+## 14. Diagrama de Sankey e relatório final
+
+- **Data:** 02/12/2026 · **Situação:** concluída · **Arquivo:** `14_sankey_relatorio.ipynb` · **Avaliação do Codex:** 5,0 → **8,9 (aprovada)**
+- Sankey com B0 projetado, M3 principal e M3 em θ = 10 (mesmas margens); gráfico de limites dos fluxos-chave; resumo gerado a partir das comparações; conclusões robustas × dependentes de hipóteses.
 
