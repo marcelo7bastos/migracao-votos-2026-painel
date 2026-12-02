@@ -278,3 +278,22 @@ Seções instaladas nos dois turnos (destino, 499.207). [O] totais de cada turno
 ### Avaliação do revisor
 - **1ª avaliação: 5,0 (falha grave)** — fluxos do B0 publicados acima do total oficial; vazamento dos limites do 07 na validação; retenção ausente; universos não quantificados. Corrigido e rerodado.
 - **2ª avaliação: 5,0 (falha grave; 8,5 antes do teto)** — o B0 publicado ainda tem fluxos acima da capacidade de identificação. Esgotadas as avaliações, decidi: manter o B0 original (referência do usuário) com aviso explícito e apresentar na etapa 14 o B0 projetado nos limites; corrigir o argumento dos universos (diferença de 384 aptos, não 0,56 mi); documentar o JSON e conciliar 3,39 × 3,41 mi. Etapa seguida conforme a regra do fluxo.
+
+---
+
+## 14 · Diagrama de Sankey e relatório final
+
+**Notebook:** `14_sankey_relatorio.ipynb` · **Código:** `scripts/sankey14.py` (SVG sem bibliotecas externas) · **Produtos:** `relatorios/relatorio_final.md` e `relatorios/relatorio_final.html`
+
+### Método
+- Lê apenas artefatos salvos (`transicao.json`, `cenarios.json`, `secoes_turnos.parquet` e relatórios das etapas 09–13); nenhum número é digitado no código, exceto os do resumo de leitura (conferidos com os artefatos).
+- **Sankey:** quatro painéis com as **mesmas margens observadas** (conferido): B0 original (com aviso de 9 fluxos inadmissíveis), **B0 projetado** (matriz mais próxima do B0, por desvio absoluto, que respeita as margens e os 50 limites de identificação — LP de 150 variáveis; a restrição de coluna redundante é retirada para evitar inviabilidade numérica), M3 no ajuste principal (fronteira no piso do 07) e M3 no cenário de referência θ = 10. Cada diagrama é uma matriz completa e coerente; nenhum combina extremos.
+- **Gráfico de limites:** para 14 fluxos-chave, limites de identificação [L], B0 projetado, M3 principal e faixa do M3 nos cenários admissíveis.
+- **Classificação das conclusões:** para cada componente do ganho, mínimo e máximo entre B0 projetado e M3 em todos os cenários; "robusto" quando o sinal é o mesmo em todos; "depende muito da hipótese" quando máximo/mínimo > 3.
+- Cores: três matizes categóricos validados para todos os pares (validador da skill de visualização) + dois cinzas neutros; rótulos diretos em todos os nós (afastados para não colidir), dicas com valores, tabelas equivalentes; modo escuro com passos próprios.
+
+### Conferências
+Colunas = totais oficiais do 2º turno (±1), linhas iguais às do B0 e nenhum fluxo negativo para B0, M3 e os 5 cenários; B0 original com 9 fluxos fora dos limites (ATENÇÃO, registrado); B0 projetado dentro dos limites.
+
+### Avaliação do revisor
+_(após a avaliação)_

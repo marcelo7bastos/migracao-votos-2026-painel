@@ -1,0 +1,866 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório final — migração de votos 2026</title><style>
+.viz-root { color-scheme: light; --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666; --grid:#e5e5e5;
+  --s-flavio:#257de0; --s-lula:#f47230; --s-outros:#00b894; --s-bn:#b8b8b8; --s-abst:#7a7a7a; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark; --surface-1:#191919;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333; --s-flavio:#338ced; --s-lula:#e76624; --s-outros:#00a888; --s-bn:#5c5c5c; --s-abst:#8a8a8a; } }
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface-1:#191919; --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333;
+  --s-flavio:#338ced; --s-lula:#e76624; --s-outros:#00a888; --s-bn:#5c5c5c; --s-abst:#8a8a8a; }
+.viz-root svg text { fill: var(--text-primary); font: 12px system-ui, sans-serif; }
+.viz-root svg text.sec { fill: var(--text-secondary); font-size: 11px; }
+.viz-root .lk { fill-opacity: .45; } .viz-root .lk:hover { fill-opacity: .8; }
+
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:24px} h1{font-size:26px} h2{margin-top:36px;border-bottom:1px solid var(--grid);padding-bottom:4px}
+.tab{overflow-x:auto} table{border-collapse:collapse;font-size:13px;margin:8px 0} th,td{border-bottom:1px solid var(--grid);padding:4px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left} blockquote{border-left:3px solid var(--grid);margin:12px 0;padding:4px 12px;color:var(--text-secondary)}
+code{font-size:12px} .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px} .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+</style></head><body class="viz-root"><main><h1>Relatório final — o que mudou entre o 1º e o 2º turno da eleição presidencial de 2026</h1>
+<p>Gerado em 02/12/2026 04:26 pelo notebook <code>14_sankey_relatorio.ipynb</code>. Metodologia completa e auditável em <code>docs/METODOLOGIA.md</code>; cada número abaixo vem do artefato indicado.</p>
+<blockquote><strong>Como ler.</strong> [O] dado observado ou identidade contábil · [L] limite matemático garantido · [E] estimativa sob hipótese explícita · [I] associação/interpretação. O voto é secreto: nenhuma trajetória individual é observada; os fluxos entre turnos são reconstruções compatíveis com os totais.</blockquote>
+<h2>Resumo da leitura</h2>
+<p><strong>O que é certo [O].</strong> Entre os turnos, Lula ganhou 10.376.694 votos e Flávio Bolsonaro 3.721.538. Os outros dez candidatos somavam 9.316.747 votos no 1º turno; as abstenções caíram 2.960.239, os brancos 870.302 e os nulos 950.944. O comparecimento de quem tem 70 anos ou mais subiu 7,5 pontos (de 50,9% para 58,4%), contra 0,7 a 1,6 ponto nas outras faixas (base de comparecimento por perfil do TSE).</p>
+<p><strong>O que é garantido [L].</strong> Pelo menos 1,85 milhão de pessoas votaram no 1º turno e não no 2º, e pelo menos 4,82 milhões fizeram o contrário (etapa 07). Os saldos escondem, portanto, movimentos nos dois sentidos. Os limites de cada fluxo de votos são largos: os dados por seção sozinhos não identificam, por exemplo, quantos eleitores de Cury foram para Lula.</p>
+<p><strong>O que é estimado com mais robustez [E].</strong> Em todos os modelos e cenários admissíveis:</p>
+<ul><li>Lula e Flávio receberam milhões de votos dos candidatos derrotados — Lula entre 2,7 e 3,9 milhões, Flávio entre 2,2 e 3,5 milhões no modelo selecionado (LP por UF, que erra 2,96% contra 3,51% do B0 em municípios fora do ajuste e recupera fluxos simulados com erro de 0,5% contra 4,4%).</li>
+<li>Os eleitores de Caiado e de Zema foram mais para Flávio; os de Cury e de Renan, mais para Lula.</li>
+<li>Brancos e nulos do 1º turno foram sobretudo para Lula (cerca de 3,6 milhões no modelo selecionado, contra 0,1 milhão para Flávio).</li>
+<li>A troca direta entre os finalistas foi pequena (no máximo algumas centenas de milhares e possivelmente artefato do modelo).</li></ul>
+<p><strong>O que depende de hipóteses [E].</strong> Quanto dos ganhos veio de quem não tinha votado no 1º turno depende fortemente de quanto as pessoas trocaram de comportamento entre os turnos, algo que nenhum dado público mede. No ajuste principal, que fica no menor movimento admissível, Lula recebeu 3,4 milhões de abstencionistas; com persistência intermediária (θ = 10), 8,3 milhões; no máximo admissível, 17,6 milhões — e, na mesma medida, perdeu mais eleitores para a abstenção. Para Flávio, de 0,9 a 8,3 milhões. <strong>A composição &quot;nova mobilização × conversão&quot; do ganho de Lula não é identificada pelos dados; o ganho líquido é.</strong></p>
+<p><strong>Associações territoriais [I].</strong> Os ganhos de Flávio concentraram-se em seções mais escolarizadas (14,5% com superior completo, contra 12,5% na sua base do 1º turno) e mais velhas; os de Lula ficaram próximos da média do eleitorado. Um grupo de seções (4,4% dos aptos), em que a abstenção subiu e Flávio perdeu votos, está concentrado em seções de eleitorado jovem e menos escolarizado (12% dos aptos desse perfil contra 2% nos demais; 9% a 16% contra 1% a 3% nas reamostragens). São associações entre seções, não comportamento individual.</p>
+<p><strong>Pendência central do objetivo original.</strong> O interesse especial no campo, na agricultura familiar e nos assentamentos <strong>não pôde ser respondido</strong> com as bases do projeto: exige o método espacial do colega e dados territoriais (classificação rural das seções, localização de assentamentos) que não estão no projeto.</p>
+<h2>Diagramas de Sankey</h2><p>Mesmas margens observadas nos dois painéis; fluxos intermediários estimados [E]. Passe o mouse sobre um fluxo para ver o valor.</p><div class="grid2"><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="B0 · regra proporcional (referência; 9 fluxos inadmissíveis)">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">B0 · regra proporcional (referência; 9 fluxos inadmissíveis)</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,190.6 C267.0,190.6 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 56.104.409 (100,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.5 410.0,206.5 L410.0,351.1 C267.0,351.1 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Lula: 53.879.169 (100,0% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,190.6 410.0,190.6 L410.0,193.0 C267.0,193.0 267.0,328.6 124.0,328.6 Z" fill="var(--s-outros)"><title>Cury → Flávio: 910.318 (26,4% de Cury)</title></path>
+<path class="lk" d="M124.0,328.6 C267.0,328.6 267.0,351.1 410.0,351.1 L410.0,357.9 C267.0,357.9 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Lula: 2.538.248 (73,6% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,193.0 410.0,193.0 L410.0,194.9 C267.0,194.9 267.0,342.7 124.0,342.7 Z" fill="var(--s-outros)"><title>Renan → Flávio: 706.340 (26,4% de Renan)</title></path>
+<path class="lk" d="M124.0,342.7 C267.0,342.7 267.0,357.9 410.0,357.9 L410.0,363.2 C267.0,363.2 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Lula: 1.969.494 (73,6% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,194.9 410.0,194.9 L410.0,196.7 C267.0,196.7 267.0,355.4 124.0,355.4 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 687.681 (26,4% de Caiado)</title></path>
+<path class="lk" d="M124.0,355.4 C267.0,355.4 267.0,363.2 410.0,363.2 L410.0,368.4 C267.0,368.4 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Lula: 1.917.469 (73,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,196.7 410.0,196.7 L410.0,197.0 C267.0,197.0 267.0,366.4 124.0,366.4 Z" fill="var(--s-outros)"><title>Zema → Flávio: 86.181 (26,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.4 C267.0,366.4 267.0,368.4 410.0,368.4 L410.0,369.0 C267.0,369.0 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Lula: 240.301 (73,6% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,197.0 410.0,197.0 L410.0,197.2 C267.0,197.2 267.0,373.1 124.0,373.1 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 68.803 (26,4% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.1 C267.0,373.1 267.0,369.0 410.0,369.0 L410.0,369.5 C267.0,369.5 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 191.844 (73,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,197.2 410.0,197.2 L410.0,197.8 C267.0,197.8 267.0,380.2 124.0,380.2 Z" fill="var(--s-bn)"><title>Branco → Flávio: 229.740 (10,0% de Branco)</title></path>
+<path class="lk" d="M124.0,380.2 C267.0,380.2 267.0,369.5 410.0,369.5 L410.0,371.3 C267.0,371.3 267.0,381.8 124.0,381.8 Z" fill="var(--s-bn)"><title>Branco → Lula: 640.586 (27,8% de Branco)</title></path>
+<path class="lk" d="M124.0,381.8 C267.0,381.8 267.0,385.0 410.0,385.0 L410.0,388.8 C267.0,388.8 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Branco: 1.430.496 (62,2% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,197.8 410.0,197.8 L410.0,198.4 C267.0,198.4 267.0,392.0 124.0,392.0 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 251.036 (6,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,392.0 C267.0,392.0 267.0,371.3 410.0,371.3 L410.0,373.1 C267.0,373.1 267.0,393.7 124.0,393.7 Z" fill="var(--s-bn)"><title>Nulo → Lula: 699.966 (19,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,393.7 C267.0,393.7 267.0,394.8 410.0,394.8 L410.0,402.1 C267.0,402.1 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 2.723.305 (74,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,198.4 410.0,198.4 L410.0,200.5 C267.0,200.5 267.0,408.5 124.0,408.5 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 781.533 (2,3% de Abstenção)</title></path>
+<path class="lk" d="M124.0,408.5 C267.0,408.5 267.0,373.1 410.0,373.1 L410.0,379.0 C267.0,379.0 267.0,413.9 124.0,413.9 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 2.179.155 (6,5% de Abstenção)</title></path>
+<path class="lk" d="M124.0,413.9 C267.0,413.9 267.0,408.1 410.0,408.1 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 30.509.005 (91,2% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="B0 projetado nos limites de identificação">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">B0 projetado nos limites de identificação</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,189.5 C267.0,189.5 267.0,179.0 124.0,179.0 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 55.721.822 (99,3% de Flávio)</title></path>
+<path class="lk" d="M124.0,179.0 C267.0,179.0 267.0,206.5 410.0,206.5 L410.0,206.7 C267.0,206.7 267.0,179.1 124.0,179.1 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 58.630 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,179.1 C267.0,179.1 267.0,408.1 410.0,408.1 L410.0,409.0 C267.0,409.0 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 323.958 (0,6% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,189.5 410.0,189.5 L410.0,189.7 C267.0,189.7 267.0,186.1 124.0,186.1 Z" fill="var(--s-lula)"><title>Lula → Flávio: 56.251 (0,1% de Lula)</title></path>
+<path class="lk" d="M124.0,186.1 C267.0,186.1 267.0,206.7 410.0,206.7 L410.0,351.1 C267.0,351.1 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Lula: 53.820.539 (99,9% de Lula)</title></path>
+<path class="lk" d="M124.0,320.4 C267.0,320.4 267.0,409.0 410.0,409.0 L410.0,409.0 C267.0,409.0 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 2.379 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,189.7 410.0,189.7 L410.0,192.1 C267.0,192.1 267.0,328.6 124.0,328.6 Z" fill="var(--s-outros)"><title>Cury → Flávio: 910.318 (26,4% de Cury)</title></path>
+<path class="lk" d="M124.0,328.6 C267.0,328.6 267.0,351.1 410.0,351.1 L410.0,357.9 C267.0,357.9 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Lula: 2.538.248 (73,6% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,192.1 410.0,192.1 L410.0,194.0 C267.0,194.0 267.0,342.7 124.0,342.7 Z" fill="var(--s-outros)"><title>Renan → Flávio: 706.340 (26,4% de Renan)</title></path>
+<path class="lk" d="M124.0,342.7 C267.0,342.7 267.0,357.9 410.0,357.9 L410.0,363.2 C267.0,363.2 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Lula: 1.969.494 (73,6% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,194.0 410.0,194.0 L410.0,195.9 C267.0,195.9 267.0,355.4 124.0,355.4 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 687.681 (26,4% de Caiado)</title></path>
+<path class="lk" d="M124.0,355.4 C267.0,355.4 267.0,363.2 410.0,363.2 L410.0,368.4 C267.0,368.4 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Lula: 1.917.469 (73,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,195.9 410.0,195.9 L410.0,196.1 C267.0,196.1 267.0,366.4 124.0,366.4 Z" fill="var(--s-outros)"><title>Zema → Flávio: 86.181 (26,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.4 C267.0,366.4 267.0,368.4 410.0,368.4 L410.0,369.0 C267.0,369.0 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Lula: 240.301 (73,6% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,196.1 410.0,196.1 L410.0,196.3 C267.0,196.3 267.0,373.1 124.0,373.1 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 68.803 (26,4% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.1 C267.0,373.1 267.0,369.0 410.0,369.0 L410.0,369.5 C267.0,369.5 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 191.844 (73,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,196.3 410.0,196.3 L410.0,196.9 C267.0,196.9 267.0,380.2 124.0,380.2 Z" fill="var(--s-bn)"><title>Branco → Flávio: 229.740 (10,0% de Branco)</title></path>
+<path class="lk" d="M124.0,380.2 C267.0,380.2 267.0,369.5 410.0,369.5 L410.0,371.3 C267.0,371.3 267.0,381.8 124.0,381.8 Z" fill="var(--s-bn)"><title>Branco → Lula: 640.586 (27,8% de Branco)</title></path>
+<path class="lk" d="M124.0,381.8 C267.0,381.8 267.0,385.0 410.0,385.0 L410.0,388.4 C267.0,388.4 267.0,384.9 124.0,384.9 Z" fill="var(--s-bn)"><title>Branco → Branco: 1.268.429 (55,1% de Branco)</title></path>
+<path class="lk" d="M124.0,384.9 C267.0,384.9 267.0,409.0 410.0,409.0 L410.0,409.4 C267.0,409.4 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 162.067 (7,0% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,196.9 410.0,196.9 L410.0,197.6 C267.0,197.6 267.0,392.0 124.0,392.0 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 251.036 (6,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,392.0 C267.0,392.0 267.0,371.3 410.0,371.3 L410.0,373.1 C267.0,373.1 267.0,393.7 124.0,393.7 Z" fill="var(--s-bn)"><title>Nulo → Lula: 699.966 (19,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,393.7 C267.0,393.7 267.0,388.4 410.0,388.4 L410.0,388.7 C267.0,388.7 267.0,394.0 124.0,394.0 Z" fill="var(--s-bn)"><title>Nulo → Branco: 127.751 (3,5% de Nulo)</title></path>
+<path class="lk" d="M124.0,394.0 C267.0,394.0 267.0,394.8 410.0,394.8 L410.0,401.3 C267.0,401.3 267.0,400.1 124.0,400.1 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 2.425.260 (66,0% de Nulo)</title></path>
+<path class="lk" d="M124.0,400.1 C267.0,400.1 267.0,409.4 410.0,409.4 L410.0,409.9 C267.0,409.9 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 170.293 (4,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,197.6 410.0,197.6 L410.0,200.5 C267.0,200.5 267.0,409.3 124.0,409.3 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 1.107.870 (3,3% de Abstenção)</title></path>
+<path class="lk" d="M124.0,409.3 C267.0,409.3 267.0,373.1 410.0,373.1 L410.0,379.0 C267.0,379.0 267.0,414.7 124.0,414.7 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 2.179.155 (6,5% de Abstenção)</title></path>
+<path class="lk" d="M124.0,414.7 C267.0,414.7 267.0,388.7 410.0,388.7 L410.0,388.8 C267.0,388.8 267.0,414.8 124.0,414.8 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 34.316 (0,1% de Abstenção)</title></path>
+<path class="lk" d="M124.0,414.8 C267.0,414.8 267.0,401.3 410.0,401.3 L410.0,402.1 C267.0,402.1 267.0,415.5 124.0,415.5 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 298.045 (0,9% de Abstenção)</title></path>
+<path class="lk" d="M124.0,415.5 C267.0,415.5 267.0,409.9 410.0,409.9 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 29.850.308 (89,2% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · ajuste principal (fronteira: piso da etapa 07)">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · ajuste principal (fronteira: piso da etapa 07)</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,188.3 C267.0,188.3 267.0,177.8 124.0,177.8 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 55.251.151 (98,5% de Flávio)</title></path>
+<path class="lk" d="M124.0,177.8 C267.0,177.8 267.0,206.5 410.0,206.5 L410.0,206.9 C267.0,206.9 267.0,178.2 124.0,178.2 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 138.841 (0,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.2 C267.0,178.2 267.0,385.0 410.0,385.0 L410.0,385.2 C267.0,385.2 267.0,178.4 124.0,178.4 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 93.825 (0,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.4 C267.0,178.4 267.0,394.8 410.0,394.8 L410.0,395.0 C267.0,395.0 267.0,178.6 124.0,178.6 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 79.560 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.6 C267.0,178.6 267.0,408.1 410.0,408.1 L410.0,409.6 C267.0,409.6 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 541.034 (1,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,188.3 410.0,188.3 L410.0,188.3 C267.0,188.3 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 783 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.9 410.0,206.9 L410.0,349.9 C267.0,349.9 267.0,318.9 124.0,318.9 Z" fill="var(--s-lula)"><title>Lula → Lula: 53.292.437 (98,9% de Lula)</title></path>
+<path class="lk" d="M124.0,318.9 C267.0,318.9 267.0,385.2 410.0,385.2 L410.0,385.2 C267.0,385.2 267.0,318.9 124.0,318.9 Z" fill="var(--s-lula)"><title>Lula → Branco: 1.076 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,318.9 C267.0,318.9 267.0,395.0 410.0,395.0 L410.0,395.3 C267.0,395.3 267.0,319.1 124.0,319.1 Z" fill="var(--s-lula)"><title>Lula → Nulo: 84.523 (0,2% de Lula)</title></path>
+<path class="lk" d="M124.0,319.1 C267.0,319.1 267.0,409.6 410.0,409.6 L410.0,410.9 C267.0,410.9 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 500.350 (0,9% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,188.3 410.0,188.3 L410.0,190.9 C267.0,190.9 267.0,328.8 124.0,328.8 Z" fill="var(--s-outros)"><title>Cury → Flávio: 972.703 (28,2% de Cury)</title></path>
+<path class="lk" d="M124.0,328.8 C267.0,328.8 267.0,349.9 410.0,349.9 L410.0,354.7 C267.0,354.7 267.0,333.2 124.0,333.2 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.764.468 (51,2% de Cury)</title></path>
+<path class="lk" d="M124.0,333.2 C267.0,333.2 267.0,385.2 410.0,385.2 L410.0,385.8 C267.0,385.8 267.0,333.8 124.0,333.8 Z" fill="var(--s-outros)"><title>Cury → Branco: 226.494 (6,6% de Cury)</title></path>
+<path class="lk" d="M124.0,333.8 C267.0,333.8 267.0,395.3 410.0,395.3 L410.0,396.1 C267.0,396.1 267.0,334.5 124.0,334.5 Z" fill="var(--s-outros)"><title>Cury → Nulo: 301.471 (8,7% de Cury)</title></path>
+<path class="lk" d="M124.0,334.5 C267.0,334.5 267.0,410.9 410.0,410.9 L410.0,411.4 C267.0,411.4 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 183.429 (5,3% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,190.9 410.0,190.9 L410.0,193.3 C267.0,193.3 267.0,343.2 124.0,343.2 Z" fill="var(--s-outros)"><title>Renan → Flávio: 914.382 (34,2% de Renan)</title></path>
+<path class="lk" d="M124.0,343.2 C267.0,343.2 267.0,354.7 410.0,354.7 L410.0,357.4 C267.0,357.4 267.0,345.8 124.0,345.8 Z" fill="var(--s-outros)"><title>Renan → Lula: 1.035.107 (38,7% de Renan)</title></path>
+<path class="lk" d="M124.0,345.8 C267.0,345.8 267.0,385.8 410.0,385.8 L410.0,386.1 C267.0,386.1 267.0,346.1 124.0,346.1 Z" fill="var(--s-outros)"><title>Renan → Branco: 96.395 (3,6% de Renan)</title></path>
+<path class="lk" d="M124.0,346.1 C267.0,346.1 267.0,396.1 410.0,396.1 L410.0,397.0 C267.0,397.0 267.0,346.9 124.0,346.9 Z" fill="var(--s-outros)"><title>Renan → Nulo: 331.416 (12,4% de Renan)</title></path>
+<path class="lk" d="M124.0,346.9 C267.0,346.9 267.0,411.4 410.0,411.4 L410.0,412.2 C267.0,412.2 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 298.532 (11,2% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,193.3 410.0,193.3 L410.0,196.9 C267.0,196.9 267.0,357.0 124.0,357.0 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 1.343.397 (51,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,357.0 C267.0,357.0 267.0,357.4 410.0,357.4 L410.0,359.8 C267.0,359.8 267.0,359.2 124.0,359.2 Z" fill="var(--s-outros)"><title>Caiado → Lula: 873.045 (33,5% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.2 C267.0,359.2 267.0,386.1 410.0,386.1 L410.0,386.4 C267.0,386.4 267.0,359.5 124.0,359.5 Z" fill="var(--s-outros)"><title>Caiado → Branco: 119.548 (4,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.5 C267.0,359.5 267.0,397.0 410.0,397.0 L410.0,397.4 C267.0,397.4 267.0,359.9 124.0,359.9 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 159.413 (6,1% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.9 C267.0,359.9 267.0,412.2 410.0,412.2 L410.0,412.5 C267.0,412.5 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 109.748 (4,2% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,196.9 410.0,196.9 L410.0,197.6 C267.0,197.6 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Flávio: 249.316 (76,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,359.8 410.0,359.8 L410.0,359.8 C267.0,359.8 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Lula: 11.829 (3,6% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,386.4 410.0,386.4 L410.0,386.4 C267.0,386.4 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Branco: 8.621 (2,6% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,397.4 410.0,397.4 L410.0,397.5 C267.0,397.5 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 34.968 (10,7% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,412.5 410.0,412.5 L410.0,412.6 C267.0,412.6 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 21.749 (6,7% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,197.6 410.0,197.6 L410.0,197.7 C267.0,197.7 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 33.268 (12,8% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,359.8 410.0,359.8 L410.0,360.3 C267.0,360.3 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 189.139 (72,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,386.4 410.0,386.4 L410.0,386.5 C267.0,386.5 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 5.224 (2,0% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,397.5 410.0,397.5 L410.0,397.5 C267.0,397.5 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 17.836 (6,8% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,412.6 410.0,412.6 L410.0,412.6 C267.0,412.6 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 15.181 (5,8% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,197.7 410.0,197.7 L410.0,197.8 C267.0,197.8 267.0,379.7 124.0,379.7 Z" fill="var(--s-bn)"><title>Branco → Flávio: 27.329 (1,2% de Branco)</title></path>
+<path class="lk" d="M124.0,379.7 C267.0,379.7 267.0,360.3 410.0,360.3 L410.0,364.2 C267.0,364.2 267.0,383.3 124.0,383.3 Z" fill="var(--s-bn)"><title>Branco → Lula: 1.443.190 (62,7% de Branco)</title></path>
+<path class="lk" d="M124.0,383.3 C267.0,383.3 267.0,386.5 410.0,386.5 L410.0,388.1 C267.0,388.1 267.0,384.8 124.0,384.8 Z" fill="var(--s-bn)"><title>Branco → Branco: 607.985 (26,4% de Branco)</title></path>
+<path class="lk" d="M124.0,384.8 C267.0,384.8 267.0,397.5 410.0,397.5 L410.0,397.8 C267.0,397.8 267.0,385.0 124.0,385.0 Z" fill="var(--s-bn)"><title>Branco → Nulo: 98.684 (4,3% de Branco)</title></path>
+<path class="lk" d="M124.0,385.0 C267.0,385.0 267.0,412.6 410.0,412.6 L410.0,412.9 C267.0,412.9 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 123.634 (5,4% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,197.8 410.0,197.8 L410.0,198.0 C267.0,198.0 267.0,391.5 124.0,391.5 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 73.550 (2,0% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.5 C267.0,391.5 267.0,364.2 410.0,364.2 L410.0,369.9 C267.0,369.9 267.0,396.8 124.0,396.8 Z" fill="var(--s-bn)"><title>Nulo → Lula: 2.115.401 (57,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.8 C267.0,396.8 267.0,388.1 410.0,388.1 L410.0,388.3 C267.0,388.3 267.0,397.0 124.0,397.0 Z" fill="var(--s-bn)"><title>Nulo → Branco: 59.808 (1,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,397.0 C267.0,397.0 267.0,397.8 410.0,397.8 L410.0,401.5 C267.0,401.5 267.0,400.4 124.0,400.4 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 1.365.294 (37,2% de Nulo)</title></path>
+<path class="lk" d="M124.0,400.4 C267.0,400.4 267.0,412.9 410.0,412.9 L410.0,413.1 C267.0,413.1 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 60.254 (1,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,198.0 410.0,198.0 L410.0,200.5 C267.0,200.5 267.0,408.9 124.0,408.9 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 960.161 (2,9% de Abstenção)</title></path>
+<path class="lk" d="M124.0,408.9 C267.0,408.9 267.0,369.9 410.0,369.9 L410.0,379.0 C267.0,379.0 267.0,417.4 124.0,417.4 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 3.392.776 (10,1% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.4 C267.0,417.4 267.0,388.3 410.0,388.3 L410.0,388.8 C267.0,388.8 267.0,417.9 124.0,417.9 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 211.520 (0,6% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.9 C267.0,417.9 267.0,401.5 410.0,401.5 L410.0,402.1 C267.0,402.1 267.0,418.5 124.0,418.5 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 250.140 (0,7% de Abstenção)</title></path>
+<path class="lk" d="M124.0,418.5 C267.0,418.5 267.0,413.1 410.0,413.1 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 28.655.095 (85,6% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · cenário de referência θ = 10">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · cenário de referência θ = 10</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,180.8 C267.0,180.8 267.0,170.9 124.0,170.9 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 52.479.158 (93,5% de Flávio)</title></path>
+<path class="lk" d="M124.0,170.9 C267.0,170.9 267.0,206.5 410.0,206.5 L410.0,206.8 C267.0,206.8 267.0,171.1 124.0,171.1 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 80.622 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.1 C267.0,171.1 267.0,385.0 410.0,385.0 L410.0,385.1 C267.0,385.1 267.0,171.2 124.0,171.2 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 34.319 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.2 C267.0,171.2 267.0,394.8 410.0,394.8 L410.0,394.9 C267.0,394.9 267.0,171.3 124.0,171.3 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 34.318 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.3 C267.0,171.3 267.0,408.1 410.0,408.1 L410.0,417.5 C267.0,417.5 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 3.475.992 (6,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,180.8 410.0,180.8 L410.0,180.8 C267.0,180.8 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 1.970 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.8 410.0,206.8 L410.0,340.1 C267.0,340.1 267.0,309.9 124.0,309.9 Z" fill="var(--s-lula)"><title>Lula → Lula: 49.686.577 (92,2% de Lula)</title></path>
+<path class="lk" d="M124.0,309.9 C267.0,309.9 267.0,394.9 410.0,394.9 L410.0,395.0 C267.0,395.0 267.0,310.0 124.0,310.0 Z" fill="var(--s-lula)"><title>Lula → Nulo: 23.414 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,310.0 C267.0,310.0 267.0,417.5 410.0,417.5 L410.0,428.6 C267.0,428.6 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 4.167.209 (7,7% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,180.8 410.0,180.8 L410.0,182.9 C267.0,182.9 267.0,328.3 124.0,328.3 Z" fill="var(--s-outros)"><title>Cury → Flávio: 783.859 (22,7% de Cury)</title></path>
+<path class="lk" d="M124.0,328.3 C267.0,328.3 267.0,340.1 410.0,340.1 L410.0,344.8 C267.0,344.8 267.0,332.7 124.0,332.7 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.761.806 (51,1% de Cury)</title></path>
+<path class="lk" d="M124.0,332.7 C267.0,332.7 267.0,385.1 410.0,385.1 L410.0,385.4 C267.0,385.4 267.0,333.0 124.0,333.0 Z" fill="var(--s-outros)"><title>Cury → Branco: 125.379 (3,6% de Cury)</title></path>
+<path class="lk" d="M124.0,333.0 C267.0,333.0 267.0,395.0 410.0,395.0 L410.0,395.4 C267.0,395.4 267.0,333.4 124.0,333.4 Z" fill="var(--s-outros)"><title>Cury → Nulo: 167.054 (4,8% de Cury)</title></path>
+<path class="lk" d="M124.0,333.4 C267.0,333.4 267.0,428.6 410.0,428.6 L410.0,430.3 C267.0,430.3 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 610.468 (17,7% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,182.9 410.0,182.9 L410.0,184.9 C267.0,184.9 267.0,342.8 124.0,342.8 Z" fill="var(--s-outros)"><title>Renan → Flávio: 724.256 (27,1% de Renan)</title></path>
+<path class="lk" d="M124.0,342.8 C267.0,342.8 267.0,344.8 410.0,344.8 L410.0,346.9 C267.0,346.9 267.0,344.7 124.0,344.7 Z" fill="var(--s-outros)"><title>Renan → Lula: 758.463 (28,3% de Renan)</title></path>
+<path class="lk" d="M124.0,344.7 C267.0,344.7 267.0,385.4 410.0,385.4 L410.0,385.6 C267.0,385.6 267.0,344.8 124.0,344.8 Z" fill="var(--s-outros)"><title>Renan → Branco: 53.769 (2,0% de Renan)</title></path>
+<path class="lk" d="M124.0,344.8 C267.0,344.8 267.0,395.4 410.0,395.4 L410.0,395.9 C267.0,395.9 267.0,345.2 124.0,345.2 Z" fill="var(--s-outros)"><title>Renan → Nulo: 177.066 (6,6% de Renan)</title></path>
+<path class="lk" d="M124.0,345.2 C267.0,345.2 267.0,430.3 410.0,430.3 L410.0,432.9 C267.0,432.9 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 962.280 (36,0% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,184.9 410.0,184.9 L410.0,187.4 C267.0,187.4 267.0,356.0 124.0,356.0 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 956.287 (36,7% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.0 C267.0,356.0 267.0,346.9 410.0,346.9 L410.0,348.8 C267.0,348.8 267.0,357.9 124.0,357.9 Z" fill="var(--s-outros)"><title>Caiado → Lula: 735.049 (28,2% de Caiado)</title></path>
+<path class="lk" d="M124.0,357.9 C267.0,357.9 267.0,385.6 410.0,385.6 L410.0,385.7 C267.0,385.7 267.0,358.0 124.0,358.0 Z" fill="var(--s-outros)"><title>Caiado → Branco: 59.787 (2,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.0 C267.0,358.0 267.0,395.9 410.0,395.9 L410.0,396.1 C267.0,396.1 267.0,358.2 124.0,358.2 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 86.268 (3,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.2 C267.0,358.2 267.0,432.9 410.0,432.9 L410.0,434.9 C267.0,434.9 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 767.759 (29,5% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,187.4 410.0,187.4 L410.0,188.2 C267.0,188.2 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Flávio: 287.777 (88,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,348.8 410.0,348.8 L410.0,348.9 C267.0,348.9 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Lula: 7.772 (2,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,385.7 410.0,385.7 L410.0,385.7 C267.0,385.7 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Branco: 5.703 (1,7% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,396.1 410.0,396.1 L410.0,396.2 C267.0,396.2 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 7.818 (2,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,434.9 410.0,434.9 L410.0,435.0 C267.0,435.0 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 17.412 (5,3% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,188.2 410.0,188.2 L410.0,188.3 C267.0,188.3 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 18.531 (7,1% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,348.9 410.0,348.9 L410.0,349.4 C267.0,349.4 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 199.631 (76,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,385.7 410.0,385.7 L410.0,385.7 C267.0,385.7 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 5.612 (2,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,396.2 410.0,396.2 L410.0,396.2 C267.0,396.2 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 22.212 (8,5% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,435.0 410.0,435.0 L410.0,435.0 C267.0,435.0 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 14.662 (5,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,188.3 410.0,188.3 L410.0,188.4 C267.0,188.4 267.0,379.7 124.0,379.7 Z" fill="var(--s-bn)"><title>Branco → Flávio: 36.514 (1,6% de Branco)</title></path>
+<path class="lk" d="M124.0,379.7 C267.0,379.7 267.0,349.4 410.0,349.4 L410.0,352.3 C267.0,352.3 267.0,382.4 124.0,382.4 Z" fill="var(--s-bn)"><title>Branco → Lula: 1.072.930 (46,6% de Branco)</title></path>
+<path class="lk" d="M124.0,382.4 C267.0,382.4 267.0,385.7 410.0,385.7 L410.0,386.8 C267.0,386.8 267.0,383.4 124.0,383.4 Z" fill="var(--s-bn)"><title>Branco → Branco: 401.488 (17,4% de Branco)</title></path>
+<path class="lk" d="M124.0,383.4 C267.0,383.4 267.0,396.2 410.0,396.2 L410.0,396.4 C267.0,396.4 267.0,383.5 124.0,383.5 Z" fill="var(--s-bn)"><title>Branco → Nulo: 53.064 (2,3% de Branco)</title></path>
+<path class="lk" d="M124.0,383.5 C267.0,383.5 267.0,435.0 410.0,435.0 L410.0,437.0 C267.0,437.0 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 736.825 (32,0% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,188.4 410.0,188.4 L410.0,188.5 C267.0,188.5 267.0,391.4 124.0,391.4 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 31.149 (0,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.4 C267.0,391.4 267.0,352.3 410.0,352.3 L410.0,356.8 C267.0,356.8 267.0,395.7 124.0,395.7 Z" fill="var(--s-bn)"><title>Nulo → Lula: 1.700.303 (46,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,395.7 C267.0,395.7 267.0,386.8 410.0,386.8 L410.0,386.9 C267.0,386.9 267.0,395.7 124.0,395.7 Z" fill="var(--s-bn)"><title>Nulo → Branco: 20.801 (0,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,395.7 C267.0,395.7 267.0,396.4 410.0,396.4 L410.0,399.2 C267.0,399.2 267.0,398.4 124.0,398.4 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 1.075.497 (29,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,398.4 C267.0,398.4 267.0,437.0 410.0,437.0 L410.0,439.3 C267.0,439.3 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 846.557 (23,0% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,188.5 410.0,188.5 L410.0,200.5 C267.0,200.5 267.0,417.7 124.0,417.7 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 4.506.541 (13,5% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.7 C267.0,417.7 267.0,356.8 410.0,356.8 L410.0,379.0 C267.0,379.0 267.0,438.3 124.0,438.3 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 8.253.079 (24,7% de Abstenção)</title></path>
+<path class="lk" d="M124.0,438.3 C267.0,438.3 267.0,386.9 410.0,386.9 L410.0,388.8 C267.0,388.8 267.0,440.1 124.0,440.1 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 723.638 (2,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,440.1 C267.0,440.1 267.0,399.2 410.0,399.2 L410.0,402.1 C267.0,402.1 267.0,442.8 124.0,442.8 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 1.076.594 (3,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,442.8 C267.0,442.8 267.0,439.3 410.0,439.3 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 18.909.841 (56,5% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div></div><h3>Modelo selecionado nos cenários admissíveis de comparecimento</h3><div class="grid3"><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · Mínimo admissível">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · Mínimo admissível</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,188.4 C267.0,188.4 267.0,178.0 124.0,178.0 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 55.317.659 (98,6% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.0 C267.0,178.0 267.0,206.5 410.0,206.5 L410.0,207.0 C267.0,207.0 267.0,178.4 124.0,178.4 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 157.705 (0,3% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.4 C267.0,178.4 267.0,385.0 410.0,385.0 L410.0,385.2 C267.0,385.2 267.0,178.6 124.0,178.6 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 71.130 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.6 C267.0,178.6 267.0,394.8 410.0,394.8 L410.0,395.1 C267.0,395.1 267.0,178.8 124.0,178.8 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 91.646 (0,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,178.8 C267.0,178.8 267.0,408.1 410.0,408.1 L410.0,409.4 C267.0,409.4 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 466.270 (0,8% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,188.4 410.0,188.4 L410.0,188.5 C267.0,188.5 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 1.936 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,207.0 410.0,207.0 L410.0,349.9 C267.0,349.9 267.0,318.8 124.0,318.8 Z" fill="var(--s-lula)"><title>Lula → Lula: 53.261.758 (98,9% de Lula)</title></path>
+<path class="lk" d="M124.0,318.8 C267.0,318.8 267.0,385.2 410.0,385.2 L410.0,385.2 C267.0,385.2 267.0,318.8 124.0,318.8 Z" fill="var(--s-lula)"><title>Lula → Branco: 6.766 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,318.8 C267.0,318.8 267.0,395.1 410.0,395.1 L410.0,395.3 C267.0,395.3 267.0,319.1 124.0,319.1 Z" fill="var(--s-lula)"><title>Lula → Nulo: 94.332 (0,2% de Lula)</title></path>
+<path class="lk" d="M124.0,319.1 C267.0,319.1 267.0,409.4 410.0,409.4 L410.0,410.8 C267.0,410.8 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 514.377 (1,0% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,188.5 410.0,188.5 L410.0,190.8 C267.0,190.8 267.0,328.6 124.0,328.6 Z" fill="var(--s-outros)"><title>Cury → Flávio: 885.120 (25,7% de Cury)</title></path>
+<path class="lk" d="M124.0,328.6 C267.0,328.6 267.0,349.9 410.0,349.9 L410.0,354.8 C267.0,354.8 267.0,333.2 124.0,333.2 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.837.407 (53,3% de Cury)</title></path>
+<path class="lk" d="M124.0,333.2 C267.0,333.2 267.0,385.2 410.0,385.2 L410.0,385.7 C267.0,385.7 267.0,333.7 124.0,333.7 Z" fill="var(--s-outros)"><title>Cury → Branco: 205.675 (6,0% de Cury)</title></path>
+<path class="lk" d="M124.0,333.7 C267.0,333.7 267.0,395.3 410.0,395.3 L410.0,396.1 C267.0,396.1 267.0,334.4 124.0,334.4 Z" fill="var(--s-outros)"><title>Cury → Nulo: 286.325 (8,3% de Cury)</title></path>
+<path class="lk" d="M124.0,334.4 C267.0,334.4 267.0,410.8 410.0,410.8 L410.0,411.4 C267.0,411.4 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 234.038 (6,8% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,190.8 410.0,190.8 L410.0,193.5 C267.0,193.5 267.0,343.4 124.0,343.4 Z" fill="var(--s-outros)"><title>Renan → Flávio: 977.298 (36,5% de Renan)</title></path>
+<path class="lk" d="M124.0,343.4 C267.0,343.4 267.0,354.8 410.0,354.8 L410.0,357.5 C267.0,357.5 267.0,345.9 124.0,345.9 Z" fill="var(--s-outros)"><title>Renan → Lula: 997.411 (37,3% de Renan)</title></path>
+<path class="lk" d="M124.0,345.9 C267.0,345.9 267.0,385.7 410.0,385.7 L410.0,386.1 C267.0,386.1 267.0,346.2 124.0,346.2 Z" fill="var(--s-outros)"><title>Renan → Branco: 129.550 (4,8% de Renan)</title></path>
+<path class="lk" d="M124.0,346.2 C267.0,346.2 267.0,396.1 410.0,396.1 L410.0,396.9 C267.0,396.9 267.0,347.0 124.0,347.0 Z" fill="var(--s-outros)"><title>Renan → Nulo: 303.978 (11,4% de Renan)</title></path>
+<path class="lk" d="M124.0,347.0 C267.0,347.0 267.0,411.4 410.0,411.4 L410.0,412.1 C267.0,412.1 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 267.596 (10,0% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,193.5 410.0,193.5 L410.0,197.0 C267.0,197.0 267.0,356.9 124.0,356.9 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 1.317.659 (50,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.9 C267.0,356.9 267.0,357.5 410.0,357.5 L410.0,359.8 C267.0,359.8 267.0,359.1 124.0,359.1 Z" fill="var(--s-outros)"><title>Caiado → Lula: 859.227 (33,0% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.1 C267.0,359.1 267.0,386.1 410.0,386.1 L410.0,386.4 C267.0,386.4 267.0,359.4 124.0,359.4 Z" fill="var(--s-outros)"><title>Caiado → Branco: 115.371 (4,4% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.4 C267.0,359.4 267.0,396.9 410.0,396.9 L410.0,397.3 C267.0,397.3 267.0,359.8 124.0,359.8 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 161.979 (6,2% de Caiado)</title></path>
+<path class="lk" d="M124.0,359.8 C267.0,359.8 267.0,412.1 410.0,412.1 L410.0,412.5 C267.0,412.5 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 150.914 (5,8% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,197.0 410.0,197.0 L410.0,197.7 C267.0,197.7 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Flávio: 250.305 (76,7% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,359.8 410.0,359.8 L410.0,359.9 C267.0,359.9 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Lula: 28.092 (8,6% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,386.4 410.0,386.4 L410.0,386.4 C267.0,386.4 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Branco: 5.428 (1,7% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,397.3 410.0,397.3 L410.0,397.4 C267.0,397.4 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 26.124 (8,0% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,412.5 410.0,412.5 L410.0,412.6 C267.0,412.6 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 16.533 (5,1% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,197.7 410.0,197.7 L410.0,197.7 C267.0,197.7 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 23.904 (9,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,359.9 410.0,359.9 L410.0,360.5 C267.0,360.5 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 209.863 (80,5% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,386.4 410.0,386.4 L410.0,386.4 C267.0,386.4 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 6.755 (2,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,397.4 410.0,397.4 L410.0,397.4 C267.0,397.4 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 13.772 (5,3% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,412.6 410.0,412.6 L410.0,412.6 C267.0,412.6 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 6.354 (2,4% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,197.7 410.0,197.7 L410.0,197.8 C267.0,197.8 267.0,379.7 124.0,379.7 Z" fill="var(--s-bn)"><title>Branco → Flávio: 32.009 (1,4% de Branco)</title></path>
+<path class="lk" d="M124.0,379.7 C267.0,379.7 267.0,360.5 410.0,360.5 L410.0,364.5 C267.0,364.5 267.0,383.4 124.0,383.4 Z" fill="var(--s-bn)"><title>Branco → Lula: 1.500.501 (65,2% de Branco)</title></path>
+<path class="lk" d="M124.0,383.4 C267.0,383.4 267.0,386.4 410.0,386.4 L410.0,388.1 C267.0,388.1 267.0,385.0 124.0,385.0 Z" fill="var(--s-bn)"><title>Branco → Branco: 620.188 (27,0% de Branco)</title></path>
+<path class="lk" d="M124.0,385.0 C267.0,385.0 267.0,397.4 410.0,397.4 L410.0,397.7 C267.0,397.7 267.0,385.2 124.0,385.2 Z" fill="var(--s-bn)"><title>Branco → Nulo: 80.915 (3,5% de Branco)</title></path>
+<path class="lk" d="M124.0,385.2 C267.0,385.2 267.0,412.6 410.0,412.6 L410.0,412.8 C267.0,412.8 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 67.207 (2,9% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,197.8 410.0,197.8 L410.0,198.0 C267.0,198.0 267.0,391.6 124.0,391.6 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 84.054 (2,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.6 C267.0,391.6 267.0,364.5 410.0,364.5 L410.0,369.8 C267.0,369.8 267.0,396.5 124.0,396.5 Z" fill="var(--s-bn)"><title>Nulo → Lula: 1.996.204 (54,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.5 C267.0,396.5 267.0,388.1 410.0,388.1 L410.0,388.3 C267.0,388.3 267.0,396.7 124.0,396.7 Z" fill="var(--s-bn)"><title>Nulo → Branco: 64.494 (1,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.7 C267.0,396.7 267.0,397.7 410.0,397.7 L410.0,401.4 C267.0,401.4 267.0,400.2 124.0,400.2 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 1.399.119 (38,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,400.2 C267.0,400.2 267.0,412.8 410.0,412.8 L410.0,413.1 C267.0,413.1 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 130.435 (3,5% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,198.0 410.0,198.0 L410.0,200.5 C267.0,200.5 267.0,408.8 124.0,408.8 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 936.097 (2,8% de Abstenção)</title></path>
+<path class="lk" d="M124.0,408.8 C267.0,408.8 267.0,369.8 410.0,369.8 L410.0,379.0 C267.0,379.0 267.0,417.3 124.0,417.3 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 3.408.063 (10,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.3 C267.0,417.3 267.0,388.3 410.0,388.3 L410.0,388.8 C267.0,388.8 267.0,417.9 124.0,417.9 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 205.138 (0,6% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.9 C267.0,417.9 267.0,401.4 410.0,401.4 L410.0,402.1 C267.0,402.1 267.0,418.5 124.0,418.5 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 265.115 (0,8% de Abstenção)</title></path>
+<path class="lk" d="M124.0,418.5 C267.0,418.5 267.0,413.1 410.0,413.1 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 28.655.280 (85,6% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · Alta persistência">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · Alta persistência</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,185.9 C267.0,185.9 267.0,175.6 124.0,175.6 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 54.360.213 (96,9% de Flávio)</title></path>
+<path class="lk" d="M124.0,175.6 C267.0,175.6 267.0,206.5 410.0,206.5 L410.0,206.9 C267.0,206.9 267.0,175.9 124.0,175.9 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 118.502 (0,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,175.9 C267.0,175.9 267.0,385.0 410.0,385.0 L410.0,385.1 C267.0,385.1 267.0,176.0 124.0,176.0 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 58.421 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,176.0 C267.0,176.0 267.0,394.8 410.0,394.8 L410.0,395.0 C267.0,395.0 267.0,176.2 124.0,176.2 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 59.952 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,176.2 C267.0,176.2 267.0,408.1 410.0,408.1 L410.0,412.2 C267.0,412.2 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 1.507.321 (2,7% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,185.9 410.0,185.9 L410.0,185.9 C267.0,185.9 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 24 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.9 410.0,206.9 L410.0,346.6 C267.0,346.6 267.0,315.8 124.0,315.8 Z" fill="var(--s-lula)"><title>Lula → Lula: 52.053.248 (96,6% de Lula)</title></path>
+<path class="lk" d="M124.0,315.8 C267.0,315.8 267.0,385.1 410.0,385.1 L410.0,385.1 C267.0,385.1 267.0,315.8 124.0,315.8 Z" fill="var(--s-lula)"><title>Lula → Branco: 526 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,315.8 C267.0,315.8 267.0,395.0 410.0,395.0 L410.0,395.1 C267.0,395.1 267.0,315.9 124.0,315.9 Z" fill="var(--s-lula)"><title>Lula → Nulo: 42.937 (0,1% de Lula)</title></path>
+<path class="lk" d="M124.0,315.9 C267.0,315.9 267.0,412.2 410.0,412.2 L410.0,417.0 C267.0,417.0 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 1.782.435 (3,3% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,185.9 410.0,185.9 L410.0,188.4 C267.0,188.4 267.0,328.7 124.0,328.7 Z" fill="var(--s-outros)"><title>Cury → Flávio: 934.832 (27,1% de Cury)</title></path>
+<path class="lk" d="M124.0,328.7 C267.0,328.7 267.0,346.6 410.0,346.6 L410.0,351.0 C267.0,351.0 267.0,332.9 124.0,332.9 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.671.377 (48,5% de Cury)</title></path>
+<path class="lk" d="M124.0,332.9 C267.0,332.9 267.0,385.1 410.0,385.1 L410.0,385.6 C267.0,385.6 267.0,333.3 124.0,333.3 Z" fill="var(--s-outros)"><title>Cury → Branco: 172.285 (5,0% de Cury)</title></path>
+<path class="lk" d="M124.0,333.3 C267.0,333.3 267.0,395.1 410.0,395.1 L410.0,395.7 C267.0,395.7 267.0,333.9 124.0,333.9 Z" fill="var(--s-outros)"><title>Cury → Nulo: 230.833 (6,7% de Cury)</title></path>
+<path class="lk" d="M124.0,333.9 C267.0,333.9 267.0,417.0 410.0,417.0 L410.0,418.1 C267.0,418.1 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 439.238 (12,7% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,188.4 410.0,188.4 L410.0,190.4 C267.0,190.4 267.0,342.8 124.0,342.8 Z" fill="var(--s-outros)"><title>Renan → Flávio: 745.373 (27,9% de Renan)</title></path>
+<path class="lk" d="M124.0,342.8 C267.0,342.8 267.0,351.0 410.0,351.0 L410.0,353.3 C267.0,353.3 267.0,344.9 124.0,344.9 Z" fill="var(--s-outros)"><title>Renan → Lula: 825.263 (30,8% de Renan)</title></path>
+<path class="lk" d="M124.0,344.9 C267.0,344.9 267.0,385.6 410.0,385.6 L410.0,385.8 C267.0,385.8 267.0,345.1 124.0,345.1 Z" fill="var(--s-outros)"><title>Renan → Branco: 82.203 (3,1% de Renan)</title></path>
+<path class="lk" d="M124.0,345.1 C267.0,345.1 267.0,395.7 410.0,395.7 L410.0,396.5 C267.0,396.5 267.0,345.8 124.0,345.8 Z" fill="var(--s-outros)"><title>Renan → Nulo: 277.063 (10,4% de Renan)</title></path>
+<path class="lk" d="M124.0,345.8 C267.0,345.8 267.0,418.1 410.0,418.1 L410.0,420.1 C267.0,420.1 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 745.931 (27,9% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,190.4 410.0,190.4 L410.0,193.2 C267.0,193.2 267.0,356.3 124.0,356.3 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 1.058.704 (40,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.3 C267.0,356.3 267.0,353.3 410.0,353.3 L410.0,355.3 C267.0,355.3 267.0,358.2 124.0,358.2 Z" fill="var(--s-outros)"><title>Caiado → Lula: 781.702 (30,0% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.2 C267.0,358.2 267.0,385.8 410.0,385.8 L410.0,386.0 C267.0,386.0 267.0,358.4 124.0,358.4 Z" fill="var(--s-outros)"><title>Caiado → Branco: 59.815 (2,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.4 C267.0,358.4 267.0,396.5 410.0,396.5 L410.0,396.8 C267.0,396.8 267.0,358.7 124.0,358.7 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 113.689 (4,4% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.7 C267.0,358.7 267.0,420.1 410.0,420.1 L410.0,421.7 C267.0,421.7 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 591.241 (22,7% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,193.2 410.0,193.2 L410.0,193.9 C267.0,193.9 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Flávio: 251.836 (77,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,355.3 410.0,355.3 L410.0,355.4 C267.0,355.4 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Lula: 11.445 (3,5% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,386.0 410.0,386.0 L410.0,386.0 C267.0,386.0 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Branco: 1.862 (0,6% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,396.8 410.0,396.8 L410.0,396.8 C267.0,396.8 267.0,366.8 124.0,366.8 Z" fill="var(--s-outros)"><title>Zema → Nulo: 19.889 (6,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.8 C267.0,366.8 267.0,421.7 410.0,421.7 L410.0,421.8 C267.0,421.8 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 41.450 (12,7% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,193.9 410.0,193.9 L410.0,194.0 C267.0,194.0 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 26.105 (10,0% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,355.4 410.0,355.4 L410.0,355.9 C267.0,355.9 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 206.374 (79,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,386.0 410.0,386.0 L410.0,386.0 C267.0,386.0 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 5.721 (2,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,396.8 410.0,396.8 L410.0,396.9 C267.0,396.9 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 15.341 (5,9% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,421.8 410.0,421.8 L410.0,421.9 C267.0,421.9 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 7.107 (2,7% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,194.0 410.0,194.0 L410.0,194.0 C267.0,194.0 267.0,379.6 124.0,379.6 Z" fill="var(--s-bn)"><title>Branco → Flávio: 14.733 (0,6% de Branco)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,355.9 410.0,355.9 L410.0,359.2 C267.0,359.2 267.0,382.7 124.0,382.7 Z" fill="var(--s-bn)"><title>Branco → Lula: 1.228.685 (53,4% de Branco)</title></path>
+<path class="lk" d="M124.0,382.7 C267.0,382.7 267.0,386.0 410.0,386.0 L410.0,387.3 C267.0,387.3 267.0,383.9 124.0,383.9 Z" fill="var(--s-bn)"><title>Branco → Branco: 488.425 (21,2% de Branco)</title></path>
+<path class="lk" d="M124.0,383.9 C267.0,383.9 267.0,396.9 410.0,396.9 L410.0,397.0 C267.0,397.0 267.0,384.1 124.0,384.1 Z" fill="var(--s-bn)"><title>Branco → Nulo: 61.002 (2,7% de Branco)</title></path>
+<path class="lk" d="M124.0,384.1 C267.0,384.1 267.0,421.9 410.0,421.9 L410.0,423.2 C267.0,423.2 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 507.977 (22,1% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,194.0 410.0,194.0 L410.0,194.1 C267.0,194.1 267.0,391.5 124.0,391.5 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 46.762 (1,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.5 C267.0,391.5 267.0,359.2 410.0,359.2 L410.0,364.2 C267.0,364.2 267.0,396.1 124.0,396.1 Z" fill="var(--s-bn)"><title>Nulo → Lula: 1.858.222 (50,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.1 C267.0,396.1 267.0,387.3 410.0,387.3 L410.0,387.4 C267.0,387.4 267.0,396.2 124.0,396.2 Z" fill="var(--s-bn)"><title>Nulo → Branco: 32.805 (0,9% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.2 C267.0,396.2 267.0,397.0 410.0,397.0 L410.0,400.4 C267.0,400.4 267.0,399.3 124.0,399.3 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 1.246.084 (33,9% de Nulo)</title></path>
+<path class="lk" d="M124.0,399.3 C267.0,399.3 267.0,423.2 410.0,423.2 L410.0,424.5 C267.0,424.5 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 490.434 (13,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,194.1 410.0,194.1 L410.0,200.5 C267.0,200.5 267.0,412.5 124.0,412.5 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 2.387.458 (7,1% de Abstenção)</title></path>
+<path class="lk" d="M124.0,412.5 C267.0,412.5 267.0,364.2 410.0,364.2 L410.0,379.0 C267.0,379.0 267.0,426.2 124.0,426.2 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 5.501.414 (16,4% de Abstenção)</title></path>
+<path class="lk" d="M124.0,426.2 C267.0,426.2 267.0,387.4 410.0,387.4 L410.0,388.8 C267.0,388.8 267.0,427.5 124.0,427.5 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 528.433 (1,6% de Abstenção)</title></path>
+<path class="lk" d="M124.0,427.5 C267.0,427.5 267.0,400.4 410.0,400.4 L410.0,402.1 C267.0,402.1 267.0,429.1 124.0,429.1 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 656.517 (2,0% de Abstenção)</title></path>
+<path class="lk" d="M124.0,429.1 C267.0,429.1 267.0,424.5 410.0,424.5 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 24.395.871 (72,9% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · Persistência intermediária">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · Persistência intermediária</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,180.8 C267.0,180.8 267.0,170.9 124.0,170.9 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 52.479.158 (93,5% de Flávio)</title></path>
+<path class="lk" d="M124.0,170.9 C267.0,170.9 267.0,206.5 410.0,206.5 L410.0,206.8 C267.0,206.8 267.0,171.1 124.0,171.1 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 80.622 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.1 C267.0,171.1 267.0,385.0 410.0,385.0 L410.0,385.1 C267.0,385.1 267.0,171.2 124.0,171.2 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 34.319 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.2 C267.0,171.2 267.0,394.8 410.0,394.8 L410.0,394.9 C267.0,394.9 267.0,171.3 124.0,171.3 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 34.318 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,171.3 C267.0,171.3 267.0,408.1 410.0,408.1 L410.0,417.5 C267.0,417.5 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 3.475.992 (6,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,180.8 410.0,180.8 L410.0,180.8 C267.0,180.8 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 1.970 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.8 410.0,206.8 L410.0,340.1 C267.0,340.1 267.0,309.9 124.0,309.9 Z" fill="var(--s-lula)"><title>Lula → Lula: 49.686.577 (92,2% de Lula)</title></path>
+<path class="lk" d="M124.0,309.9 C267.0,309.9 267.0,394.9 410.0,394.9 L410.0,395.0 C267.0,395.0 267.0,310.0 124.0,310.0 Z" fill="var(--s-lula)"><title>Lula → Nulo: 23.414 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,310.0 C267.0,310.0 267.0,417.5 410.0,417.5 L410.0,428.6 C267.0,428.6 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 4.167.209 (7,7% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,180.8 410.0,180.8 L410.0,182.9 C267.0,182.9 267.0,328.3 124.0,328.3 Z" fill="var(--s-outros)"><title>Cury → Flávio: 783.859 (22,7% de Cury)</title></path>
+<path class="lk" d="M124.0,328.3 C267.0,328.3 267.0,340.1 410.0,340.1 L410.0,344.8 C267.0,344.8 267.0,332.7 124.0,332.7 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.761.806 (51,1% de Cury)</title></path>
+<path class="lk" d="M124.0,332.7 C267.0,332.7 267.0,385.1 410.0,385.1 L410.0,385.4 C267.0,385.4 267.0,333.0 124.0,333.0 Z" fill="var(--s-outros)"><title>Cury → Branco: 125.379 (3,6% de Cury)</title></path>
+<path class="lk" d="M124.0,333.0 C267.0,333.0 267.0,395.0 410.0,395.0 L410.0,395.4 C267.0,395.4 267.0,333.4 124.0,333.4 Z" fill="var(--s-outros)"><title>Cury → Nulo: 167.054 (4,8% de Cury)</title></path>
+<path class="lk" d="M124.0,333.4 C267.0,333.4 267.0,428.6 410.0,428.6 L410.0,430.3 C267.0,430.3 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 610.468 (17,7% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,182.9 410.0,182.9 L410.0,184.9 C267.0,184.9 267.0,342.8 124.0,342.8 Z" fill="var(--s-outros)"><title>Renan → Flávio: 724.256 (27,1% de Renan)</title></path>
+<path class="lk" d="M124.0,342.8 C267.0,342.8 267.0,344.8 410.0,344.8 L410.0,346.9 C267.0,346.9 267.0,344.7 124.0,344.7 Z" fill="var(--s-outros)"><title>Renan → Lula: 758.463 (28,3% de Renan)</title></path>
+<path class="lk" d="M124.0,344.7 C267.0,344.7 267.0,385.4 410.0,385.4 L410.0,385.6 C267.0,385.6 267.0,344.8 124.0,344.8 Z" fill="var(--s-outros)"><title>Renan → Branco: 53.769 (2,0% de Renan)</title></path>
+<path class="lk" d="M124.0,344.8 C267.0,344.8 267.0,395.4 410.0,395.4 L410.0,395.9 C267.0,395.9 267.0,345.2 124.0,345.2 Z" fill="var(--s-outros)"><title>Renan → Nulo: 177.066 (6,6% de Renan)</title></path>
+<path class="lk" d="M124.0,345.2 C267.0,345.2 267.0,430.3 410.0,430.3 L410.0,432.9 C267.0,432.9 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 962.280 (36,0% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,184.9 410.0,184.9 L410.0,187.4 C267.0,187.4 267.0,356.0 124.0,356.0 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 956.287 (36,7% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.0 C267.0,356.0 267.0,346.9 410.0,346.9 L410.0,348.8 C267.0,348.8 267.0,357.9 124.0,357.9 Z" fill="var(--s-outros)"><title>Caiado → Lula: 735.049 (28,2% de Caiado)</title></path>
+<path class="lk" d="M124.0,357.9 C267.0,357.9 267.0,385.6 410.0,385.6 L410.0,385.7 C267.0,385.7 267.0,358.0 124.0,358.0 Z" fill="var(--s-outros)"><title>Caiado → Branco: 59.787 (2,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.0 C267.0,358.0 267.0,395.9 410.0,395.9 L410.0,396.1 C267.0,396.1 267.0,358.2 124.0,358.2 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 86.268 (3,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,358.2 C267.0,358.2 267.0,432.9 410.0,432.9 L410.0,434.9 C267.0,434.9 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 767.759 (29,5% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,187.4 410.0,187.4 L410.0,188.2 C267.0,188.2 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Flávio: 287.777 (88,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,348.8 410.0,348.8 L410.0,348.9 C267.0,348.9 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Lula: 7.772 (2,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,385.7 410.0,385.7 L410.0,385.7 C267.0,385.7 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Branco: 5.703 (1,7% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,396.1 410.0,396.1 L410.0,396.2 C267.0,396.2 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 7.818 (2,4% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,434.9 410.0,434.9 L410.0,435.0 C267.0,435.0 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 17.412 (5,3% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,188.2 410.0,188.2 L410.0,188.3 C267.0,188.3 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 18.531 (7,1% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,348.9 410.0,348.9 L410.0,349.4 C267.0,349.4 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 199.631 (76,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,385.7 410.0,385.7 L410.0,385.7 C267.0,385.7 267.0,373.5 124.0,373.5 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 5.612 (2,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.5 C267.0,373.5 267.0,396.2 410.0,396.2 L410.0,396.2 C267.0,396.2 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 22.212 (8,5% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.6 C267.0,373.6 267.0,435.0 410.0,435.0 L410.0,435.0 C267.0,435.0 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 14.662 (5,6% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,188.3 410.0,188.3 L410.0,188.4 C267.0,188.4 267.0,379.7 124.0,379.7 Z" fill="var(--s-bn)"><title>Branco → Flávio: 36.514 (1,6% de Branco)</title></path>
+<path class="lk" d="M124.0,379.7 C267.0,379.7 267.0,349.4 410.0,349.4 L410.0,352.3 C267.0,352.3 267.0,382.4 124.0,382.4 Z" fill="var(--s-bn)"><title>Branco → Lula: 1.072.930 (46,6% de Branco)</title></path>
+<path class="lk" d="M124.0,382.4 C267.0,382.4 267.0,385.7 410.0,385.7 L410.0,386.8 C267.0,386.8 267.0,383.4 124.0,383.4 Z" fill="var(--s-bn)"><title>Branco → Branco: 401.488 (17,4% de Branco)</title></path>
+<path class="lk" d="M124.0,383.4 C267.0,383.4 267.0,396.2 410.0,396.2 L410.0,396.4 C267.0,396.4 267.0,383.5 124.0,383.5 Z" fill="var(--s-bn)"><title>Branco → Nulo: 53.064 (2,3% de Branco)</title></path>
+<path class="lk" d="M124.0,383.5 C267.0,383.5 267.0,435.0 410.0,435.0 L410.0,437.0 C267.0,437.0 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 736.825 (32,0% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,188.4 410.0,188.4 L410.0,188.5 C267.0,188.5 267.0,391.4 124.0,391.4 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 31.149 (0,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.4 C267.0,391.4 267.0,352.3 410.0,352.3 L410.0,356.8 C267.0,356.8 267.0,395.7 124.0,395.7 Z" fill="var(--s-bn)"><title>Nulo → Lula: 1.700.303 (46,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,395.7 C267.0,395.7 267.0,386.8 410.0,386.8 L410.0,386.9 C267.0,386.9 267.0,395.7 124.0,395.7 Z" fill="var(--s-bn)"><title>Nulo → Branco: 20.801 (0,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,395.7 C267.0,395.7 267.0,396.4 410.0,396.4 L410.0,399.2 C267.0,399.2 267.0,398.4 124.0,398.4 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 1.075.497 (29,3% de Nulo)</title></path>
+<path class="lk" d="M124.0,398.4 C267.0,398.4 267.0,437.0 410.0,437.0 L410.0,439.3 C267.0,439.3 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 846.557 (23,0% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,188.5 410.0,188.5 L410.0,200.5 C267.0,200.5 267.0,417.7 124.0,417.7 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 4.506.541 (13,5% de Abstenção)</title></path>
+<path class="lk" d="M124.0,417.7 C267.0,417.7 267.0,356.8 410.0,356.8 L410.0,379.0 C267.0,379.0 267.0,438.3 124.0,438.3 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 8.253.079 (24,7% de Abstenção)</title></path>
+<path class="lk" d="M124.0,438.3 C267.0,438.3 267.0,386.9 410.0,386.9 L410.0,388.8 C267.0,388.8 267.0,440.1 124.0,440.1 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 723.638 (2,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,440.1 C267.0,440.1 267.0,399.2 410.0,399.2 L410.0,402.1 C267.0,402.1 267.0,442.8 124.0,442.8 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 1.076.594 (3,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,442.8 C267.0,442.8 267.0,439.3 410.0,439.3 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 18.909.841 (56,5% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · Independência condicional">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · Independência condicional</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,175.9 C267.0,175.9 267.0,166.4 124.0,166.4 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 50.653.415 (90,3% de Flávio)</title></path>
+<path class="lk" d="M124.0,166.4 C267.0,166.4 267.0,206.5 410.0,206.5 L410.0,206.7 C267.0,206.7 267.0,166.5 124.0,166.5 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 66.123 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,166.5 C267.0,166.5 267.0,385.0 410.0,385.0 L410.0,385.0 C267.0,385.0 267.0,166.6 124.0,166.6 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 19.838 (0,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,166.6 C267.0,166.6 267.0,394.8 410.0,394.8 L410.0,394.9 C267.0,394.9 267.0,166.6 124.0,166.6 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 18.408 (0,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,166.6 C267.0,166.6 267.0,408.1 410.0,408.1 L410.0,422.5 C267.0,422.5 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 5.346.625 (9,5% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,175.9 410.0,175.9 L410.0,175.9 C267.0,175.9 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 24 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.7 410.0,206.7 L410.0,326.4 C267.0,326.4 267.0,297.2 124.0,297.2 Z" fill="var(--s-lula)"><title>Lula → Lula: 44.584.012 (82,7% de Lula)</title></path>
+<path class="lk" d="M124.0,297.2 C267.0,297.2 267.0,394.9 410.0,394.9 L410.0,394.9 C267.0,394.9 267.0,297.2 124.0,297.2 Z" fill="var(--s-lula)"><title>Lula → Nulo: 15.320 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,297.2 C267.0,297.2 267.0,422.5 410.0,422.5 L410.0,447.4 C267.0,447.4 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 9.279.814 (17,2% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,175.9 410.0,175.9 L410.0,177.5 C267.0,177.5 267.0,327.8 124.0,327.8 Z" fill="var(--s-outros)"><title>Cury → Flávio: 577.948 (16,8% de Cury)</title></path>
+<path class="lk" d="M124.0,327.8 C267.0,327.8 267.0,326.4 410.0,326.4 L410.0,330.9 C267.0,330.9 267.0,332.1 124.0,332.1 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.704.837 (49,4% de Cury)</title></path>
+<path class="lk" d="M124.0,332.1 C267.0,332.1 267.0,385.0 410.0,385.0 L410.0,385.2 C267.0,385.2 267.0,332.2 124.0,332.2 Z" fill="var(--s-outros)"><title>Cury → Branco: 56.528 (1,6% de Cury)</title></path>
+<path class="lk" d="M124.0,332.2 C267.0,332.2 267.0,394.9 410.0,394.9 L410.0,395.1 C267.0,395.1 267.0,332.4 124.0,332.4 Z" fill="var(--s-outros)"><title>Cury → Nulo: 70.586 (2,0% de Cury)</title></path>
+<path class="lk" d="M124.0,332.4 C267.0,332.4 267.0,447.4 410.0,447.4 L410.0,450.2 C267.0,450.2 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 1.038.666 (30,1% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,177.5 410.0,177.5 L410.0,179.0 C267.0,179.0 267.0,342.4 124.0,342.4 Z" fill="var(--s-outros)"><title>Renan → Flávio: 570.638 (21,3% de Renan)</title></path>
+<path class="lk" d="M124.0,342.4 C267.0,342.4 267.0,330.9 410.0,330.9 L410.0,332.4 C267.0,332.4 267.0,343.7 124.0,343.7 Z" fill="var(--s-outros)"><title>Renan → Lula: 524.784 (19,6% de Renan)</title></path>
+<path class="lk" d="M124.0,343.7 C267.0,343.7 267.0,385.2 410.0,385.2 L410.0,385.3 C267.0,385.3 267.0,343.8 124.0,343.8 Z" fill="var(--s-outros)"><title>Renan → Branco: 34.284 (1,3% de Renan)</title></path>
+<path class="lk" d="M124.0,343.8 C267.0,343.8 267.0,395.1 410.0,395.1 L410.0,395.3 C267.0,395.3 267.0,343.9 124.0,343.9 Z" fill="var(--s-outros)"><title>Renan → Nulo: 67.300 (2,5% de Renan)</title></path>
+<path class="lk" d="M124.0,343.9 C267.0,343.9 267.0,450.2 410.0,450.2 L410.0,454.1 C267.0,454.1 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 1.478.827 (55,3% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,179.0 410.0,179.0 L410.0,181.1 C267.0,181.1 267.0,355.6 124.0,355.6 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 767.567 (29,5% de Caiado)</title></path>
+<path class="lk" d="M124.0,355.6 C267.0,355.6 267.0,332.4 410.0,332.4 L410.0,333.7 C267.0,333.7 267.0,356.8 124.0,356.8 Z" fill="var(--s-outros)"><title>Caiado → Lula: 517.684 (19,9% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.8 C267.0,356.8 267.0,385.3 410.0,385.3 L410.0,385.3 C267.0,385.3 267.0,356.9 124.0,356.9 Z" fill="var(--s-outros)"><title>Caiado → Branco: 23.383 (0,9% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.9 C267.0,356.9 267.0,395.3 410.0,395.3 L410.0,395.4 C267.0,395.4 267.0,357.0 124.0,357.0 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 45.105 (1,7% de Caiado)</title></path>
+<path class="lk" d="M124.0,357.0 C267.0,357.0 267.0,454.1 410.0,454.1 L410.0,457.5 C267.0,457.5 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 1.251.412 (48,0% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,181.1 410.0,181.1 L410.0,181.8 C267.0,181.8 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Flávio: 287.310 (88,0% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,333.7 410.0,333.7 L410.0,333.8 C267.0,333.8 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Lula: 6.821 (2,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,385.3 410.0,385.3 L410.0,385.3 C267.0,385.3 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Branco: 631 (0,2% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,395.4 410.0,395.4 L410.0,395.4 C267.0,395.4 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 6.850 (2,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,457.5 410.0,457.5 L410.0,457.6 C267.0,457.6 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 24.870 (7,6% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,181.8 410.0,181.8 L410.0,181.9 C267.0,181.9 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 22.575 (8,7% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,333.8 410.0,333.8 L410.0,334.1 C267.0,334.1 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 119.125 (45,7% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,385.3 410.0,385.3 L410.0,385.3 C267.0,385.3 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 2.709 (1,0% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,395.4 410.0,395.4 L410.0,395.5 C267.0,395.5 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 11.448 (4,4% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,457.6 410.0,457.6 L410.0,457.8 C267.0,457.8 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 104.791 (40,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,181.9 410.0,181.9 L410.0,182.0 C267.0,182.0 267.0,379.7 124.0,379.7 Z" fill="var(--s-bn)"><title>Branco → Flávio: 23.389 (1,0% de Branco)</title></path>
+<path class="lk" d="M124.0,379.7 C267.0,379.7 267.0,334.1 410.0,334.1 L410.0,336.3 C267.0,336.3 267.0,381.7 124.0,381.7 Z" fill="var(--s-bn)"><title>Branco → Lula: 810.466 (35,2% de Branco)</title></path>
+<path class="lk" d="M124.0,381.7 C267.0,381.7 267.0,385.3 410.0,385.3 L410.0,386.2 C267.0,386.2 267.0,382.5 124.0,382.5 Z" fill="var(--s-bn)"><title>Branco → Branco: 326.193 (14,2% de Branco)</title></path>
+<path class="lk" d="M124.0,382.5 C267.0,382.5 267.0,395.5 410.0,395.5 L410.0,395.5 C267.0,395.5 267.0,382.6 124.0,382.6 Z" fill="var(--s-bn)"><title>Branco → Nulo: 36.170 (1,6% de Branco)</title></path>
+<path class="lk" d="M124.0,382.6 C267.0,382.6 267.0,457.8 410.0,457.8 L410.0,460.8 C267.0,460.8 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 1.104.604 (48,0% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,182.0 410.0,182.0 L410.0,182.0 C267.0,182.0 267.0,391.4 124.0,391.4 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 5.365 (0,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.4 C267.0,391.4 267.0,336.3 410.0,336.3 L410.0,339.6 C267.0,339.6 267.0,394.5 124.0,394.5 Z" fill="var(--s-bn)"><title>Nulo → Lula: 1.241.094 (33,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,394.5 C267.0,394.5 267.0,386.2 410.0,386.2 L410.0,386.2 C267.0,386.2 267.0,394.5 124.0,394.5 Z" fill="var(--s-bn)"><title>Nulo → Branco: 2.034 (0,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,394.5 C267.0,394.5 267.0,395.5 410.0,395.5 L410.0,397.5 C267.0,397.5 267.0,396.3 124.0,396.3 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 719.220 (19,6% de Nulo)</title></path>
+<path class="lk" d="M124.0,396.3 C267.0,396.3 267.0,460.8 410.0,460.8 L410.0,465.4 C267.0,465.4 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 1.706.594 (46,4% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,182.0 410.0,182.0 L410.0,200.5 C267.0,200.5 267.0,423.8 124.0,423.8 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 6.917.810 (20,7% de Abstenção)</title></path>
+<path class="lk" d="M124.0,423.8 C267.0,423.8 267.0,339.6 410.0,339.6 L410.0,379.0 C267.0,379.0 267.0,460.4 124.0,460.4 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 14.681.285 (43,9% de Abstenção)</title></path>
+<path class="lk" d="M124.0,460.4 C267.0,460.4 267.0,386.2 410.0,386.2 L410.0,388.8 C267.0,388.8 267.0,462.8 124.0,462.8 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 964.897 (2,9% de Abstenção)</title></path>
+<path class="lk" d="M124.0,462.8 C267.0,462.8 267.0,397.5 410.0,397.5 L410.0,402.1 C267.0,402.1 267.0,467.1 124.0,467.1 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 1.732.898 (5,2% de Abstenção)</title></path>
+<path class="lk" d="M124.0,467.1 C267.0,467.1 267.0,465.4 410.0,465.4 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 9.172.803 (27,4% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div><div><svg viewBox="0 0 520 560" width="100%" role="img" aria-label="M3 · LP por UF · Máximo admissível">
+<text x="260.0" y="18" text-anchor="middle" style="font-weight:600">M3 · LP por UF · Máximo admissível</text>
+<text class="sec" x="110" y="32" text-anchor="end">1º turno</text><text class="sec" x="424" y="32">2º turno</text>
+<path class="lk" d="M124.0,40.0 C267.0,40.0 267.0,40.0 410.0,40.0 L410.0,172.1 C267.0,172.1 267.0,162.8 124.0,162.8 Z" fill="var(--s-flavio)"><title>Flávio → Flávio: 49.210.482 (87,7% de Flávio)</title></path>
+<path class="lk" d="M124.0,162.8 C267.0,162.8 267.0,206.5 410.0,206.5 L410.0,206.7 C267.0,206.7 267.0,162.9 124.0,162.9 Z" fill="var(--s-flavio)"><title>Flávio → Lula: 45.872 (0,1% de Flávio)</title></path>
+<path class="lk" d="M124.0,162.9 C267.0,162.9 267.0,385.0 410.0,385.0 L410.0,385.0 C267.0,385.0 267.0,162.9 124.0,162.9 Z" fill="var(--s-flavio)"><title>Flávio → Branco: 9.950 (0,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,162.9 C267.0,162.9 267.0,394.8 410.0,394.8 L410.0,394.8 C267.0,394.8 267.0,162.9 124.0,162.9 Z" fill="var(--s-flavio)"><title>Flávio → Nulo: 5.392 (0,0% de Flávio)</title></path>
+<path class="lk" d="M124.0,162.9 C267.0,162.9 267.0,408.1 410.0,408.1 L410.0,426.5 C267.0,426.5 267.0,180.0 124.0,180.0 Z" fill="var(--s-flavio)"><title>Flávio → Abstenção: 6.832.713 (12,2% de Flávio)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,172.1 410.0,172.1 L410.0,172.1 C267.0,172.1 267.0,186.0 124.0,186.0 Z" fill="var(--s-lula)"><title>Lula → Flávio: 24 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,186.0 C267.0,186.0 267.0,206.7 410.0,206.7 L410.0,319.9 C267.0,319.9 267.0,291.2 124.0,291.2 Z" fill="var(--s-lula)"><title>Lula → Lula: 42.191.447 (78,3% de Lula)</title></path>
+<path class="lk" d="M124.0,291.2 C267.0,291.2 267.0,394.8 410.0,394.8 L410.0,394.9 C267.0,394.9 267.0,291.2 124.0,291.2 Z" fill="var(--s-lula)"><title>Lula → Nulo: 8.293 (0,0% de Lula)</title></path>
+<path class="lk" d="M124.0,291.2 C267.0,291.2 267.0,426.5 410.0,426.5 L410.0,457.8 C267.0,457.8 267.0,320.4 124.0,320.4 Z" fill="var(--s-lula)"><title>Lula → Abstenção: 11.679.405 (21,7% de Lula)</title></path>
+<path class="lk" d="M124.0,326.4 C267.0,326.4 267.0,172.1 410.0,172.1 L410.0,174.0 C267.0,174.0 267.0,328.2 124.0,328.2 Z" fill="var(--s-outros)"><title>Cury → Flávio: 720.256 (20,9% de Cury)</title></path>
+<path class="lk" d="M124.0,328.2 C267.0,328.2 267.0,319.9 410.0,319.9 L410.0,324.6 C267.0,324.6 267.0,332.5 124.0,332.5 Z" fill="var(--s-outros)"><title>Cury → Lula: 1.752.182 (50,8% de Cury)</title></path>
+<path class="lk" d="M124.0,332.5 C267.0,332.5 267.0,385.0 410.0,385.0 L410.0,385.1 C267.0,385.1 267.0,332.6 124.0,332.6 Z" fill="var(--s-outros)"><title>Cury → Branco: 32.587 (0,9% de Cury)</title></path>
+<path class="lk" d="M124.0,332.6 C267.0,332.6 267.0,394.9 410.0,394.9 L410.0,395.1 C267.0,395.1 267.0,332.8 124.0,332.8 Z" fill="var(--s-outros)"><title>Cury → Nulo: 88.121 (2,6% de Cury)</title></path>
+<path class="lk" d="M124.0,332.8 C267.0,332.8 267.0,457.8 410.0,457.8 L410.0,460.1 C267.0,460.1 267.0,335.0 124.0,335.0 Z" fill="var(--s-outros)"><title>Cury → Abstenção: 855.419 (24,8% de Cury)</title></path>
+<path class="lk" d="M124.0,341.0 C267.0,341.0 267.0,174.0 410.0,174.0 L410.0,175.4 C267.0,175.4 267.0,342.3 124.0,342.3 Z" fill="var(--s-outros)"><title>Renan → Flávio: 521.629 (19,5% de Renan)</title></path>
+<path class="lk" d="M124.0,342.3 C267.0,342.3 267.0,324.6 410.0,324.6 L410.0,325.7 C267.0,325.7 267.0,343.3 124.0,343.3 Z" fill="var(--s-outros)"><title>Renan → Lula: 411.196 (15,4% de Renan)</title></path>
+<path class="lk" d="M124.0,343.3 C267.0,343.3 267.0,385.1 410.0,385.1 L410.0,385.2 C267.0,385.2 267.0,343.3 124.0,343.3 Z" fill="var(--s-outros)"><title>Renan → Branco: 21.123 (0,8% de Renan)</title></path>
+<path class="lk" d="M124.0,343.3 C267.0,343.3 267.0,395.1 410.0,395.1 L410.0,395.2 C267.0,395.2 267.0,343.5 124.0,343.5 Z" fill="var(--s-outros)"><title>Renan → Nulo: 45.211 (1,7% de Renan)</title></path>
+<path class="lk" d="M124.0,343.5 C267.0,343.5 267.0,460.1 410.0,460.1 L410.0,464.6 C267.0,464.6 267.0,347.6 124.0,347.6 Z" fill="var(--s-outros)"><title>Renan → Abstenção: 1.676.675 (62,7% de Renan)</title></path>
+<path class="lk" d="M124.0,353.6 C267.0,353.6 267.0,175.4 410.0,175.4 L410.0,177.3 C267.0,177.3 267.0,355.5 124.0,355.5 Z" fill="var(--s-outros)"><title>Caiado → Flávio: 727.922 (27,9% de Caiado)</title></path>
+<path class="lk" d="M124.0,355.5 C267.0,355.5 267.0,325.7 410.0,325.7 L410.0,326.8 C267.0,326.8 267.0,356.5 124.0,356.5 Z" fill="var(--s-outros)"><title>Caiado → Lula: 406.907 (15,6% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.5 C267.0,356.5 267.0,385.2 410.0,385.2 L410.0,385.2 C267.0,385.2 267.0,356.5 124.0,356.5 Z" fill="var(--s-outros)"><title>Caiado → Branco: 10.708 (0,4% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.5 C267.0,356.5 267.0,395.2 410.0,395.2 L410.0,395.3 C267.0,395.3 267.0,356.6 124.0,356.6 Z" fill="var(--s-outros)"><title>Caiado → Nulo: 32.796 (1,3% de Caiado)</title></path>
+<path class="lk" d="M124.0,356.6 C267.0,356.6 267.0,464.6 410.0,464.6 L410.0,468.4 C267.0,468.4 267.0,360.1 124.0,360.1 Z" fill="var(--s-outros)"><title>Caiado → Abstenção: 1.426.818 (54,8% de Caiado)</title></path>
+<path class="lk" d="M124.0,366.1 C267.0,366.1 267.0,177.3 410.0,177.3 L410.0,178.1 C267.0,178.1 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Flávio: 287.671 (88,1% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,326.8 410.0,326.8 L410.0,326.8 C267.0,326.8 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Lula: 5.733 (1,8% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,385.2 410.0,385.2 L410.0,385.2 C267.0,385.2 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Branco: 943 (0,3% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,395.3 410.0,395.3 L410.0,395.3 C267.0,395.3 267.0,366.9 124.0,366.9 Z" fill="var(--s-outros)"><title>Zema → Nulo: 3.288 (1,0% de Zema)</title></path>
+<path class="lk" d="M124.0,366.9 C267.0,366.9 267.0,468.4 410.0,468.4 L410.0,468.5 C267.0,468.5 267.0,367.0 124.0,367.0 Z" fill="var(--s-outros)"><title>Zema → Abstenção: 28.848 (8,8% de Zema)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,178.1 410.0,178.1 L410.0,178.2 C267.0,178.2 267.0,373.0 124.0,373.0 Z" fill="var(--s-outros)"><title>Outros 6 → Flávio: 19.420 (7,5% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.0 C267.0,373.0 267.0,326.8 410.0,326.8 L410.0,327.1 C267.0,327.1 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Lula: 113.381 (43,5% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,385.2 410.0,385.2 L410.0,385.2 C267.0,385.2 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Branco: 2.956 (1,1% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,395.3 410.0,395.3 L410.0,395.3 C267.0,395.3 267.0,373.3 124.0,373.3 Z" fill="var(--s-outros)"><title>Outros 6 → Nulo: 9.626 (3,7% de Outros 6)</title></path>
+<path class="lk" d="M124.0,373.3 C267.0,373.3 267.0,468.5 410.0,468.5 L410.0,468.8 C267.0,468.8 267.0,373.6 124.0,373.6 Z" fill="var(--s-outros)"><title>Outros 6 → Abstenção: 115.265 (44,2% de Outros 6)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,178.2 410.0,178.2 L410.0,178.2 C267.0,178.2 267.0,379.6 124.0,379.6 Z" fill="var(--s-bn)"><title>Branco → Flávio: 13.120 (0,6% de Branco)</title></path>
+<path class="lk" d="M124.0,379.6 C267.0,379.6 267.0,327.1 410.0,327.1 L410.0,329.3 C267.0,329.3 267.0,381.7 124.0,381.7 Z" fill="var(--s-bn)"><title>Branco → Lula: 829.900 (36,1% de Branco)</title></path>
+<path class="lk" d="M124.0,381.7 C267.0,381.7 267.0,385.2 410.0,385.2 L410.0,385.8 C267.0,385.8 267.0,382.3 124.0,382.3 Z" fill="var(--s-bn)"><title>Branco → Branco: 244.136 (10,6% de Branco)</title></path>
+<path class="lk" d="M124.0,382.3 C267.0,382.3 267.0,395.3 410.0,395.3 L410.0,395.4 C267.0,395.4 267.0,382.4 124.0,382.4 Z" fill="var(--s-bn)"><title>Branco → Nulo: 23.822 (1,0% de Branco)</title></path>
+<path class="lk" d="M124.0,382.4 C267.0,382.4 267.0,468.8 410.0,468.8 L410.0,472.0 C267.0,472.0 267.0,385.3 124.0,385.3 Z" fill="var(--s-bn)"><title>Branco → Abstenção: 1.189.844 (51,7% de Branco)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,178.2 410.0,178.2 L410.0,178.2 C267.0,178.2 267.0,391.3 124.0,391.3 Z" fill="var(--s-bn)"><title>Nulo → Flávio: 2.007 (0,1% de Nulo)</title></path>
+<path class="lk" d="M124.0,391.3 C267.0,391.3 267.0,329.3 410.0,329.3 L410.0,331.8 C267.0,331.8 267.0,393.7 124.0,393.7 Z" fill="var(--s-bn)"><title>Nulo → Lula: 934.825 (25,4% de Nulo)</title></path>
+<path class="lk" d="M124.0,393.7 C267.0,393.7 267.0,385.8 410.0,385.8 L410.0,385.8 C267.0,385.8 267.0,393.7 124.0,393.7 Z" fill="var(--s-bn)"><title>Nulo → Branco: 385 (0,0% de Nulo)</title></path>
+<path class="lk" d="M124.0,393.7 C267.0,393.7 267.0,395.4 410.0,395.4 L410.0,397.0 C267.0,397.0 267.0,395.2 124.0,395.2 Z" fill="var(--s-bn)"><title>Nulo → Nulo: 613.416 (16,7% de Nulo)</title></path>
+<path class="lk" d="M124.0,395.2 C267.0,395.2 267.0,472.0 410.0,472.0 L410.0,477.7 C267.0,477.7 267.0,400.5 124.0,400.5 Z" fill="var(--s-bn)"><title>Nulo → Abstenção: 2.123.674 (57,8% de Nulo)</title></path>
+<path class="lk" d="M124.0,406.5 C267.0,406.5 267.0,178.2 410.0,178.2 L410.0,200.5 C267.0,200.5 267.0,427.3 124.0,427.3 Z" fill="var(--s-abst)"><title>Abstenção → Flávio: 8.323.511 (24,9% de Abstenção)</title></path>
+<path class="lk" d="M124.0,427.3 C267.0,427.3 267.0,331.8 410.0,331.8 L410.0,379.0 C267.0,379.0 267.0,471.1 124.0,471.1 Z" fill="var(--s-abst)"><title>Abstenção → Lula: 17.564.788 (52,5% de Abstenção)</title></path>
+<path class="lk" d="M124.0,471.1 C267.0,471.1 267.0,385.8 410.0,385.8 L410.0,388.8 C267.0,388.8 267.0,473.9 124.0,473.9 Z" fill="var(--s-abst)"><title>Abstenção → Branco: 1.107.707 (3,3% de Abstenção)</title></path>
+<path class="lk" d="M124.0,473.9 C267.0,473.9 267.0,397.0 410.0,397.0 L410.0,402.1 C267.0,402.1 267.0,478.6 124.0,478.6 Z" fill="var(--s-abst)"><title>Abstenção → Nulo: 1.893.341 (5,7% de Abstenção)</title></path>
+<path class="lk" d="M124.0,478.6 C267.0,478.6 267.0,477.7 410.0,477.7 L410.0,490.0 C267.0,490.0 267.0,490.0 124.0,490.0 Z" fill="var(--s-abst)"><title>Abstenção → Abstenção: 4.580.346 (13,7% de Abstenção)</title></path>
+<rect x="110" y="40.0" width="14" height="140.0" rx="2" fill="var(--s-flavio)"><title>Flávio: 56.104.409</title></rect>
+<text x="104" y="114.0" text-anchor="end">Flávio <tspan class="sec">56,10 mi</tspan></text>
+<rect x="110" y="186.0" width="14" height="134.4" rx="2" fill="var(--s-lula)"><title>Lula: 53.879.169</title></rect>
+<text x="104" y="257.2" text-anchor="end">Lula <tspan class="sec">53,88 mi</tspan></text>
+<rect x="110" y="326.4" width="14" height="8.6" rx="2" fill="var(--s-outros)"><title>Cury: 3.448.566</title></rect>
+<text x="104" y="334.7" text-anchor="end">Cury <tspan class="sec">3,45 mi</tspan></text>
+<rect x="110" y="341.0" width="14" height="6.7" rx="2" fill="var(--s-outros)"><title>Renan: 2.675.833</title></rect>
+<text x="104" y="348.7" text-anchor="end">Renan <tspan class="sec">2,68 mi</tspan></text>
+<rect x="110" y="353.6" width="14" height="6.5" rx="2" fill="var(--s-outros)"><title>Caiado: 2.605.151</title></rect>
+<text x="104" y="362.7" text-anchor="end">Caiado <tspan class="sec">2,61 mi</tspan></text>
+<rect x="110" y="366.1" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Zema: 326.482</title></rect>
+<text x="104" y="376.7" text-anchor="end">Zema <tspan class="sec">0,33 mi</tspan></text>
+<rect x="110" y="373.0" width="14" height="1.0" rx="2" fill="var(--s-outros)"><title>Outros 6: 260.648</title></rect>
+<text x="104" y="390.7" text-anchor="end">Outros 6 <tspan class="sec">0,26 mi</tspan></text>
+<rect x="110" y="379.6" width="14" height="5.7" rx="2" fill="var(--s-bn)"><title>Branco: 2.300.821</title></rect>
+<text x="104" y="404.7" text-anchor="end">Branco <tspan class="sec">2,30 mi</tspan></text>
+<rect x="110" y="391.3" width="14" height="9.2" rx="2" fill="var(--s-bn)"><title>Nulo: 3.674.307</title></rect>
+<text x="104" y="418.7" text-anchor="end">Nulo <tspan class="sec">3,67 mi</tspan></text>
+<rect x="110" y="406.5" width="14" height="83.5" rx="2" fill="var(--s-abst)"><title>Abstenção: 33.469.693</title></rect>
+<text x="104" y="452.3" text-anchor="end">Abstenção <tspan class="sec">33,47 mi</tspan></text>
+<rect x="410" y="40.0" width="14" height="160.5" rx="2" fill="var(--s-flavio)"><title>Flávio: 59.826.041</title></rect>
+<text x="430" y="124.3">Flávio <tspan class="sec">59,83 mi</tspan></text>
+<rect x="410" y="206.5" width="14" height="172.4" rx="2" fill="var(--s-lula)"><title>Lula: 64.256.232</title></rect>
+<text x="430" y="296.8">Lula <tspan class="sec">64,26 mi</tspan></text>
+<rect x="410" y="385.0" width="14" height="3.8" rx="2" fill="var(--s-bn)"><title>Branco: 1.430.496</title></rect>
+<text x="430" y="390.9">Branco <tspan class="sec">1,43 mi</tspan></text>
+<rect x="410" y="394.8" width="14" height="7.3" rx="2" fill="var(--s-bn)"><title>Nulo: 2.723.305</title></rect>
+<text x="430" y="404.9">Nulo <tspan class="sec">2,72 mi</tspan></text>
+<rect x="410" y="408.1" width="14" height="81.9" rx="2" fill="var(--s-abst)"><title>Abstenção: 30.509.005</title></rect>
+<text x="430" y="453.1">Abstenção <tspan class="sec">30,51 mi</tspan></text>
+</svg></div></div><h2>Limites e estimativas dos fluxos-chave</h2><svg viewBox="0 0 1000 562" width="100%" role="img" aria-label="Fluxos-chave: limites de identificação [L], B0 projetado (círculo), M3 principal (quadrado) e faixa do M3 nos cenários admissíveis">
+<text x="500.0" y="18" text-anchor="middle" style="font-weight:600">Fluxos-chave: limites de identificação [L], B0 projetado (círculo), M3 principal (quadrado) e faixa do M3 nos cenários admissíveis</text>
+<line x1="230.0" x2="230.0" y1="40" y2="528" stroke="var(--grid)"/><text class="sec" x="230.0" y="544" text-anchor="middle">0 mi</text>
+<line x1="399.6" x2="399.6" y1="40" y2="528" stroke="var(--grid)"/><text class="sec" x="399.6" y="544" text-anchor="middle">10 mi</text>
+<line x1="569.2" x2="569.2" y1="40" y2="528" stroke="var(--grid)"/><text class="sec" x="569.2" y="544" text-anchor="middle">20 mi</text>
+<line x1="738.8" x2="738.8" y1="40" y2="528" stroke="var(--grid)"/><text class="sec" x="738.8" y="544" text-anchor="middle">30 mi</text>
+<line x1="908.4" x2="908.4" y1="40" y2="528" stroke="var(--grid)"/><text class="sec" x="908.4" y="544" text-anchor="middle">40 mi</text>
+<text x="220" y="67.0" text-anchor="end">Abstenção → Lula</text>
+<line x1="230.1" x2="781.3" y1="63.0" y2="63.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 4.550 a 32.507.332</title></line>
+<rect x="287.8" y="57.0" width="240.1" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 3.408.063 a 17.564.788</title></rect>
+<circle cx="267.0" cy="63.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 2.179.155</title></circle>
+<rect x="282.5" y="58.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 3.392.776</title></rect>
+<text x="220" y="101.0" text-anchor="end">Abstenção → Flávio</text>
+<line x1="230.0" x2="764.3" y1="97.0" y2="97.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 230 a 31.500.581</title></line>
+<rect x="245.9" y="91.0" width="125.3" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 936.097 a 8.323.511</title></rect>
+<circle cx="248.8" cy="97.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 1.107.870</title></circle>
+<rect x="241.3" y="92.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 960.161</title></rect>
+<text x="220" y="135.0" text-anchor="end">Cury → Lula</text>
+<line x1="230.0" x2="288.5" y1="131.0" y2="131.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 3.448.559</title></line>
+<rect x="258.3" y="125.0" width="2.8" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 1.671.377 a 1.837.407</title></rect>
+<circle cx="273.1" cy="131.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 2.538.248</title></circle>
+<rect x="254.9" y="126.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 1.764.468</title></rect>
+<text x="220" y="169.0" text-anchor="end">Cury → Flávio</text>
+<line x1="230.0" x2="288.5" y1="165.0" y2="165.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 3.448.457</title></line>
+<rect x="239.8" y="159.0" width="6.1" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 577.948 a 934.832</title></rect>
+<circle cx="245.4" cy="165.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 910.318</title></circle>
+<rect x="241.5" y="160.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 972.703</title></rect>
+<text x="220" y="203.0" text-anchor="end">Renan → Flávio</text>
+<line x1="230.0" x2="275.4" y1="199.0" y2="199.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 2.675.809</title></line>
+<rect x="238.8" y="193.0" width="7.7" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 521.629 a 977.298</title></rect>
+<circle cx="242.0" cy="199.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 706.340</title></circle>
+<rect x="240.5" y="194.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 914.382</title></rect>
+<text x="220" y="237.0" text-anchor="end">Renan → Lula</text>
+<line x1="230.0" x2="275.4" y1="233.0" y2="233.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 2.675.828</title></line>
+<rect x="237.0" y="227.0" width="9.9" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 411.196 a 997.411</title></rect>
+<circle cx="263.4" cy="233.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 1.969.494</title></circle>
+<rect x="242.6" y="228.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 1.035.107</title></rect>
+<text x="220" y="271.0" text-anchor="end">Caiado → Flávio</text>
+<line x1="230.0" x2="274.2" y1="267.0" y2="267.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 1 a 2.604.790</title></line>
+<rect x="242.3" y="261.0" width="10.0" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 727.922 a 1.317.659</title></rect>
+<circle cx="241.7" cy="267.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 687.681</title></circle>
+<rect x="247.8" y="262.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 1.343.397</title></rect>
+<text x="220" y="305.0" text-anchor="end">Caiado → Lula</text>
+<line x1="230.0" x2="274.2" y1="301.0" y2="301.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 2.605.090</title></line>
+<rect x="236.9" y="295.0" width="7.7" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 406.907 a 859.227</title></rect>
+<circle cx="262.5" cy="301.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 1.917.469</title></circle>
+<rect x="239.8" y="296.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 873.045</title></rect>
+<text x="220" y="339.0" text-anchor="end">Flávio → Lula</text>
+<line x1="230.0" x2="970.0" y1="335.0" y2="335.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 28 a 43.630.511</title></line>
+<rect x="230.8" y="329.0" width="2.0" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 45.872 a 157.705</title></rect>
+<circle cx="231.0" cy="335.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 58.630</title></circle>
+<rect x="227.4" y="330.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 138.841</title></rect>
+<text x="220" y="373.0" text-anchor="end">Lula → Flávio</text>
+<line x1="230.0" x2="900.5" y1="369.0" y2="369.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 24 a 39.531.058</title></line>
+<rect x="230.0" y="363.0" width="2.0" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 24 a 1.970</title></rect>
+<circle cx="231.0" cy="369.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 56.251</title></circle>
+<rect x="225.0" y="364.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 783</title></rect>
+<text x="220" y="407.0" text-anchor="end">Flávio → Abstenção</text>
+<line x1="230.0" x2="718.1" y1="403.0" y2="403.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 1.035 a 28.781.064</title></line>
+<rect x="237.9" y="397.0" width="108.0" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 466.270 a 6.832.713</title></rect>
+<circle cx="235.5" cy="403.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 323.958</title></circle>
+<rect x="234.2" y="398.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 541.034</title></rect>
+<text x="220" y="441.0" text-anchor="end">Lula → Abstenção</text>
+<line x1="230.0" x2="721.4" y1="437.0" y2="437.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 2.380 a 28.973.359</title></line>
+<rect x="238.7" y="431.0" width="189.4" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 514.377 a 11.679.405</title></rect>
+<circle cx="230.0" cy="437.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 2.379</title></circle>
+<rect x="233.5" y="432.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 500.350</title></rect>
+<text x="220" y="475.0" text-anchor="end">Branco → Lula</text>
+<line x1="230.0" x2="269.0" y1="471.0" y2="471.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 0 a 2.300.815</title></line>
+<rect x="243.7" y="465.0" width="11.7" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 810.466 a 1.500.501</title></rect>
+<circle cx="240.9" cy="471.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 640.586</title></circle>
+<rect x="249.5" y="466.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 1.443.190</title></rect>
+<text x="220" y="509.0" text-anchor="end">Nulo → Lula</text>
+<line x1="230.0" x2="292.3" y1="505.0" y2="505.0" stroke="var(--text-secondary)" stroke-width="2"><title>Limites de identificação: 4 a 3.674.293</title></line>
+<rect x="245.9" y="499.0" width="18.0" height="12" rx="4" fill="var(--s-flavio)" fill-opacity=".25"><title>Modelo nos cenários admissíveis de comparecimento: 934.825 a 1.996.204</title></rect>
+<circle cx="241.9" cy="505.0" r="5" fill="var(--text-secondary)" stroke="var(--surface-1)" stroke-width="2"><title>B0: 699.966</title></circle>
+<rect x="260.9" y="500.0" width="10" height="10" rx="2" fill="var(--s-flavio)" stroke="var(--surface-1)" stroke-width="2"><title>Modelo: 2.115.401</title></rect>
+</svg><h2>1. Resultados observados [O]</h2>
+<p>Totais oficiais nas seções instaladas nos dois turnos (<code>dados.tratados/06_linha_base/secoes_turnos.parquet</code>; conferidos com a API do TSE na etapa 04):</p>
+<div class='tab'><table><thead><tr><th>Categoria</th><th>1º turno (oficial)</th><th>2º turno (oficial)</th><th>Diferença</th></tr></thead><tbody><tr><td>Flávio</td><td>56.104.503</td><td>59.826.041</td><td>3.721.538</td></tr><tr><td>Lula</td><td>53.879.538</td><td>64.256.232</td><td>10.376.694</td></tr><tr><td>Cury</td><td>3.448.569</td><td>–</td><td>-3.448.569</td></tr><tr><td>Renan</td><td>2.675.887</td><td>–</td><td>-2.675.887</td></tr><tr><td>Caiado</td><td>2.605.148</td><td>–</td><td>-2.605.148</td></tr><tr><td>Zema</td><td>326.488</td><td>–</td><td>-326.488</td></tr><tr><td>Outros 6</td><td>260.655</td><td>–</td><td>-260.655</td></tr><tr><td>Branco</td><td>2.300.798</td><td>1.430.496</td><td>-870.302</td></tr><tr><td>Nulo</td><td>3.674.249</td><td>2.723.305</td><td>-950.944</td></tr><tr><td>Abstenção</td><td>33.469.244</td><td>30.509.005</td><td>-2.960.239</td></tr></tbody></table></div>
+<h2>2. Limites matemáticos [L]</h2>
+<ul><li><strong>Quem votou no 1º turno e não no 2º:</strong> entre <strong>1.853.910 e 25.931.252</strong> pessoas (etapa 07, Parte A com 11 colunas; universo da origem). Quem fez o contrário: entre 4.815.118 e 28.892.460.</li>
+<li><strong>Fluxos de votos:</strong> limites de identificação de cada fluxo nacional (soma, nas seções, dos limites de Duncan–Davis; <code>dados.tratados/11_transicao/transicao.json</code>):</li></ul>
+<div class='tab'><table><thead><tr><th>Fluxo</th><th>Limite inferior [L]</th><th>Leitura</th></tr></thead><tbody><tr><td>Abstenção → Lula</td><td>4.550</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Abstenção → Flávio</td><td>230</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Cury → Lula</td><td>0</td><td>pode ser zero</td></tr><tr><td>Cury → Flávio</td><td>0</td><td>pode ser zero</td></tr><tr><td>Renan → Flávio</td><td>0</td><td>pode ser zero</td></tr><tr><td>Renan → Lula</td><td>0</td><td>pode ser zero</td></tr><tr><td>Caiado → Flávio</td><td>1</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Caiado → Lula</td><td>0</td><td>pode ser zero</td></tr><tr><td>Flávio → Lula</td><td>28</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Lula → Flávio</td><td>24</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Flávio → Abstenção</td><td>1.035</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Lula → Abstenção</td><td>2.380</td><td><strong>garantido &gt; 0</strong></td></tr><tr><td>Branco → Lula</td><td>0</td><td>pode ser zero</td></tr><tr><td>Nulo → Lula</td><td>4</td><td><strong>garantido &gt; 0</strong></td></tr></tbody></table></div>
+<h2>3. Estimativas [E]</h2>
+<h3>3.1 Comparecimento: cenários (etapa 10, <code>dados.tratados/10_transicoes/cenarios.json</code>)</h3>
+<div class='tab'><table><thead><tr><th>Cenário (etapa 10)</th><th>θ</th><th>Só 1º turno</th><th>Só 2º turno</th><th>Admissível</th></tr></thead><tbody><tr><td>Mínimo admissível</td><td>1.048,099</td><td>1.853.910</td><td>4.815.118</td><td>sim</td></tr><tr><td>Alta persistência</td><td>50,000</td><td>6.113.746</td><td>9.074.954</td><td>sim</td></tr><tr><td>Persistência intermediária</td><td>10,000</td><td>11.600.325</td><td>14.561.533</td><td>sim</td></tr><tr><td>Independência condicional</td><td>1,000</td><td>21.338.336</td><td>24.299.544</td><td>sim</td></tr><tr><td>Máximo admissível</td><td>0,187</td><td>25.931.252</td><td>28.892.460</td><td>sim</td></tr></tbody></table></div>
+<p>Referência usada adiante: <strong>θ = 10 (persistência intermediária)</strong> — decisão do executor, a revisar; nenhum dado público identifica θ.</p>
+<h3>3.2 Matriz de transição de votos (etapa 11)</h3>
+<p>Desempenho fora do ajuste e na simulação com fluxos conhecidos (B0 = referência de 3,508%):</p>
+<div class='tab'><table><thead><tr><th>Modelo</th><th>Erro fora do ajuste (5 partes de municípios)</th><th>Erro nos fluxos simulados</th></tr></thead><tbody><tr><td>B0 · regra proporcional</td><td>3,508%</td><td>4,39%</td></tr><tr><td>M1 · LP nacional</td><td>3,206%</td><td>0,60%</td></tr><tr><td>M2 · LP por região</td><td>3,040%</td><td>0,46%</td></tr><tr><td>M3 · LP por UF</td><td>2,956%</td><td>0,51%</td></tr></tbody></table></div>
+<p>Modelo selecionado pela regra definida antes: <strong>M3 · LP por UF</strong>.</p>
+<p><strong>Fluxos nacionais estimados — M3 · LP por UF · ajuste principal</strong> (solução de fronteira: a restrição do piso da etapa 07 ficou ativa)</p>
+<div class='tab'><table><thead><tr><th>1º turno → 2º turno</th><th>Flávio</th><th>Lula</th><th>Branco</th><th>Nulo</th><th>Abstenção</th><th>Total 1º turno</th></tr></thead><tbody><tr><td>Flávio</td><td>55.251.151</td><td>138.841</td><td>93.825</td><td>79.560</td><td>541.034</td><td>56.104.409</td></tr><tr><td>Lula</td><td>783</td><td>53.292.437</td><td>1.076</td><td>84.523</td><td>500.350</td><td>53.879.169</td></tr><tr><td>Cury</td><td>972.703</td><td>1.764.468</td><td>226.494</td><td>301.471</td><td>183.429</td><td>3.448.566</td></tr><tr><td>Renan</td><td>914.382</td><td>1.035.107</td><td>96.395</td><td>331.416</td><td>298.532</td><td>2.675.833</td></tr><tr><td>Caiado</td><td>1.343.397</td><td>873.045</td><td>119.548</td><td>159.413</td><td>109.748</td><td>2.605.151</td></tr><tr><td>Zema</td><td>249.316</td><td>11.829</td><td>8.621</td><td>34.968</td><td>21.749</td><td>326.482</td></tr><tr><td>Outros 6</td><td>33.268</td><td>189.139</td><td>5.224</td><td>17.836</td><td>15.181</td><td>260.648</td></tr><tr><td>Branco</td><td>27.329</td><td>1.443.190</td><td>607.985</td><td>98.684</td><td>123.634</td><td>2.300.821</td></tr><tr><td>Nulo</td><td>73.550</td><td>2.115.401</td><td>59.808</td><td>1.365.294</td><td>60.254</td><td>3.674.307</td></tr><tr><td>Abstenção</td><td>960.161</td><td>3.392.776</td><td>211.520</td><td>250.140</td><td>28.655.095</td><td>33.469.693</td></tr><tr><td><strong>Total 2º turno</strong></td><td><strong>59.826.041</strong></td><td><strong>64.256.232</strong></td><td><strong>1.430.496</strong></td><td><strong>2.723.305</strong></td><td><strong>30.509.005</strong></td><td>158.745.079</td></tr></tbody></table></div>
+<p><strong>Fluxos nacionais — B0 (regra da etapa 06; referência preditiva)</strong> — atenção: 9 dos 50 fluxos ficam fora dos limites de identificação (ex.: abstenção → abstenção acima do máximo possível); a regra não é uma reconstrução admissível.</p>
+<div class='tab'><table><thead><tr><th>1º turno → 2º turno</th><th>Flávio</th><th>Lula</th><th>Branco</th><th>Nulo</th><th>Abstenção</th><th>Total 1º turno</th></tr></thead><tbody><tr><td>Flávio</td><td>56.104.409</td><td>0</td><td>0</td><td>0</td><td>0</td><td>56.104.409</td></tr><tr><td>Lula</td><td>0</td><td>53.879.169</td><td>0</td><td>0</td><td>0</td><td>53.879.169</td></tr><tr><td>Cury</td><td>910.318</td><td>2.538.248</td><td>0</td><td>0</td><td>0</td><td>3.448.566</td></tr><tr><td>Renan</td><td>706.340</td><td>1.969.494</td><td>0</td><td>0</td><td>0</td><td>2.675.833</td></tr><tr><td>Caiado</td><td>687.681</td><td>1.917.469</td><td>0</td><td>0</td><td>0</td><td>2.605.151</td></tr><tr><td>Zema</td><td>86.181</td><td>240.301</td><td>0</td><td>0</td><td>0</td><td>326.482</td></tr><tr><td>Outros 6</td><td>68.803</td><td>191.844</td><td>0</td><td>0</td><td>0</td><td>260.648</td></tr><tr><td>Branco</td><td>229.740</td><td>640.586</td><td>1.430.496</td><td>0</td><td>0</td><td>2.300.821</td></tr><tr><td>Nulo</td><td>251.036</td><td>699.966</td><td>0</td><td>2.723.305</td><td>0</td><td>3.674.307</td></tr><tr><td>Abstenção</td><td>781.533</td><td>2.179.155</td><td>0</td><td>0</td><td>30.509.005</td><td>33.469.693</td></tr><tr><td><strong>Total 2º turno</strong></td><td><strong>59.826.041</strong></td><td><strong>64.256.232</strong></td><td><strong>1.430.496</strong></td><td><strong>2.723.305</strong></td><td><strong>30.509.005</strong></td><td>158.745.079</td></tr></tbody></table></div>
+<p><strong>B0 projetado</strong> — a matriz mais próxima do B0 (deslocamento de 1.560.026 eleitores) que respeita as margens e os 50 limites:</p>
+<div class='tab'><table><thead><tr><th>1º turno → 2º turno</th><th>Flávio</th><th>Lula</th><th>Branco</th><th>Nulo</th><th>Abstenção</th><th>Total 1º turno</th></tr></thead><tbody><tr><td>Flávio</td><td>55.721.822</td><td>58.630</td><td>0</td><td>0</td><td>323.958</td><td>56.104.409</td></tr><tr><td>Lula</td><td>56.251</td><td>53.820.539</td><td>0</td><td>0</td><td>2.379</td><td>53.879.169</td></tr><tr><td>Cury</td><td>910.318</td><td>2.538.248</td><td>0</td><td>0</td><td>0</td><td>3.448.566</td></tr><tr><td>Renan</td><td>706.340</td><td>1.969.494</td><td>0</td><td>0</td><td>0</td><td>2.675.833</td></tr><tr><td>Caiado</td><td>687.681</td><td>1.917.469</td><td>0</td><td>0</td><td>0</td><td>2.605.151</td></tr><tr><td>Zema</td><td>86.181</td><td>240.301</td><td>0</td><td>0</td><td>0</td><td>326.482</td></tr><tr><td>Outros 6</td><td>68.803</td><td>191.844</td><td>0</td><td>0</td><td>0</td><td>260.648</td></tr><tr><td>Branco</td><td>229.740</td><td>640.586</td><td>1.268.429</td><td>0</td><td>162.067</td><td>2.300.821</td></tr><tr><td>Nulo</td><td>251.036</td><td>699.966</td><td>127.751</td><td>2.425.260</td><td>170.293</td><td>3.674.307</td></tr><tr><td>Abstenção</td><td>1.107.870</td><td>2.179.155</td><td>34.316</td><td>298.045</td><td>29.850.308</td><td>33.469.693</td></tr><tr><td><strong>Total 2º turno</strong></td><td><strong>59.826.041</strong></td><td><strong>64.256.232</strong></td><td><strong>1.430.496</strong></td><td><strong>2.723.305</strong></td><td><strong>30.509.005</strong></td><td>158.745.079</td></tr></tbody></table></div>
+<h3>3.3 Fluxos-chave: limites, B0, modelo e faixa nos cenários admissíveis</h3>
+<div class='tab'><table><thead><tr><th>Fluxo</th><th>Limites de identificação [L]</th><th>B0 [E]</th><th>B0 projetado [E]</th><th>M3 · ajuste principal [E]</th><th>M3 · θ = 10 [E]</th><th>Modelo nos cenários admissíveis [E]</th></tr></thead><tbody><tr><td>Abstenção → Lula</td><td>4.550 – 32.507.332</td><td>2.179.155</td><td>2.179.155</td><td>3.392.776</td><td>8.253.079</td><td>3.408.063 – 17.564.788</td></tr><tr><td>Abstenção → Flávio</td><td>230 – 31.500.581</td><td>781.533</td><td>1.107.870</td><td>960.161</td><td>4.506.541</td><td>936.097 – 8.323.511</td></tr><tr><td>Cury → Lula</td><td>0 – 3.448.559</td><td>2.538.248</td><td>2.538.248</td><td>1.764.468</td><td>1.761.806</td><td>1.671.377 – 1.837.407</td></tr><tr><td>Cury → Flávio</td><td>0 – 3.448.457</td><td>910.318</td><td>910.318</td><td>972.703</td><td>783.859</td><td>577.948 – 934.832</td></tr><tr><td>Renan → Flávio</td><td>0 – 2.675.809</td><td>706.340</td><td>706.340</td><td>914.382</td><td>724.256</td><td>521.629 – 977.298</td></tr><tr><td>Renan → Lula</td><td>0 – 2.675.828</td><td>1.969.494</td><td>1.969.494</td><td>1.035.107</td><td>758.463</td><td>411.196 – 997.411</td></tr><tr><td>Caiado → Flávio</td><td>1 – 2.604.790</td><td>687.681</td><td>687.681</td><td>1.343.397</td><td>956.287</td><td>727.922 – 1.317.659</td></tr><tr><td>Caiado → Lula</td><td>0 – 2.605.090</td><td>1.917.469</td><td>1.917.469</td><td>873.045</td><td>735.049</td><td>406.907 – 859.227</td></tr><tr><td>Flávio → Lula</td><td>28 – 43.630.511</td><td>0</td><td>58.630</td><td>138.841</td><td>80.622</td><td>45.872 – 157.705</td></tr><tr><td>Lula → Flávio</td><td>24 – 39.531.058</td><td>0</td><td>56.251</td><td>783</td><td>1.970</td><td>24 – 1.970</td></tr><tr><td>Flávio → Abstenção</td><td>1.035 – 28.781.064</td><td>0</td><td>323.958</td><td>541.034</td><td>3.475.992</td><td>466.270 – 6.832.713</td></tr><tr><td>Lula → Abstenção</td><td>2.380 – 28.973.359</td><td>0</td><td>2.379</td><td>500.350</td><td>4.167.209</td><td>514.377 – 11.679.405</td></tr><tr><td>Branco → Lula</td><td>0 – 2.300.815</td><td>640.586</td><td>640.586</td><td>1.443.190</td><td>1.072.930</td><td>810.466 – 1.500.501</td></tr><tr><td>Nulo → Lula</td><td>4 – 3.674.293</td><td>699.966</td><td>699.966</td><td>2.115.401</td><td>1.700.303</td><td>934.825 – 1.996.204</td></tr></tbody></table></div>
+<h3>3.4 Decomposição do ganho líquido</h3>
+<div class='tab'><table><thead><tr><th>Candidato</th><th>Modelo / cenário</th><th>do outro finalista</th><th>de outros candidatos</th><th>de brancos e nulos</th><th>de abstencionistas</th><th>para o outro finalista</th><th>para branco/nulo</th><th>para abstenção</th><th><strong>Ganho líquido</strong></th></tr></thead><tbody><tr><td>Lula</td><td>B0</td><td>0</td><td>6.857.356</td><td>1.340.551</td><td>2.179.155</td><td>-0</td><td>-0</td><td>-0</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>B0 projetado</td><td>58.630</td><td>6.857.356</td><td>1.340.551</td><td>2.179.155</td><td>-56.251</td><td>-0</td><td>-2.379</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 (ajuste principal)</td><td>138.841</td><td>3.873.588</td><td>3.558.591</td><td>3.392.776</td><td>-783</td><td>-85.600</td><td>-500.350</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 · Mínimo admissível</td><td>157.705</td><td>3.932.000</td><td>3.496.706</td><td>3.408.063</td><td>-1.936</td><td>-101.098</td><td>-514.377</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 · Alta persistência</td><td>118.502</td><td>3.496.161</td><td>3.086.907</td><td>5.501.414</td><td>-24</td><td>-43.462</td><td>-1.782.435</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 · Persistência intermediária</td><td>80.622</td><td>3.462.721</td><td>2.773.233</td><td>8.253.079</td><td>-1.970</td><td>-23.414</td><td>-4.167.209</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 · Independência condicional</td><td>66.123</td><td>2.873.251</td><td>2.051.560</td><td>14.681.285</td><td>-24</td><td>-15.320</td><td>-9.279.814</td><td><strong>10.377.063</strong></td></tr><tr><td>Lula</td><td>M3 · Máximo admissível</td><td>45.872</td><td>2.689.399</td><td>1.764.725</td><td>17.564.788</td><td>-24</td><td>-8.293</td><td>-11.679.405</td><td><strong>10.377.063</strong></td></tr><tr><td>Flávio</td><td>B0</td><td>0</td><td>2.459.323</td><td>480.776</td><td>781.533</td><td>-0</td><td>-0</td><td>-0</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>B0 projetado</td><td>56.251</td><td>2.459.323</td><td>480.776</td><td>1.107.870</td><td>-58.630</td><td>-0</td><td>-323.958</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 (ajuste principal)</td><td>783</td><td>3.513.067</td><td>100.879</td><td>960.161</td><td>-138.841</td><td>-173.384</td><td>-541.034</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 · Mínimo admissível</td><td>1.936</td><td>3.454.286</td><td>116.064</td><td>936.097</td><td>-157.705</td><td>-162.776</td><td>-466.270</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 · Alta persistência</td><td>24</td><td>3.016.850</td><td>61.495</td><td>2.387.458</td><td>-118.502</td><td>-118.373</td><td>-1.507.321</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 · Persistência intermediária</td><td>1.970</td><td>2.770.709</td><td>67.663</td><td>4.506.541</td><td>-80.622</td><td>-68.637</td><td>-3.475.992</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 · Independência condicional</td><td>24</td><td>2.226.039</td><td>28.754</td><td>6.917.810</td><td>-66.123</td><td>-38.246</td><td>-5.346.625</td><td><strong>3.721.632</strong></td></tr><tr><td>Flávio</td><td>M3 · Máximo admissível</td><td>24</td><td>2.276.897</td><td>15.126</td><td>8.323.511</td><td>-45.872</td><td>-15.342</td><td>-6.832.713</td><td><strong>3.721.632</strong></td></tr></tbody></table></div>
+<h2>4. Associações territoriais [I]</h2>
+<h3>4.1 Perfil das seções onde estavam os votos e os ganhos (etapa 12)</h3>
+<div class='tab'><table><thead><tr><th>Categoria</th><th>Cadastro (país)</th><th>Lula · 1º</th><th>Lula · 2º</th><th>Lula · ganhos</th><th>Lula · perdas</th><th>Flávio · 1º</th><th>Flávio · 2º</th><th>Flávio · ganhos</th><th>Flávio · perdas</th><th>Outros candidatos · 1º</th><th>Branco/nulo · 1º</th><th>Branco/nulo · 2º</th><th>Abstenção · 1º</th><th>Abstenção · 2º</th></tr></thead><tbody><tr><td>(sem informação)</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td></tr><tr><td>1. Sem fundamental completo</td><td>30,7%</td><td>33,4%</td><td>32,9%</td><td>30,1%</td><td>48,4%</td><td>28,5%</td><td>28,3%</td><td>26,5%</td><td>40,3%</td><td>26,7%</td><td>32,2%</td><td>30,2%</td><td>30,9%</td><td>30,9%</td></tr><tr><td>2. Fundamental completo</td><td>24,3%</td><td>24,3%</td><td>24,3%</td><td>24,6%</td><td>26,1%</td><td>24,2%</td><td>24,2%</td><td>23,3%</td><td>27,0%</td><td>24,3%</td><td>24,7%</td><td>24,4%</td><td>24,5%</td><td>24,6%</td></tr><tr><td>3. Médio completo</td><td>33,6%</td><td>32,2%</td><td>32,6%</td><td>34,3%</td><td>21,9%</td><td>34,8%</td><td>34,9%</td><td>35,7%</td><td>27,4%</td><td>35,8%</td><td>33,5%</td><td>34,4%</td><td>33,2%</td><td>33,1%</td></tr><tr><td>4. Superior completo</td><td>11,4%</td><td>10,0%</td><td>10,2%</td><td>10,9%</td><td>3,6%</td><td>12,5%</td><td>12,7%</td><td>14,5%</td><td>5,3%</td><td>13,2%</td><td>9,6%</td><td>11,1%</td><td>11,4%</td><td>11,4%</td></tr></tbody></table></div>
+<div class='tab'><table><thead><tr><th>Categoria</th><th>Cadastro (país)</th><th>Lula · 1º</th><th>Lula · 2º</th><th>Lula · ganhos</th><th>Lula · perdas</th><th>Flávio · 1º</th><th>Flávio · 2º</th><th>Flávio · ganhos</th><th>Flávio · perdas</th><th>Outros candidatos · 1º</th><th>Branco/nulo · 1º</th><th>Branco/nulo · 2º</th><th>Abstenção · 1º</th><th>Abstenção · 2º</th></tr></thead><tbody><tr><td>(sem informação)</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td><td>0,0%</td></tr><tr><td>16-17</td><td>1,0%</td><td>1,2%</td><td>1,1%</td><td>0,9%</td><td>2,7%</td><td>0,9%</td><td>0,9%</td><td>0,8%</td><td>2,1%</td><td>0,9%</td><td>1,0%</td><td>0,9%</td><td>1,0%</td><td>1,0%</td></tr><tr><td>18-24</td><td>11,1%</td><td>11,5%</td><td>11,4%</td><td>11,1%</td><td>18,7%</td><td>10,6%</td><td>10,6%</td><td>10,0%</td><td>15,8%</td><td>11,1%</td><td>10,8%</td><td>10,9%</td><td>11,3%</td><td>11,5%</td></tr><tr><td>25-34</td><td>19,0%</td><td>19,2%</td><td>19,2%</td><td>19,1%</td><td>23,7%</td><td>18,8%</td><td>18,7%</td><td>17,9%</td><td>22,4%</td><td>19,0%</td><td>19,0%</td><td>19,0%</td><td>18,9%</td><td>19,1%</td></tr><tr><td>35-44</td><td>19,7%</td><td>19,7%</td><td>19,7%</td><td>19,7%</td><td>18,9%</td><td>19,8%</td><td>19,8%</td><td>19,5%</td><td>19,5%</td><td>19,7%</td><td>19,7%</td><td>19,7%</td><td>19,3%</td><td>19,3%</td></tr><tr><td>45-59</td><td>25,6%</td><td>25,4%</td><td>25,5%</td><td>25,7%</td><td>20,6%</td><td>26,0%</td><td>26,0%</td><td>26,3%</td><td>22,5%</td><td>25,8%</td><td>26,1%</td><td>26,0%</td><td>25,1%</td><td>25,0%</td></tr><tr><td>60-69</td><td>12,7%</td><td>12,4%</td><td>12,4%</td><td>12,7%</td><td>8,6%</td><td>13,0%</td><td>13,0%</td><td>13,7%</td><td>9,9%</td><td>12,7%</td><td>12,8%</td><td>12,8%</td><td>12,9%</td><td>12,8%</td></tr><tr><td>70+</td><td>10,9%</td><td>10,6%</td><td>10,6%</td><td>10,7%</td><td>6,8%</td><td>10,8%</td><td>10,9%</td><td>11,9%</td><td>7,9%</td><td>10,7%</td><td>10,6%</td><td>10,7%</td><td>11,5%</td><td>11,4%</td></tr></tbody></table></div>
+<p>Índices contextuais: não dizem como cada grupo votou.</p>
+<h3>4.2 Agrupamentos (etapa 13)</h3>
+<h3>(a) Perfil</h3>
+<div class='tab'><table><thead><tr><th>Grupo</th><th>Seções</th><th>% dos aptos</th><th>% mulheres</th><th>% 16–24</th><th>% 60+</th><th>% sem fundamental</th><th>% superior</th><th>% casados</th><th>% seções no exterior</th></tr></thead><tbody><tr><td>0</td><td>291.073</td><td>59,9%</td><td>53,2</td><td>10,2</td><td>26,6</td><td>29,8</td><td>12,0</td><td>34,6</td><td>0,1</td></tr><tr><td>1</td><td>83.184</td><td>16,9%</td><td>53,3</td><td>7,6</td><td>22,9</td><td>24,2</td><td>17,9</td><td>32,3</td><td>1,2</td></tr><tr><td>2</td><td>124.561</td><td>23,2%</td><td>51,5</td><td>20,4</td><td>16,3</td><td>37,8</td><td>5,1</td><td>24,3</td><td>0,1</td></tr></tbody></table></div>
+<h3>(b) Mudança eleitoral</h3>
+<div class='tab'><table><thead><tr><th>Grupo</th><th>Seções</th><th>% dos aptos</th><th>Δ Lula (p.p.)</th><th>Δ Flávio (p.p.)</th><th>Δ branco+nulo (p.p.)</th><th>Δ abstenção (p.p.)</th><th>Outros candidatos no 1º (%)</th></tr></thead><tbody><tr><td>0</td><td>25.733</td><td>4,4%</td><td>3,38</td><td>-1,53</td><td>-1,74</td><td>3,22</td><td>3,34</td></tr><tr><td>1</td><td>128.470</td><td>26,5%</td><td>6,28</td><td>4,93</td><td>-0,32</td><td>-2,32</td><td>8,56</td></tr><tr><td>2</td><td>344.615</td><td>69,1%</td><td>6,84</td><td>1,60</td><td>-1,43</td><td>-2,01</td><td>5,00</td></tr></tbody></table></div>
+<h3>Cruzamento (a) × (b)</h3>
+<div class='tab'><table><thead><tr><th>Perfil \ Mudança</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>0</td><td>2,0%</td><td>29,1%</td><td>68,9%</td></tr><tr><td>1</td><td>1,8%</td><td>35,6%</td><td>62,6%</td></tr><tr><td>2</td><td>12,3%</td><td>13,3%</td><td>74,3%</td></tr></tbody></table></div>
+<p>V de Cramér: 0,193 (seções) e 0,184 (ponderado pelos aptos do 2º turno). Percentuais da tabela ponderados pelos aptos do 2º turno.</p>
+<h3>Robustez do contraste nas reamostragens</h3>
+<div class='tab'><table><thead><tr><th>Ajuste</th><th>Grupo de mudança 0 (abstenção subiu) dentro do perfil 2 (% dos aptos)</th><th>… nos demais perfis</th></tr></thead><tbody><tr><td>referência</td><td>12,3%</td><td>2,0%</td></tr><tr><td>semente</td><td>10,3%</td><td>2,8%</td></tr><tr><td>semente</td><td>15,5%</td><td>2,8%</td></tr><tr><td>semente</td><td>12,5%</td><td>2,0%</td></tr><tr><td>semente</td><td>12,8%</td><td>2,0%</td></tr><tr><td>semente</td><td>12,8%</td><td>2,0%</td></tr><tr><td>bootstrap</td><td>15,6%</td><td>2,6%</td></tr><tr><td>bootstrap</td><td>15,0%</td><td>2,9%</td></tr><tr><td>bootstrap</td><td>12,9%</td><td>2,1%</td></tr><tr><td>bootstrap</td><td>14,2%</td><td>2,4%</td></tr><tr><td>bootstrap</td><td>9,0%</td><td>1,1%</td></tr></tbody></table></div>
+<h3>Concordância por grupo</h3>
+<div class='tab'><table><thead><tr><th>Agrupamento</th><th>Grupo</th><th>Concordância média com a referência (10 ajustes)</th><th>Mínima</th></tr></thead><tbody><tr><td>(a) perfil</td><td>0</td><td>94,8%</td><td>57,3%</td></tr><tr><td>(a) perfil</td><td>1</td><td>90,7%</td><td>53,7%</td></tr><tr><td>(a) perfil</td><td>2</td><td>92,8%</td><td>60,7%</td></tr><tr><td>(b) mudança</td><td>0</td><td>96,0%</td><td>62,5%</td></tr><tr><td>(b) mudança</td><td>1</td><td>89,3%</td><td>70,3%</td></tr><tr><td>(b) mudança</td><td>2</td><td>97,6%</td><td>84,3%</td></tr></tbody></table></div>
+<h3>Sensibilidade exploratória: (a) com k = 8 (abaixo do limiar de estabilidade; não interpretado como resultado)</h3>
+<div class='tab'><table><thead><tr><th>Grupo (k = 8)</th><th>% dos aptos</th><th>% no grupo 0 (k = 3)</th><th>% no grupo 1 (k = 3)</th><th>% no grupo 2 (k = 3)</th><th>% em mudança 0</th></tr></thead><tbody><tr><td>0</td><td>29,4%</td><td>92,3%</td><td>0,5%</td><td>7,2%</td><td>3,6%</td></tr><tr><td>1</td><td>9,0%</td><td>93,5%</td><td>5,4%</td><td>1,2%</td><td>0,5%</td></tr><tr><td>2</td><td>13,2%</td><td>17,4%</td><td>7,5%</td><td>75,1%</td><td>5,2%</td></tr><tr><td>3</td><td>6,5%</td><td>46,1%</td><td>53,0%</td><td>0,9%</td><td>0,3%</td></tr><tr><td>4</td><td>9,6%</td><td>6,5%</td><td>2,0%</td><td>91,5%</td><td>19,5%</td></tr><tr><td>5</td><td>13,0%</td><td>80,4%</td><td>10,7%</td><td>8,8%</td><td>2,0%</td></tr><tr><td>6</td><td>6,4%</td><td>7,4%</td><td>81,3%</td><td>11,3%</td><td>4,6%</td></tr><tr><td>7</td><td>13,0%</td><td>57,7%</td><td>39,4%</td><td>2,9%</td><td>1,0%</td></tr></tbody></table></div>
+<h2>Arquivo</h2>
+<p><code>dados.tratados/13_agrupamento/grupos_secoes.parquet</code>: chave <code>uf, mun, zona, secao</code>; <code>grupo_perfil</code> (agrupamento a) e <code>grupo_mudanca</code> (agrupamento b), rótulos da partição de referência (semente 2026).</p>
+<h2>5. Sensibilidade</h2>
+<ul><li><strong>Modelo:</strong> ver a decomposição acima para B0, o modelo selecionado e o modelo em cada cenário de comparecimento.</li>
+<li><strong>Cenário de comparecimento:</strong> <strong>Universos.</strong> Os limites do 07 e os cenários do 10 contam quem votou só no 1º turno na <strong>origem</strong> (seção do cadastro); a matriz usa as seções do <strong>destino</strong>. Só os transferidos temporários podem ser contados de forma diferente: 560.236 votaram como transferidos no 1º turno e 549.184 no 2º (etapa 08). A diferença entre os dois universos no total de quem votou só no 1º turno é, portanto, de no máximo cerca de 0,56 milhão — 30% do piso e 2% do teto; o piso aplicado ao destino é uma aproximação dessa ordem.</li></ul>
+<div class='tab'><table><thead><tr><th>Cenário (etapa 10)</th><th>Só 1º turno imposto</th><th>Lula: de abstencionistas</th><th>Lula: de outros candidatos</th><th>Lula: de Flávio</th><th>Lula: para abstenção</th><th>Flávio: de abstencionistas</th><th>Flávio: de outros candidatos</th><th>Flávio: de Lula</th><th>Flávio: para abstenção</th></tr></thead><tbody><tr><td>Mínimo admissível</td><td>1.853.910</td><td>3.408.063</td><td>3.932.000</td><td>157.705</td><td>514.377</td><td>936.097</td><td>3.454.286</td><td>1.936</td><td>466.270</td></tr><tr><td>Alta persistência</td><td>6.113.746</td><td>5.501.414</td><td>3.496.161</td><td>118.502</td><td>1.782.435</td><td>2.387.458</td><td>3.016.850</td><td>24</td><td>1.507.321</td></tr><tr><td>Persistência intermediária</td><td>11.600.325</td><td>8.253.079</td><td>3.462.721</td><td>80.622</td><td>4.167.209</td><td>4.506.541</td><td>2.770.709</td><td>1.970</td><td>3.475.992</td></tr><tr><td>Independência condicional</td><td>21.338.336</td><td>14.681.285</td><td>2.873.251</td><td>66.123</td><td>9.279.814</td><td>6.917.810</td><td>2.226.039</td><td>24</td><td>5.346.625</td></tr><tr><td>Máximo admissível</td><td>25.931.252</td><td>17.564.788</td><td>2.689.399</td><td>45.872</td><td>11.679.405</td><td>8.323.511</td><td>2.276.897</td><td>24</td><td>6.832.713</td></tr></tbody></table></div>
+<p>Nota do ajuste final: {&#x27;M3&#x27;: &#x27;ajuste conjunto (amostra de 2.000 seções por unidade) com a restrição nacional do 07 e os limites de identificação de cada fluxo&#x27;}</p>
+<ul><li><strong>Inicialização do IPF (etapa 09):</strong> até 23.703 pessoas no total de quem votou só no 1º turno (etapa 10); até 0,008 p.p. nos índices de exposição (etapa 12).</li></ul>
+<h2>6. Conclusões robustas × dependentes de hipóteses</h2>
+<div class='tab'><table><thead><tr><th>Candidato</th><th>Componente</th><th>Mínimo (B0 projetado e M3 em todos os cenários)</th><th>Máximo</th><th>Sinal</th><th>Magnitude depende muito da hipótese (máx./mín. &gt; 3)?</th></tr></thead><tbody><tr><td>Lula</td><td>do outro finalista</td><td>45.872</td><td>157.705</td><td>positivo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Lula</td><td>de outros candidatos</td><td>2.689.399</td><td>6.857.356</td><td>positivo em todos (robusto)</td><td>não</td></tr><tr><td>Lula</td><td>de brancos e nulos</td><td>1.340.551</td><td>3.558.591</td><td>positivo em todos (robusto)</td><td>não</td></tr><tr><td>Lula</td><td>de abstencionistas</td><td>2.179.155</td><td>17.564.788</td><td>positivo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Lula</td><td>para o outro finalista</td><td>-56.251</td><td>-24</td><td>negativo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Lula</td><td>para branco ou nulo</td><td>-101.098</td><td>-0</td><td>zero ou negativo (não robusto)</td><td><strong>sim</strong></td></tr><tr><td>Lula</td><td>para abstenção</td><td>-11.679.405</td><td>-2.379</td><td>negativo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>do outro finalista</td><td>24</td><td>56.251</td><td>positivo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>de outros candidatos</td><td>2.226.039</td><td>3.513.067</td><td>positivo em todos (robusto)</td><td>não</td></tr><tr><td>Flávio</td><td>de brancos e nulos</td><td>15.126</td><td>480.776</td><td>positivo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>de abstencionistas</td><td>936.097</td><td>8.323.511</td><td>positivo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>para o outro finalista</td><td>-157.705</td><td>-45.872</td><td>negativo em todos (robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>para branco ou nulo</td><td>-173.384</td><td>-0</td><td>zero ou negativo (não robusto)</td><td><strong>sim</strong></td></tr><tr><td>Flávio</td><td>para abstenção</td><td>-6.832.713</td><td>-323.958</td><td>negativo em todos (robusto)</td><td><strong>sim</strong></td></tr></tbody></table></div>
+<h2>7. Limites e pendências</h2>
+<ul><li>Dados agregados não identificam trajetórias individuais; os fluxos são estimativas, e a heterogeneidade dentro da unidade ajustada (país, região ou UF) não é modelada.</li>
+<li>O cenário de comparecimento de referência (θ = 10) é hipótese; o intervalo admissível é largo.</li>
+<li>Perfil por seção estimado (IPF), com limites de identificação largos por seção × faixa.</li>
+<li>Universos: votos no destino (resultado oficial); comparecimento, limites e perfil na origem (cadastro). No total nacional, as mesmas pessoas; a diferença é de 384 aptos fora das seções instaladas. Por seção, os transferidos (cerca de 0,55 milhão votantes por turno) contam em lugares diferentes.</li>
+<li><strong>Pendências:</strong> campo, agricultura familiar e assentamentos (exige o método espacial do colega e dados territoriais não disponíveis no projeto); validação externa com pesquisas; restrições conjuntas das 11 colunas; sensibilidade municipal de Santarém; índice de dissimilaridade territorial; componente espacial no agrupamento.</li></ul>
+<h2>8. Rastreabilidade</h2>
+<div class='tab'><table><thead><tr><th>Etapa</th><th>Notebook</th><th>Relatório</th><th>Avaliação do revisor</th></tr></thead><tbody><tr><td>08</td><td><code>08_compatibilizacao.ipynb</code></td><td><code>relatorios/compatibilizacao/compatibilizacao_BR.md</code></td><td>7,9 → 9,1</td></tr><tr><td>09</td><td><code>09_perfil_comparecimento.ipynb</code></td><td><code>relatorios/perfil_comparecimento/perfil_comparecimento.md</code></td><td>5,0 → 5,0 (falha de rótulo, corrigida)</td></tr><tr><td>10</td><td><code>10_transicoes_comparecimento.ipynb</code></td><td><code>relatorios/transicoes_comparecimento/transicoes_comparecimento.md</code></td><td>5,0 → 9,4</td></tr><tr><td>11</td><td><code>11_matriz_transicao.ipynb</code></td><td><code>relatorios/matriz_transicao/matriz_transicao.md</code></td><td>5,0 → 5,0 (fluxos do B0; corrigido: B0 projetado)</td></tr><tr><td>12</td><td><code>12_exposicao.ipynb</code></td><td><code>relatorios/exposicao/exposicao.md</code></td><td>8,4</td></tr><tr><td>13</td><td><code>13_agrupamento.ipynb</code></td><td><code>relatorios/agrupamento/agrupamento.md</code></td><td>7,9 → 9,4</td></tr><tr><td>14</td><td><code>14_sankey_relatorio.ipynb</code></td><td>este relatório</td><td>ver <code>docs/avaliacoes/14_*</code></td></tr></tbody></table></div>
+<h2>Conferências desta etapa</h2>
+<div class='tab'><table><thead><tr><th>Conferência</th><th>Itens</th><th>Diferentes</th><th>Resultado</th></tr></thead><tbody><tr><td>B0: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>B0: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>B0: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>M3: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>M3: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>M3: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>Mínimo admissível: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>Mínimo admissível: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>Mínimo admissível: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>Alta persistência: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>Alta persistência: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>Alta persistência: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>Persistência intermediária: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>Persistência intermediária: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>Persistência intermediária: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>Independência condicional: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>Independência condicional: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>Independência condicional: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>Máximo admissível: colunas = totais oficiais do 2º turno (±1 eleitor)</td><td>5</td><td>0</td><td>OK</td></tr><tr><td>Máximo admissível: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º)</td><td>10</td><td>0</td><td>OK</td></tr><tr><td>Máximo admissível: nenhum fluxo negativo</td><td>50</td><td>0</td><td>OK</td></tr><tr><td>B0 original: fluxos fora dos limites de identificação (regra, não reconstrução)</td><td>50</td><td>9</td><td>ATENÇÃO</td></tr><tr><td>B0 projetado: margens exatas e 50 fluxos dentro dos limites</td><td>1</td><td>0</td><td>OK</td></tr></tbody></table></div></main></body></html>

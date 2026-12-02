@@ -38,7 +38,7 @@ def sankey_svg(F, titulo, largura=520, altura=560, x0=110, x1=410, gap=6, larg_n
     tot_o = [sum(F[i]) for i in range(10)]
     tot_d = [sum(F[i][j] for i in range(10)) for j in range(5)]
     total = sum(tot_o)
-    topo, util = 40, altura - 60
+    topo, util = 40, altura - 110
     esc_o = (util - gap * 9) / total
     esc_d = (util - gap * 4) / total
     y_o, y = [], topo
@@ -65,14 +65,22 @@ def sankey_svg(F, titulo, largura=520, altura=560, x0=110, x1=410, gap=6, larg_n
                     f"C{xm:.1f},{yb + hd:.1f} {xm:.1f},{ya + ho:.1f} {xa:.1f},{ya + ho:.1f} Z")
             partes.append(f'<path class="lk" d="{path}" fill="var(--s-{GRUPO[o]})"><title>{NOME[o]} → {NOME[d]}: {br(v)} ({br(100 * v / tot_o[i], 1)}% de {NOME[o]})</title></path>')
             off_o[i] += ho; off_d[j] += hd
+    def sem_colisao(centros, passo=14):
+        """Afasta os rótulos para que fiquem a pelo menos `passo` px uns dos outros (ordem preservada)."""
+        out = []
+        for c in centros:
+            out.append(max(c, out[-1] + passo) if out else c)
+        return out
+    rot_o = sem_colisao([y_o[i] + tot_o[i] * esc_o / 2 + 4 for i in range(10)])
+    rot_d = sem_colisao([y_d[j] + tot_d[j] * esc_d / 2 + 4 for j in range(5)])
     for i, o in enumerate(ORIGENS):
         h = tot_o[i] * esc_o
         partes.append(f'<rect x="{x0}" y="{y_o[i]:.1f}" width="{larg_no}" height="{max(h, 1):.1f}" rx="2" fill="var(--s-{GRUPO[o]})"><title>{NOME[o]}: {br(tot_o[i])}</title></rect>')
-        partes.append(f'<text x="{x0 - 6}" y="{y_o[i] + h / 2 + 4:.1f}" text-anchor="end">{NOME[o]} <tspan class="sec">{mi(tot_o[i])}</tspan></text>')
+        partes.append(f'<text x="{x0 - 6}" y="{rot_o[i]:.1f}" text-anchor="end">{NOME[o]} <tspan class="sec">{mi(tot_o[i])}</tspan></text>')
     for j, d in enumerate(DESTINOS):
         h = tot_d[j] * esc_d
         partes.append(f'<rect x="{x1}" y="{y_d[j]:.1f}" width="{larg_no}" height="{max(h, 1):.1f}" rx="2" fill="var(--s-{GRUPO[d]})"><title>{NOME[d]}: {br(tot_d[j])}</title></rect>')
-        partes.append(f'<text x="{x1 + larg_no + 6}" y="{y_d[j] + h / 2 + 4:.1f}">{NOME[d]} <tspan class="sec">{mi(tot_d[j])}</tspan></text>')
+        partes.append(f'<text x="{x1 + larg_no + 6}" y="{rot_d[j]:.1f}">{NOME[d]} <tspan class="sec">{mi(tot_d[j])}</tspan></text>')
     partes.append("</svg>")
     return "\n".join(partes)
 
