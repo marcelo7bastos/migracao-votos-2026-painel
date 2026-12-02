@@ -781,3 +781,11 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - **Avaliação do Codex:** 1ª 5,0 (falha grave de rótulo, corrigida); 2ª **9,4 (aprovada)**.
 - Arquivos: `dados.tratados/10_transicoes/` e `relatorios/transicoes_comparecimento/`.
 
+---
+
+## 12. Perfil eleitoral e índices de exposição
+
+- **Data:** 02/12/2026 · **Situação:** concluída · **Arquivo:** `12_exposicao.ipynb` · **Avaliação do Codex:** 1ª **8,4 (aprovada)**
+- Índices contextuais (não é como cada grupo votou). Ganhos de Flávio em seções mais escolarizadas (superior 14,5%; base 12,5%) e mais velhas (70+ 11,9%); ganhos de Lula perto da média. A variação da exposição a 70+ entre turnos vem quase toda da composição de quem compareceu.
+- Erros encontrados e corrigidos durante a execução: denominador restrito às seções com a categoria; pareamento I1 × I3 por posição.
+

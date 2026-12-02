@@ -180,18 +180,21 @@ Votos por seção instalada (destino, [O]); perfil por seção (origem): cadastr
 - Opções: Lula e Flávio (1º, 2º, ganhos, perdas), outros candidatos (1º), branco/nulo e abstenção (1º e 2º). Raça/cor não usada.
 
 ### Conferências
-Testes 8/8 (exemplo manual, assimetria, ausência de associação, indefinido, decomposição exata, casos-limite). Perfil: categorias somam o total da seção (1.995.272 seção-variável); exposições somam 100% por variável e opção (desvio máximo 0,004 p.p.); decomposição exata em 28 casos. Sensibilidade I1 × I3: no máximo 0,008 p.p.
+Testes 8/8 (exemplo manual, assimetria, ausência de associação, indefinido, decomposição exata, casos-limite). Perfil: categorias somam o total da seção (1.995.272 seção-variável); exposições somam 100% por variável e opção (desvio máximo 0,004 p.p.); decomposição exata em 28 casos. Sensibilidade I1 × I3 (exposição dos votos, versão de comparecimento, todas as opções e categorias): no máximo 0,008 p.p. Tolerâncias: soma 100% com 0,1 p.p.; decomposição exata com 1e-12. Seções com denominador zero (sem comparecimento ou sem abstenção) entram com proporção 0 (`nullif` + `coalesce`); o efeito aparece no desvio máximo da soma (0,004 p.p.).
 
-**Erro encontrado e corrigido na execução:** a primeira versão dividia pelos votos só das seções que tinham a categoria (em vez de todas), o que inflava categorias raras (ex.: idade "sem informação" aparecia com 0,3% em vez de 0,0%). Corrigido e coberto pela conferência de soma 100%.
+**Erros encontrados e corrigidos na execução:** (1) a comparação I1 × I3 pareava linhas por posição (a ordem do DuckDB não é garantida), dando 77 p.p. espúrios — corrigido para parear por (opção, variável, categoria); (2) a primeira versão dividia pelos votos só das seções que tinham a categoria (em vez de todas), o que inflava categorias raras (ex.: idade "sem informação" aparecia com 0,3% em vez de 0,0%). Corrigido e coberto pela conferência de soma 100%.
 
 ### Resultados principais [I] (perfil cadastral, salvo indicação)
-- **Escolaridade:** votos de Lula no 1º turno em seções com 33,4% sem fundamental completo e 10,1% com superior (cadastro do país: 30,7% e 11,4%); Flávio, 28,5% e 12,5%. **Ganhos:** de Lula, 30,1% e 10,9%; de Flávio, 26,5% e 14,5% — os ganhos de Flávio vieram de seções mais escolarizadas que sua base; os de Lula, de seções próximas à média.
-- **Idade:** os ganhos de Flávio concentram-se em seções mais velhas (70+: 11,9%; 60–69: 13,7%; cadastro 10,9% e 12,7%). As **perdas** dos dois (votos que caíram) estão em seções mais jovens (16–24: 21,9% Lula, 18,5% Flávio; cadastro 12,1%).
+- **Escolaridade:** votos de Lula no 1º turno em seções com 33,4% sem fundamental completo e 10,0% com superior (cadastro do país: 30,7% e 11,4%); Flávio, 28,5% e 12,5%. **Ganhos:** de Lula, 30,1% e 10,9%; de Flávio, 26,5% e 14,5% — os ganhos de Flávio vieram de seções mais escolarizadas que sua base; os de Lula, de seções próximas à média.
+- **Idade:** os ganhos de Flávio concentram-se em seções mais velhas (70+: 11,9%; 60–69: 13,7%; cadastro 10,9% e 12,7%). As **perdas** dos dois (votos que caíram) estão em seções mais jovens (16–24: 21,4% Lula, 17,9% Flávio; cadastro 12,1%) — são volumes pequenos e concentrados, o que pesa pouco no agrupamento (etapa 13), que usa variações por seção.
 - **Gênero:** diferenças pequenas (ganhos de Lula 53,2% feminino; cadastro 52,8%).
 - **Decomposição (comparecimento):** a variação da exposição dos votos a 70+ entre turnos (+0,86 p.p. Lula; +0,83 Flávio) vem quase toda da **mudança da composição de quem compareceu** (+0,87 e +0,76), não da redistribuição dos votos entre seções (−0,00 e +0,06) — coerente com o aumento do comparecimento de 70+ (etapa 09).
 
 ### Limites
 Associação contextual; votos no destino × perfil na origem; perfil de comparecimento estimado (limites largos por seção, etapa 09 §5b); perdas são volumes pequenos e concentrados.
 
+### Artefatos
+`dados.tratados/12_exposicao/exposicao_votos.parquet`: `versao` (cad, comp, comp3), `opcao`, `variavel`, `categoria`, `exposicao_votos` (fração 0–1). Tabelas do relatório = saídas das seções §2 (E_v), §3 (E_p), §4 (decomposição) do notebook.
+
 ### Avaliação do revisor
-_(após a avaliação)_
+- **1ª avaliação: 8,4 — aprovada.** Ajustes aplicados: números conferidos com a saída corrigida (10,0%; perdas 21,4% e 17,9%), registro do erro de pareamento, tolerâncias, denominadores zero e dicionário. **Pendências:** E_p para ganhos e perdas; índice de dissimilaridade territorial `D = ½ Σ|g_i − f_i|` sugerido pelo revisor.
