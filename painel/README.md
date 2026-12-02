@@ -13,9 +13,9 @@ Painel interativo sobre o 1º e o 2º turno da eleição presidencial de 2026. E
 
 Para abrir pelo disco, mantenha a pasta `dados/` ao lado de `index.html` e abra o arquivo no navegador.
 
-## Regeneração no projeto de análise
+## Regeneração
 
-O notebook `15_painel.ipynb` gera `painel/dados/` e copia os modelos `scripts/painel_template.html` e `scripts/metodologia_template.html` para a pasta de publicação. Execute na raiz do projeto de análise.
+O notebook `15_painel.ipynb` gera `painel/dados/` e copia os modelos `scripts/painel_template.html` e `scripts/metodologia_template.html` para esta pasta. Execute na raiz do repositório.
 
 ```powershell
 .venv\Scripts\python -X utf8 scripts\executar_notebook.py 15_painel.ipynb
@@ -23,4 +23,4 @@ O notebook `15_painel.ipynb` gera `painel/dados/` e copia os modelos `scripts/pa
 
 ## Publicação no GitHub Pages
 
-Use um repositório dedicado com `index.html`, `metodologia.html`, `README.md`, `.nojekyll` e `dados/` na raiz. Em **Settings → Pages**, configure **Deploy from a branch**, branch `main` e pasta `/ (root)`. Os notebooks, as notas internas e as bases de trabalho pertencem ao projeto de análise.
+O workflow `.github/workflows/pages.yml` publica esta pasta a cada push em `main` que a altere. Em **Settings → Pages**, a fonte é **GitHub Actions**. O código da análise está na raiz do repositório e os dados, no [Google Drive](https://drive.google.com/drive/folders/1SM3w8kvAt8CK-1kPmw41-JwO5xSmo74b).

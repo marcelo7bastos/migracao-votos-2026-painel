@@ -1,11 +1,15 @@
-﻿# Dados (grandes; reproduzíveis pelos notebooks 01-08)
-dados/
-dados.raw/
-dados.tratados/
+﻿# Dados (grandes; ficam no Google Drive e são reproduzíveis pelos notebooks)
+/dados/
+/dados.raw/
+/dados.tratados/
 .tmp/
 *.parquet
 *.zip
 *.csv.gz
+
+# Mídia da apresentação (fica no Google Drive)
+*.mp4
+painel/apresentacao.html
 
 # Ambiente
 .venv/
