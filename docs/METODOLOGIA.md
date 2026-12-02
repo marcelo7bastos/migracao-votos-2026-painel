@@ -235,7 +235,7 @@ Fechamento de (b) em §1 (assert, tolerância 1e-9); composições do cadastro: 
 
 ## 11 · Matriz de transição de votos
 
-**Notebook:** `11_matriz_transicao.ipynb` (52 min) · **Código:** `scripts/transicao11.py` · **Testes:** `scripts/testes_11_sinteticos.py` (8) · **Relatório:** `relatorios/matriz_transicao/matriz_transicao.md` · **Artefato:** `dados.tratados/11_transicao/transicao.json`
+**Notebook:** `11_matriz_transicao.ipynb` (40 min) · **Código:** `scripts/transicao11.py` · **Testes:** `scripts/testes_11_sinteticos.py` (8) · **Relatório:** `relatorios/matriz_transicao/matriz_transicao.md` · **Artefato:** `dados.tratados/11_transicao/transicao.json`
 
 ### Pergunta
 De onde vieram os ganhos líquidos de Lula (+10.376.694) e de Flávio (+3.721.538)?
@@ -243,29 +243,33 @@ De onde vieram os ganhos líquidos de Lula (+10.376.694) e de Flávio (+3.721.53
 ### Dados e camadas
 Seções instaladas nos dois turnos (destino, 499.207). [O] totais de cada turno; [L] limites de cada fluxo nacional pela soma dos limites de Duncan–Davis por seção; [E] matrizes estimadas.
 
-### Modelos e regra de seleção (definida antes)
-- B0 (etapa 06) — referência; M1 LP nacional; M2 LP por região; M3 LP por UF. LP: P ≥ 0, linhas somam 1, minimiza Σ|previsto − real| (mesma perda da medida de erro), **colunas reproduzem os totais do 2º turno da unidade** e o fluxo "votou no 1º → absteve no 2º" respeita os limites do 07 (proporcionais à parte de ajuste).
-- Avaliação idêntica à etapa 06 (5 partes fixas de municípios). Simulação com fluxos conhecidos **neutra** (matriz por município sorteada em torno da nacional + ruído por seção). *(Revisado: a 1ª versão gerava a verdade a partir das matrizes regionais do M2, favorecendo de forma circular os modelos regionais.)*
-- Seleção: menor erro fora do ajuste entre os que vencem o B0 nas duas provas. **[decisão do executor — revisar]** amostras de ajuste: M1 40 mil seções, M2 25 mil/região, M3 10 mil/UF; ajuste conjunto com a restrição nacional ativa: 12 mil/região, 2 mil/UF. Restrições de total normalizadas (escala) para o método de pontos interiores.
+### Modelos, validação e seleção (regra definida antes)
+- B0 (etapa 06) — referência; M1 LP nacional; M2 LP por região; M3 LP por UF. LP: P ≥ 0, linhas somam 1, minimiza Σ|previsto − real| (mesma perda da medida de erro); colunas reproduzem os totais do 2º turno da unidade.
+- **Validação (5 partes fixas de municípios, idêntica à etapa 06): só dados do treino** — margens do 2º turno das seções de treino; nenhum limite externo. Erros por parte publicados. *(Revisado após a 1ª avaliação: a versão anterior aplicava também os limites do 07, calculados com todos os municípios.)*
+- **Ajuste final:** restrições do 07 (1.853.910 a 25.931.252 para "votou no 1º → absteve no 2º") e dos **limites de identificação de cada um dos 50 fluxos**; ajuste conjunto por UF com amostra de 2 mil seções por UF.
+- Simulação com fluxos conhecidos **neutra** (matriz por município sorteada em torno da nacional + ruído por seção).
+- **Fluxos do B0 publicados** com a regra derivada na escala em que é aplicada (1º turno × aptos2/aptos1), garantindo colunas iguais aos totais oficiais; a previsão (3,508%) usa a regra original. *(Corrige a falha grave da 1ª avaliação: abstenção → abstenção do B0 passava do total oficial.)*
+- **[decisão do executor — revisar]** amostras de ajuste (M1 40 mil; M2 25 mil/região; M3 10 mil/UF na validação; 2 mil/UF no ajuste final); sementes 2026 (amostras) e 7 (simulação).
 
 ### Resultados
 | Modelo | Erro fora do ajuste | Erro nos fluxos simulados |
 |---|---:|---:|
-| B0 | 3,508% (reproduz a etapa 06) | 4,386% |
-| M1 | 3,233% | 0,603% |
+| B0 | 3,508% | 4,386% |
+| M1 | 3,206% | 0,603% |
 | M2 | 3,040% | 0,462% |
-| **M3 (selecionado)** | **2,956%** | 0,512% |
+| **M3 (selecionado)** | **2,956%** (melhor nas 5 partes: 2,88% a 3,06%) | 0,512% |
 
-- **Ajuste final do M3:** separado por UF, a saída nacional para a abstenção ficou abaixo do piso do 07; o ajuste conjunto com a restrição ativa coloca o modelo **no piso (≈ 1,85 mi)** — isto é, a estimativa principal coincide com o cenário de **mínimo movimento admissível**. Os demais cenários da etapa 10 entram como sensibilidade.
-- **Decomposição [E] (M3):** Lula +10.377.063 = 3,93 mi de outros candidatos + 3,52 mi de brancos e nulos + 3,40 mi de abstencionistas + 0,11 mi de Flávio − 0,59 mi de saídas; Flávio +3.721.632 = 3,32 mi de outros candidatos + 1,01 mi de abstencionistas + 0,12 mi de brancos/nulos − 0,72 mi de saídas.
-- **Por candidato derrotado (M3):** Cury → Lula 1,81 mi e → Flávio 0,96 mi; Caiado → Flávio 1,33 mi e → Lula 0,78 mi; Renan → Lula 1,06 mi e → Flávio 0,87 mi; Zema → Flávio 0,25 mi.
-- **Sensibilidade ao comparecimento (M3 com o "só 1º turno" fixado em cada cenário):** Lula "de abstencionistas" vai de 3,39 mi (mínimo) a 17,65 mi (máximo); "de outros candidatos", de 3,94 a 2,70 mi; Flávio "de outros candidatos", de 3,46 a 2,18 mi. Flávio nunca recebe de Lula; Lula recebe de Flávio entre 37 mil e 135 mil.
-- **Conferências:** linhas = totais do 1º turno; colunas = totais oficiais do 2º turno (±1); saída para abstenção dentro do 07; 49 de 50 fluxos dentro dos limites de identificação (Lula → Flávio estimado 0, limite inferior 24 votos).
+- **Ajuste principal do M3 = solução de fronteira:** a restrição do piso do 07 fica ativa (saída para a abstenção ≈ 1,85 mi). θ = 10 da etapa 10 é o cenário de referência na sensibilidade.
+- **Decomposição (M3, ajuste principal) [E]:** Lula 53,88 mi → 64,26 mi: retenção 53,29 mi; entradas: outros candidatos 3,87 mi, brancos e nulos 3,56 mi, abstencionistas 3,39 mi, Flávio 0,14 mi; saídas 0,59 mi (abstenção 0,50 mi). Flávio 56,10 → 59,83 mi: retenção 55,25 mi; entradas: outros candidatos 3,51 mi, abstencionistas 0,96 mi, brancos e nulos 0,10 mi; saídas 0,85 mi (abstenção 0,54 mi; Lula 0,14 mi).
+- **Por candidato derrotado (M3):** Cury → Lula 1,76 mi, → Flávio 0,97 mi; Caiado → Flávio 1,34 mi, → Lula 0,87 mi; Renan → Lula 1,04 mi, → Flávio 0,91 mi; Zema → Flávio 0,25 mi.
+- **Sensibilidade ao comparecimento:** Lula "de abstencionistas" 3,41 mi (mínimo) → 8,25 mi (θ = 10) → 17,56 mi (máximo); "de outros candidatos" 3,93 → 3,46 → 2,69 mi. Flávio "de abstencionistas" 0,94 → 4,51 → 8,32 mi; "de outros candidatos" 3,45 → 2,77 → 2,28 mi.
+- **Universos:** diferença máxima entre origem e destino no total de "só 1º turno" ≈ 0,56 mi (transferidos que votaram), 30% do piso e 2% do teto.
+- **Conferências:** margens exatas (B0 e M3), sem fluxos negativos, decomposição fecha (retenção + entradas = 2º turno; retenção + saídas = 1º turno), M3 com os 50 fluxos dentro dos limites de identificação; **B0 tem 9 fluxos fora dos limites** — é referência de previsão, não descrição admissível dos fluxos.
 
 ### Limites
 - Matriz comum dentro de cada UF; heterogeneidade interna absorvida no erro.
-- Na simulação, o M3 cria trocas espúrias pequenas (Flávio → Lula 93 mil contra 1,2 mil verdadeiros): o fluxo estimado Flávio → Lula (113 mil) **não deve ser interpretado**.
-- Universo do destino; os limites do 07 e os cenários do 10 estão na origem (diferença ~0,5 mi de transferidos por turno).
+- Na simulação, o M3 cria trocas espúrias pequenas entre finalistas: o fluxo Flávio → Lula (0,14 mi) **não deve ser interpretado**.
+- O piso aplicado ao destino é aproximação (diferença de universo de até 0,56 mi).
 
 ### Avaliação do revisor
 _(após a avaliação)_
