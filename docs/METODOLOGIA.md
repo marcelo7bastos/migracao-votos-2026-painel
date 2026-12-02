@@ -69,3 +69,38 @@ Cada conferência do relatório indica a seção do notebook (§0 testes, §2 ba
 ### Avaliação do revisor
 - **1ª avaliação (02/12/2026): 7,9 — não aprovada.** Críticas: identificar as 295 divergências e a margem do IPF; publicar fonte/alocável/não distribuído por par de zonas e chamar o intervalo de limite externo; ligar conferências às células e registrar versões. Conselho: ajuste lexicográfico (folga antes do desvio); exterior como estrato separado; Santarém como sensibilidade municipal. **Todas aplicadas**, exceto a sensibilidade municipal de Santarém, registrada como pendência (6 zonas-turno, 46 eleitores).
 - **2ª avaliação (02/12/2026): 9,1 — aprovada.** Correções finais pedidas e aplicadas: explicitar que o teto de 2.772 não é demonstrado na granularidade seção × grupo (e que os limites da Parte A não dependem das seções); qualificar a folga como mínima nos pares reotimizados, com status das duas fases; conciliar a contagem de pares alterados (1.177). O dossiê da 2ª avaliação atribuiu por engano os saldos nacionais (+597/+1.566) ao exterior; os do exterior são +606/+1.646.
+
+---
+
+## 09 · Perfil de quem compareceu em cada seção
+
+**Notebook:** `09_perfil_comparecimento.ipynb` · **Código:** `scripts/ipf09.py`, `scripts/perfil09.py` · **Testes:** `scripts/testes_09_sinteticos.py` (12) · **Relatório:** `relatorios/perfil_comparecimento/perfil_comparecimento.md`
+
+### Pergunta
+Quantos eleitores de cada grupo (gênero × idade × escolaridade × estado civil; 359 combinações) compareceram em cada seção, em cada turno?
+
+### Dados
+[O] Cadastro por seção × grupo (`dados.tratados/07_minimos/cadastro_*.parquet`, 37.413.013 células, 158.745.463 aptos); comparecimento por seção na origem (etapa 08); comparecimento por zona × grupo (base de comparecimento). Universo da origem.
+
+### Método
+1. **IPF com capacidade [E].** Em cada zona e turno, tabela seção × grupo × {compareceu, absteve} ajustada às margens [seção, grupo] = cadastro, [seção, situação] e [grupo, situação]. A solução é `comparecimento/abstenção = exp(α_seção + β_grupo) × semente`, com `0 ≤ c ≤ N` e zeros estruturais preservados. Critério de parada: erro máximo de margem < 0,001 eleitor (até 5.000 iterações).
+2. **Harmonização das margens de seção.** O comparecimento por seção na origem (parcialmente estimado na etapa 08) é ajustado à soma observada da zona, distribuindo a diferença proporcionalmente dentro de `0 ≤ C ≤ N`: 148 zonas e 987 eleitores no 1º turno; 147 zonas e 1.785 eleitores no 2º (a maior parte no exterior: 640 e 1.646).
+3. **Duas inicializações.** I1 proporcional (máxima entropia; única para sementes de forma produto — teste sintético). I3 estatística: `logit r_g = a_g + b_g·logit R_local`, estimada entre zonas (WLS por grupo; b médio ponderado 1,10 no 1º turno e 1,02 no 2º) e aplicada às seções.
+4. **Validação com verdade real (pseudo-seções).** Em 190 municípios com 2+ zonas (725 zonas), zona = "seção" e município = "zona"; o comparecimento por zona × grupo observado é a verdade. Relação da I3 estimada entre municípios (sem vazamento).
+5. **Critérios definidos antes dos resultados:** I3 só seria a principal se reduzisse o erro por célula em ≥ 5% nos dois turnos; aceite com convergência ≥ 99,9% das zonas-turno do Brasil; capacidade como ERRO.
+
+### Resultados
+- **Validação [O vs E]:** erro por célula zona × grupo — I1 1,528% (1º turno) e 1,432% (2º); I3 1,535% e 1,429%; regra ingênua "taxa da zona" 10,9% e 9,5%; "taxa do grupo no município" 1,8% e 1,7%. Redução da I3: −0,5% e +0,2% → **estimativa principal: I1**.
+- **Ajuste:** convergência em 100% das 12.212 zonas-turno do Brasil e nas 372 do exterior; no máximo 23 iterações (I1); capacidade respeitada nas 74.826.026 células-turno; aptos por zona × grupo do cadastro = base de comparecimento em todas as UFs.
+- **Perfil [O nas margens]:** o comparecimento de quem tem 70 anos ou mais subiu de 50,86% para 58,38% (+7,52 p.p.); nas outras faixas, +0,69 a +1,62 p.p.
+- **Sensibilidade à inicialização:** I1 × I3 diferem 0,66% (1º turno) e 0,45% (2º) do comparecimento por célula; 0,34% e 0,24% por seção × faixa etária; 5,2% na variação entre turnos por seção × faixa etária.
+- **Compatibilidade com o 07 [L]:** mínimo implícito de quem votou só no 1º turno (Σ max(0, c1 − c2) nas células) = 1.129.602 — acima dos mínimos das partições que o IPF reproduz (seção 515.855; zona × 4 grupos 841.418; programação linear 854.204) e abaixo do piso da Parte A (1.853.910), que usa 11 colunas que o IPF não tem. A etapa 10 impõe esse piso.
+
+### Limites
+- O valor por célula é estimado sob a hipótese de ausência de interação de 3ª ordem (além da semente); somado por seção ou por zona × grupo, reproduz o observado.
+- Cerca de 1,5 eleitor por célula na seção mediana: ler as estimativas somadas.
+- O IPF por turno não identifica quem compareceu nos dois turnos (etapa 10).
+- A validação por pseudo-seções avalia o método um nível acima (zonas dentro de municípios); dentro da zona, a heterogeneidade entre seções pode ser diferente.
+
+### Avaliação do revisor
+_(após a avaliação)_
