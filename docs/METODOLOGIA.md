@@ -198,3 +198,26 @@ Associação contextual; votos no destino × perfil na origem; perfil de compare
 
 ### Avaliação do revisor
 - **1ª avaliação: 8,4 — aprovada.** Ajustes aplicados: números conferidos com a saída corrigida (10,0%; perdas 21,4% e 17,9%), registro do erro de pareamento, tolerâncias, denominadores zero e dicionário. **Pendências:** E_p para ganhos e perdas; índice de dissimilaridade territorial `D = ½ Σ|g_i − f_i|` sugerido pelo revisor.
+
+---
+
+## 13 · Agrupamento das seções
+
+**Notebook:** `13_agrupamento.ipynb` (55 min) · **Código:** `scripts/agrupamento13.py` (ILR, mistura gaussiana por EM, BIC, ARI, V de Cramér; NumPy/SciPy) · **Testes:** `scripts/testes_13_sinteticos.py` (8) · **Relatório:** `relatorios/agrupamento/agrupamento.md`
+
+### Método
+- **(a) Perfil, sem votos [O → I]:** composição do cadastro por variável (gênero 2, idade 7, escolaridade 4, estado civil 4) → ILR por variável (base de Helmert; zeros substituídos multiplicativamente com δ = 0,5/aptos) → 13 coordenadas padronizadas.
+- **(b) Mudança eleitoral, sem perfil:** Δ participação nos aptos de Lula, Flávio, branco+nulo e abstenção, mais a participação dos outros candidatos no 1º turno; não composicional → só padronização.
+- Mistura gaussiana com covariância completa; ajuste numa amostra de 60 mil seções sorteadas com probabilidade ∝ aptos (semente 2026) — ponderação pelo tamanho; todas as 498.818 seções classificadas.
+- **Regras definidas antes:** k = menor k com BIC a até 2% da amplitude da grade acima do mínimo (k de 2 a 12); estabilidade = ARI médio (5 sementes + 5 bootstrap) ≥ 0,8, reduzindo k até atingir.
+
+### Resultados
+- **(a):** BIC indicou k = 11 (ARI 0,56); só k = 3 foi estável (ARI 0,86). Grupos: **0** — 59,9% dos aptos, perfil médio (60+ 26,6%; sem fundamental 29,8%); **1** — 16,9%, mais escolarizado (superior 17,9%; 1,2% das seções no exterior); **2** — 23,2%, jovem e menos escolarizado (16–24 20,4%; sem fundamental 37,8%; superior 5,1%).
+- **(b):** BIC indicou k = 7 (ARI 0,36); só k = 3 estável (ARI 0,87). **0** — 5,0% dos aptos: abstenção subiu (+2,79 p.p.), Flávio caiu (−1,36), Lula +3,70; **1** — 74,1%: padrão geral (Lula +6,80, Flávio +1,78, abstenção −2,05); **2** — 20,8%: onde havia mais voto em outros candidatos (8,98%) e os dois cresceram (Lula +6,28, Flávio +5,26).
+- **Cruzamento [I]:** o grupo de mudança 0 pesa 13,8% dos aptos no perfil jovem/menos escolarizado e cerca de 2% nos demais; o grupo 2 pesa mais no perfil escolarizado (29,1%). Associação fraca (V de Cramér 0,19). Descritivo; não causal.
+
+### Limites
+Sem componente espacial explícito (pendência); grupos com k maior que 3 não são estáveis e não foram interpretados; (b) mistura efeitos de comparecimento e de voto.
+
+### Avaliação do revisor
+_(após a avaliação)_
