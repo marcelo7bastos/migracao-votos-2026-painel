@@ -797,3 +797,12 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - Perfil (sem votos): 3 grupos estáveis — médio (60% dos aptos), escolarizado (17%), jovem e menos escolarizado (23%). Mudança (sem perfil): 3 grupos — abstenção subiu e Flávio caiu (4,4%), onde havia mais voto em outros candidatos e os dois cresceram (26,5%), padrão geral (69,1%).
 - Contraste robusto: o grupo "abstenção subiu" pesa 9–16% dos aptos no perfil jovem/menos escolarizado e 1–3% nos demais (10 reajustes).
 
+---
+
+## 11. Matriz de transição de votos
+
+- **Data:** 02/12/2026 · **Situação:** concluída · **Arquivo:** `11_matriz_transicao.ipynb` (40 min)
+- **Modelos:** B0 3,508%; LP nacional 3,206%; LP por região 3,040%; **LP por UF (M3, selecionado) 2,956%** fora do ajuste (melhor nas 5 partes); fluxos simulados: B0 4,4%, M3 0,5%.
+- **Ganhos de Lula (M3, ajuste principal no piso do 07):** outros candidatos 3,87 mi, brancos/nulos 3,56 mi, abstencionistas 3,39 mi. **Flávio:** outros candidatos 3,51 mi, abstencionistas 0,96 mi. A parcela vinda da abstenção depende fortemente do cenário de comparecimento (Lula 3,4 a 17,6 mi).
+- **Avaliação do Codex:** 5,0 e 5,0 (falhas graves ligadas aos fluxos publicados do B0). Corrigido o que vale; B0 projetado na etapa 14; universos: diferença de 384 aptos.
+

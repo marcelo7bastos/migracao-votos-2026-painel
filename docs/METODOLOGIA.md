@@ -262,14 +262,19 @@ Seções instaladas nos dois turnos (destino, 499.207). [O] totais de cada turno
 - **Ajuste principal do M3 = solução de fronteira:** a restrição do piso do 07 fica ativa (saída para a abstenção ≈ 1,85 mi). θ = 10 da etapa 10 é o cenário de referência na sensibilidade.
 - **Decomposição (M3, ajuste principal) [E]:** Lula 53,88 mi → 64,26 mi: retenção 53,29 mi; entradas: outros candidatos 3,87 mi, brancos e nulos 3,56 mi, abstencionistas 3,39 mi, Flávio 0,14 mi; saídas 0,59 mi (abstenção 0,50 mi). Flávio 56,10 → 59,83 mi: retenção 55,25 mi; entradas: outros candidatos 3,51 mi, abstencionistas 0,96 mi, brancos e nulos 0,10 mi; saídas 0,85 mi (abstenção 0,54 mi; Lula 0,14 mi).
 - **Por candidato derrotado (M3):** Cury → Lula 1,76 mi, → Flávio 0,97 mi; Caiado → Flávio 1,34 mi, → Lula 0,87 mi; Renan → Lula 1,04 mi, → Flávio 0,91 mi; Zema → Flávio 0,25 mi.
-- **Sensibilidade ao comparecimento:** Lula "de abstencionistas" 3,41 mi (mínimo) → 8,25 mi (θ = 10) → 17,56 mi (máximo); "de outros candidatos" 3,93 → 3,46 → 2,69 mi. Flávio "de abstencionistas" 0,94 → 4,51 → 8,32 mi; "de outros candidatos" 3,45 → 2,77 → 2,28 mi.
-- **Universos:** diferença máxima entre origem e destino no total de "só 1º turno" ≈ 0,56 mi (transferidos que votaram), 30% do piso e 2% do teto.
+- **Sensibilidade ao comparecimento** (M3 reajustado com o total fixado em cada cenário; o cenário mínimo, 3,41 mi, difere do ajuste principal, 3,39 mi, porque fixa o total exatamente no piso em vez de deixá-lo livre acima dele): Lula "de abstencionistas" 3,41 mi (mínimo) → 8,25 mi (θ = 10) → 17,56 mi (máximo); "de outros candidatos" 3,93 → 3,46 → 2,69 mi. Flávio "de abstencionistas" 0,94 → 4,51 → 8,32 mi; "de outros candidatos" 3,45 → 2,77 → 2,28 mi.
+- **Universos (corrigido após a 2ª avaliação):** "votou só no 1º turno" é atributo das **pessoas**, não do local; no total nacional, origem e destino contam as mesmas pessoas. A única diferença de universo é o conjunto de aptos fora das seções instaladas nos dois turnos: 158.745.463 (cadastro, origem) − 158.745.079 (matriz) = **384 aptos**. O piso do 07 vale, portanto, para a matriz nacional com folga de no máximo 384 pessoas. (O relatório da etapa 11 e a 1ª versão deste texto citavam um limite conservador de 0,56 mi, baseado nos transferidos; esse limite não é necessário e fica substituído.)
 - **Conferências:** margens exatas (B0 e M3), sem fluxos negativos, decomposição fecha (retenção + entradas = 2º turno; retenção + saídas = 1º turno), M3 com os 50 fluxos dentro dos limites de identificação; **B0 tem 9 fluxos fora dos limites** — é referência de previsão, não descrição admissível dos fluxos.
 
+### Dicionário de `transicao.json`
+`selecionado` (M3); `erros_fora_do_ajuste` e `erro_fluxos_simulacao` (fração 0–1, por modelo); `fluxos` (por modelo, matriz 10 × 5 de eleitores, linhas = `origens`, colunas = `destinos`, escala dos aptos do 2º turno); `limites.lo` / `limites.hi` (10 × 5, eleitores); `matrizes` (por modelo e unidade: proporções 10 × 5, linhas somam 1); `sensibilidade_cenarios` (por cenário da etapa 10: `O1_imposto`, `fluxos` 10 × 5); `nota_ajuste`.
+
 ### Limites
+- **B0 publicado tem 9 fluxos fora dos limites de identificação** (ex.: abstenção → abstenção 30.509.005 contra o máximo possível de 29.850.307): a regra B0 não é uma reconstrução admissível. Ela é mantida como referência preditiva (decisão do usuário); a etapa 14 apresenta também o **B0 projetado** (matriz mais próxima do B0 que respeita margens e limites).
 - Matriz comum dentro de cada UF; heterogeneidade interna absorvida no erro.
 - Na simulação, o M3 cria trocas espúrias pequenas entre finalistas: o fluxo Flávio → Lula (0,14 mi) **não deve ser interpretado**.
-- O piso aplicado ao destino é aproximação (diferença de universo de até 0,56 mi).
+- O piso aplicado ao destino difere do da origem em no máximo 384 pessoas (aptos fora das seções instaladas).
 
 ### Avaliação do revisor
-_(após a avaliação)_
+- **1ª avaliação: 5,0 (falha grave)** — fluxos do B0 publicados acima do total oficial; vazamento dos limites do 07 na validação; retenção ausente; universos não quantificados. Corrigido e rerodado.
+- **2ª avaliação: 5,0 (falha grave; 8,5 antes do teto)** — o B0 publicado ainda tem fluxos acima da capacidade de identificação. Esgotadas as avaliações, decidi: manter o B0 original (referência do usuário) com aviso explícito e apresentar na etapa 14 o B0 projetado nos limites; corrigir o argumento dos universos (diferença de 384 aptos, não 0,56 mi); documentar o JSON e conciliar 3,39 × 3,41 mi. Etapa seguida conforme a regra do fluxo.
