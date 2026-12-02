@@ -123,15 +123,16 @@ def ajustar_alocacao(con, em, limite_s=900):
     con.executemany("insert into _toc values (?,?,?,?,?)", list(tocadas))
     con.execute("create or replace temp table _var as select turno, tipo, uo, mo, zo, so, ud, md, zd, sd from alocacao semi join _grp using (turno, tipo, uo, mo, zo, ud, md, zd)")
     fixo = {}
-    for t, uf, mun, zona, secao, cad, ofi, ent_fixo, sai_fixo in con.execute("""
+    for t, uf, mun, zona, secao, cad, ofi, ent_fixo, sai_fixo, existe in con.execute("""
         with e as (select a.turno, a.ud uf, a.md mun, a.zd zona, a.sd secao, sum(a.votou) v from alocacao a
                    anti join _grp g using (turno, tipo, uo, mo, zo, ud, md, zd) group by all),
              s as (select a.turno, a.uo uf, a.mo mun, a.zo zona, a.so secao, sum(a.votou) v from alocacao a
                    anti join _grp g using (turno, tipo, uo, mo, zo, ud, md, zd) group by all)
-        select k.turno, k.uf, k.mun, k.zona, k.secao, coalesce(x.cad, 0), coalesce(x.ofi, 0), coalesce(e.v, 0), coalesce(s.v, 0)
+        select k.turno, k.uf, k.mun, k.zona, k.secao, coalesce(x.cad, 0), coalesce(x.ofi, 0), coalesce(e.v, 0), coalesce(s.v, 0),
+               x.uf is not null
         from _toc k left join _sec x using (turno, uf, mun, zona, secao)
         left join e using (turno, uf, mun, zona, secao) left join s using (turno, uf, mun, zona, secao)""").fetchall():
-        fixo[(t, uf, mun, zona, secao)] = (cad, ofi - ent_fixo + sai_fixo)
+        fixo[(t, uf, mun, zona, secao)] = (cad, ofi - ent_fixo + sai_fixo, existe)
     # componentes conexos (grupos ligados por seções compartilhadas): resolve cada um separadamente
     pai = {}
 
@@ -175,7 +176,9 @@ def ajustar_alocacao(con, em, limite_s=900):
             lo.append(tot); hi.append(tot); k += 1
         k_grupos = k
         for sk, js in secs.items():
-            cad, base = fixo[sk]
+            cad, base, existe = fixo[sk]
+            if not existe:   # seção citada só nas transferências (sem cadastro nem resultado): sem restrição
+                continue
             for j, sinal in js:
                 lin.append(k); col.append(j); val.append(sinal)
             lo.append(-base); hi.append(cad - base); k += 1
@@ -190,18 +193,27 @@ def ajustar_alocacao(con, em, limite_s=900):
         A2 = coo_matrix((np.r_[np.ones(m), -np.ones(m), np.ones(m)], (np.r_[I, I, I], np.r_[I, I + m, I + 2 * m])), shape=(m, nv))
         from scipy.sparse import vstack
         A = vstack([A1, A2]).tocsr()
-        PENALIDADE = 1000.0
-        res = milp(c=np.r_[np.zeros(m), np.ones(2 * m), np.full(2 * ns, PENALIDADE)],
-                   constraints=LinearConstraint(A, np.r_[lo, r], np.r_[hi, r]),
-                   integrality=np.r_[np.ones(m), np.zeros(2 * m + 2 * ns)],
-                   bounds=Bounds(np.zeros(nv), np.r_[n, np.full(2 * m + 2 * ns, np.inf)]),
-                   options={"time_limit": limite_s, "mip_rel_gap": 1e-6})
-        if res.x is not None:
-            diag["violacao_irredutivel"] = diag.get("violacao_irredutivel", 0) + float(np.round(res.x[3 * m:].sum(), 6))
-        if res.x is None:
+        # Ordem lexicográfica (conselho do revisor, 02/12/2026): 1º) menor violação total das seções;
+        # 2º) com a violação fixada no mínimo, menor desvio da divisão proporcional.
+        integ = np.r_[np.ones(m), np.zeros(2 * m + 2 * ns)]
+        lim = Bounds(np.zeros(nv), np.r_[n, np.full(2 * m + 2 * ns, np.inf)])
+        restr = LinearConstraint(A, np.r_[lo, r], np.r_[hi, r])
+        opc = {"time_limit": limite_s, "mip_rel_gap": 0.0}
+        c_folga = np.r_[np.zeros(3 * m), np.ones(2 * ns)]
+        r1 = milp(c=c_folga, constraints=restr, integrality=integ, bounds=lim, options=opc)
+        if r1.x is None:
             diag["falhas"] += 1
             continue
-        if res.status != 0:
+        folga_min = float(np.round(c_folga @ r1.x, 6))
+        restr2 = [restr, LinearConstraint(c_folga.reshape(1, -1), -np.inf, folga_min + 1e-6)]
+        res = milp(c=np.r_[np.zeros(m), np.ones(2 * m), np.zeros(2 * ns)], constraints=restr2, integrality=integ,
+                   bounds=lim, options=opc)
+        if res.x is None:
+            res = r1
+            diag["segunda_etapa_sem_solucao"] = diag.get("segunda_etapa_sem_solucao", 0) + 1
+        diag["violacao_irredutivel"] = diag.get("violacao_irredutivel", 0) + folga_min
+        diag.setdefault("status_solver", []).append(int(res.status))
+        if res.status != 0 or r1.status != 0:
             diag["nao_otimos"] = diag.get("nao_otimos", 0) + 1
         x = np.rint(res.x[:m]).astype(int)
         for j, p in enumerate(lista):
