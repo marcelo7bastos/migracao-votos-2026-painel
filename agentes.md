@@ -816,3 +816,13 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - **Data:** 02/12/2026 · **Situação:** concluída · **Arquivo:** `14_sankey_relatorio.ipynb` · **Avaliação do Codex:** 5,0 → **8,9 (aprovada)**
 - Sankey com B0 projetado, M3 principal e M3 em θ = 10 (mesmas margens); gráfico de limites dos fluxos-chave; resumo gerado a partir das comparações; conclusões robustas × dependentes de hipóteses.
 
+---
+
+## 15. Painel público (v1)
+
+- **Data:** 02/12/2026 · **Arquivo:** `15_painel.ipynb` → `painel/index.html` + `painel/dados/` (resumo e um arquivo por UF; reproduzível, fora do Git)
+- **Desenho (recomendado pelo Codex):** Sankey só para Brasil, região e UF (somas das matrizes M3 por UF), com os 5 cenários de comparecimento em linguagem comum e a faixa compatível com os dados em cada fluxo; município, zona e seção mostram só números oficiais. Público geral.
+- **Conferências:** Brasil (soma das UFs) = fluxos nacionais da etapa 11; colunas de cada Sankey = totais oficiais do 2º turno; nomes de municípios e locais para todas as seções. JavaScript testado em Node (todos os níveis e cenários) e página conferida por captura de tela.
+- A etapa 11 foi rerodada para salvar as matrizes por UF de cada cenário (`matrizes_cenarios` em `transicao.json`).
+- **Abrir:** dar dois cliques em `painel/index.html` (funciona direto do disco).
+

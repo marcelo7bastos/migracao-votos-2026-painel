@@ -1,6 +1,6 @@
 # 11 · Matriz de transição de votos
 
-Gerado em 02/12/2026 04:20 pelo notebook `11_matriz_transicao.ipynb` · seções instaladas nos dois turnos (destino)
+Gerado em 02/12/2026 07:41 pelo notebook `11_matriz_transicao.ipynb` · seções instaladas nos dois turnos (destino)
 
 ## Testes sintéticos (§0)
 
@@ -95,7 +95,7 @@ Gerado em 02/12/2026 04:20 pelo notebook `11_matriz_transicao.ipynb` · seções
 
 ## Sensibilidade aos cenários de comparecimento da etapa 10 (§6)
 
-**Universos.** Os limites do 07 e os cenários do 10 contam quem votou só no 1º turno na **origem** (seção do cadastro); a matriz usa as seções do **destino**. Só os transferidos temporários podem ser contados de forma diferente: 560.236 votaram como transferidos no 1º turno e 549.184 no 2º (etapa 08). A diferença entre os dois universos no total de quem votou só no 1º turno é, portanto, de no máximo cerca de 0,56 milhão — 30% do piso e 2% do teto; o piso aplicado ao destino é uma aproximação dessa ordem.
+**Universos.** "Votou só no 1º turno" é atributo das pessoas; no total nacional, origem e destino contam as mesmas pessoas. A única diferença é o conjunto de aptos fora das seções instaladas nos dois turnos (158.745.463 − 158.745.079 = 384), logo o piso e o teto do 07 valem para a matriz com folga de no máximo 384 pessoas.
 
 | Cenário (etapa 10) | Só 1º turno imposto | Lula: de abstencionistas | Lula: de outros candidatos | Lula: de Flávio | Lula: para abstenção | Flávio: de abstencionistas | Flávio: de outros candidatos | Flávio: de Lula | Flávio: para abstenção |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -133,7 +133,7 @@ Nota do ajuste final: {'M3': 'ajuste conjunto (amostra de 2.000 seções por uni
 
 - Os fluxos são **estimativas** sob a hipótese de que a matriz é comum dentro da unidade ajustada (país, região ou UF); a heterogeneidade dentro da unidade é absorvida no erro.
 - Bom desempenho nos totais por seção não garante fluxos corretos; por isso a simulação com fluxos conhecidos.
-- Universo do destino (resultado oficial); os limites do 07 e os cenários do 10 estão no universo da origem (diferença máxima de cerca de 0,56 milhão no total de quem votou só no 1º turno).
+- Universo do destino; limites do 07 e cenários do 10 na origem — no total nacional a diferença é de no máximo 384 pessoas (aptos fora das seções instaladas).
 - Os fluxos do B0 publicados usam a regra derivada na escala dos aptos do 2º turno (colunas exatas); a previsão do B0 (3,508%) usa a regra original da etapa 06.
 - Sementes: amostras de ajuste com `numpy.random.default_rng(2026)`; simulação com semente 7.
 - O voto é secreto: nenhuma trajetória individual é observada.
