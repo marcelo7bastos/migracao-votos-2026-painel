@@ -1,0 +1,17 @@
+﻿# Dados (grandes; reproduzíveis pelos notebooks 01-08)
+dados/
+dados.raw/
+dados.tratados/
+.tmp/
+*.parquet
+*.zip
+*.csv.gz
+
+# Ambiente
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Segredos
+.env
+.env.*
