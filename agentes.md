@@ -31,7 +31,8 @@ O voto é secreto: os dados públicos mostram totais por seção, não o voto de
 | 07. Mínimos e máximos de quem deixou e de quem passou a votar | `07_minimos_movimento.ipynb` (+ teste `07b`) | `relatorios/minimos/` e `dados.tratados/07_minimos/` | **Concluída em 02/12/2026** |
 | 08. Compatibilizar as bases (transferidos na origem e no destino) | `08_compatibilizacao.ipynb` | `relatorios/compatibilizacao/` e `dados.tratados/08_compatibilizacao/` | **Concluída para o Brasil em 02/12/2026** (piloto do Acre em 01/12) |
 | 09. Perfil de quem compareceu em cada seção (IPF) | `09_perfil_comparecimento.ipynb` | `relatorios/perfil_comparecimento/` e `dados.tratados/09_perfil/` | **Concluída em 02/12/2026** |
-| 10 a 14 | ver `docs/METODOLOGIA.md` | | Planejadas (fluxo com avaliação do Codex, regras abaixo) |
+| 10. Mudanças de comparecimento entre os turnos | `10_transicoes_comparecimento.ipynb` | `relatorios/transicoes_comparecimento/` | **Concluída em 02/12/2026** |
+| 11 a 14 | ver `docs/METODOLOGIA.md` | | Em andamento |
 
 ---
 
@@ -767,4 +768,16 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - **Achado:** o comparecimento de 70+ subiu 7,52 p.p. entre os turnos (50,86% → 58,38%); nas outras faixas, de 0,69 a 1,62 p.p.
 - **Compatível com o 07:** mínimo implícito de quem votou só no 1º turno = 1.129.602 (≥ mínimos das partições que o IPF reproduz; abaixo do piso de 1.853.910, que a etapa 10 impõe).
 - **Arquivos:** `dados.tratados/09_perfil/perfil_<UF>.parquet` (células com `n`, `c1_prop`, `c2_prop`, `c1_est`, `c2_est`), `grupos.parquet`, `diagnostico_ipf.parquet`; relatório `relatorios/perfil_comparecimento/perfil_comparecimento.md`.
+- **Avaliação do Codex (09):** 1ª 5,0 e 2ª 5,0, ambas por falha grave de rótulo (margem de seção, parcialmente estimada na etapa 08, chamada de observada). Corrigido em todos os textos; seguida pela regra do fluxo. Detalhes em `docs/avaliacoes/09_*`.
+
+---
+
+## 10. Mudanças de comparecimento entre os turnos
+
+- **Data:** 02/12/2026 · **Situação:** concluída · **Arquivo:** `10_transicoes_comparecimento.ipynb` · **Depende de:** 09 (I1), 07 (limites)
+- **Método:** por célula seção × grupo, tabela 2×2 de Plackett com razão de chances θ constante; cenários fixados antes; restrição obrigatória do 07 (1.853.910 a 25.931.252).
+- **Resultado (só 1º turno):** mínimo admissível 1.853.910 (θ = 1.048); alta persistência 6.113.746 (θ = 50); **referência 11.600.325 (θ = 10, decisão do executor — revisar)**; independência 21.338.336; máximo admissível 25.931.252 (θ = 0,187).
+- Sensibilidade à inicialização do IPF: até 23.703 no total; θ diferente para 70+ muda muito a divisão por idade.
+- **Avaliação do Codex:** 1ª 5,0 (falha grave de rótulo, corrigida); 2ª **9,4 (aprovada)**.
+- Arquivos: `dados.tratados/10_transicoes/` e `relatorios/transicoes_comparecimento/`.
 

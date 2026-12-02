@@ -115,7 +115,7 @@ Quantos eleitores de cada grupo (gênero × idade × escolaridade × estado civi
 
 ## 10 · Mudanças de comparecimento entre os turnos
 
-**Notebook:** `10_transicoes_comparecimento.ipynb` · **Código:** `scripts/transicoes10.py` · **Testes:** `scripts/testes_10_sinteticos.py` (20) · **Relatório:** `relatorios/transicoes_comparecimento/transicoes_comparecimento.md`
+**Notebook:** `10_transicoes_comparecimento.ipynb` · **Código:** `scripts/transicoes10.py` · **Testes:** `scripts/testes_10_sinteticos.py` (22) · **Relatório:** `relatorios/transicoes_comparecimento/transicoes_comparecimento.md`
 
 ### Pergunta
 Quantas pessoas votaram nos dois turnos (A), só no 1º (O1), só no 2º (O2) ou em nenhum (X)?
@@ -142,14 +142,21 @@ Células seção × grupo da etapa 09 (estimativa principal I1): N [O]; c1 e c2 
 | Máximo admissível | 0,187 | 25.931.252 | 28.892.460 | 99.345.180 | 4.576.571 |
 
 - θ → ∞ (1.129.602) e θ ≤ 0,1 (≥ 26,9 milhões) são **inadmissíveis** pelos limites do 07.
-- **Intervalo de identificação:** 1.853.910 a 25.931.252 (só 1º turno). **Sensibilidade à inicialização do IPF:** até 23.703 pessoas no total nacional.
+- **Intervalo de identificação:** faixa de **totais compatíveis com as margens I1 da etapa 09 e com a restrição nacional da etapa 07** — 1.853.910 a 25.931.252 pessoas que teriam votado só no 1º turno. **Sensibilidade à inicialização do IPF:** até 23.703 pessoas no total nacional.
 - **Por idade:** os 70+ concentram a entrada líquida (só 2º turno − só 1º turno = +1.295.975 em qualquer cenário, porque o saldo é margem); a quantidade bruta de entradas e saídas varia com θ (70+, só 2º turno: 1,39 milhão no mínimo e 5,78 milhões no máximo admissível).
 - Conferências: estados somam N e reproduzem c1 e c2 nas 37.413.013 células, em todos os cenários.
 
+### Dicionário dos artefatos
+- `dados.tratados/10_transicoes/secoes_estados.parquet`: chave `uf, mun, zona, secao` (seção do cadastro, origem) e `cenario`; campos `A` (dois turnos), `O1` (só 1º), `O2` (só 2º), `X` (nenhum), em eleitores (fracionários, somas de células estimadas).
+- `dados.tratados/10_transicoes/cenarios.json`: por cenário, `theta`, totais `A`, `O1`, `O2`, `X`, `adm` (admissível), `O1_alt` (com a I3), `O1_ext` (exterior); `referencia`, `intervalo_identificacao`, `sensibilidade_inicializacao_ipf`, piso e teto.
+- Conferências de fechamento por célula usam `numpy.isclose` (tolerância relativa 1e-5, absoluta 1e-8) e não negatividade com tolerância de 1e-9; as tabelas mostram valores arredondados ao inteiro, por isso subtotais podem diferir do total em 1.
+
 ### Limites
-- θ igual em todas as células é simplificação; persistência pode variar por perfil e lugar.
+- θ igual em todas as células é simplificação; persistência pode variar por perfil e lugar — a variante por idade (θ dos 70+ × 1/4 a × 4) muda o "só 1º turno" dos 70+ de 2,23 milhões a 0,74 milhão com o mesmo total nacional.
+- **Pendências:** impor conjuntamente as restrições das 11 colunas da Parte A (hoje só o intervalo nacional) para tentar estreitar o intervalo; calibrar θ exigiria contagem conjunta de comparecimento nos dois turnos.
 - Os cenários não são estimativas pontuais da verdade; nenhum dado público identifica θ.
 - Universo da origem.
 
 ### Avaliação do revisor
-_(após a avaliação)_
+- **1ª avaliação: 5,0 (falha grave)** — c1/c2 somados por seção chamados de observados. Corrigido; bisseção do lado admissível; sensibilidade por recorte; variante por idade.
+- **2ª avaliação: 9,4 — aprovada.** Ajustes finais aplicados: contagem de testes, dicionário dos artefatos, tolerâncias, redação do intervalo e pendência das 11 colunas.
