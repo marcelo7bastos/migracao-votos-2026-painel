@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metodologia — para onde foram os votos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f4f2;--ink:#161616;--ink2:#5c5c5c;--rule:#e2e2e0;--accent:#135ca9}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;--accent:#86bffd}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;--accent:#86bffd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+header{padding-block:28px 18px;border-bottom:1px solid var(--rule)}
+h1{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:22px;font-weight:800;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:12px}
+h3{font-size:18px;margin:18px 0 4px}
+p,li{max-width:72ch}
+.camadas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:12px 0}
+.camadas div{background:var(--bg);padding:12px 14px}
+.camadas strong{display:block;font-size:17px}
+.camadas span{font-size:15px;color:var(--ink2)}
+table{border-collapse:collapse;font-size:15px;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+dl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:6px 18px}
+dt{font-weight:600}
+dd{margin:0}
+@media (max-width:600px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}table{font-size:14px}th,td{padding:5px 4px}}
+footer{border-top:1px solid var(--rule);padding-block:16px 40px;color:var(--ink2);font-size:15px;margin-top:30px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p><a href="index.html">← Voltar ao painel</a></p>
+  <h1>Como os números foram calculados</h1>
+  <p>O painel junta resultados oficiais do TSE e um modelo estatístico. Esta página explica o que é dado, o que é garantido pelos dados e o que é estimado, e quais são os limites de cada parte.</p>
+</div></header>
+<main class="band"><div class="wrap">
+
+<h2>Três tipos de número</h2>
+<div class="camadas">
+  <div><strong>Oficial</strong><span>Votos, brancos, nulos e abstenções de cada seção, nos dois turnos. Vêm do TSE e não dependem de modelo.</span></div>
+  <div><strong>Garantido pelos dados</strong><span>Mínimos e máximos que qualquer reconstrução tem de respeitar, deduzidos só por contas a partir dos números oficiais.</span></div>
+  <div><strong>Estimado</strong><span>Os fluxos entre os turnos (por exemplo, quantos eleitores de um candidato foram para outro). Dependem de um modelo e de uma hipótese.</span></div>
+</div>
+<p>O voto é secreto. Nenhuma base pública diz em quem cada pessoa votou nem se a mesma pessoa votou nos dois turnos. Por isso os fluxos são <strong>reconstruções compatíveis com os totais</strong>, não trajetórias de pessoas.</p>
+
+<h2>De onde vêm os dados</h2>
+<ul>
+  <li><strong>Votação por seção eleitoral</strong> e <strong>detalhe da apuração</strong> (TSE, Portal de Dados Abertos, eleição presidencial de 2026): votos de cada candidato, brancos, nulos, aptos e abstenções em cada seção, nos dois turnos. O painel usa as <span id="nSecoes"></span> seções instaladas nos dois turnos.</li>
+  <li><strong>Comparecimento por perfil</strong> (TSE): comparecimento por zona eleitoral e grupo de eleitores, usado para calcular quantas pessoas, no mínimo, trocaram entre votar e não votar.</li>
+  <li><strong>Transferências temporárias</strong> (TSE): eleitores que votaram fora da sua seção de cadastro, usados para compatibilizar as bases.</li>
+</ul>
+<p>Os arquivos foram baixados com conferência de integridade (hash) e não foram alterados. Os totais foram comparados com os da página de resultados do TSE.</p>
+
+<h2>O que os dados garantem</h2>
+<p>Se numa seção 300 pessoas votaram no 1º turno e 280 no 2º, pelo menos 20 deixaram de votar — mas podem ter sido muitas mais, compensadas por outras que passaram a votar. Somando essas contas para grupos de eleitores (por zona, idade, escolaridade, gênero, estado civil e outras características), chega-se a mínimos garantidos para o Brasil:</p>
+<ul>
+  <li><strong>pelo menos <span id="pis"></span></strong> pessoas votaram no 1º turno e não no 2º (e no máximo <span id="tet"></span>);</li>
+  <li><strong>pelo menos cerca de <span id="entMi"></span> milhões</strong> votaram no 2º turno sem ter votado no 1º (<span id="ent"></span> contando pelo cadastro; nos resultados por seção a conta dá algumas centenas a menos, porque as bases do TSE registram os eleitores transferidos em lugares diferentes).</li>
+</ul>
+<p>Para cada fluxo entre opções, os resultados das seções também limitam os valores possíveis: numa seção, não podem ter ido de Cury para Lula mais eleitores do que Cury teve ali, nem mais do que os votos que Lula recebeu ali. Somando esses limites em todas as seções de um lugar, obtém-se a <strong>faixa compatível com os dados</strong> que aparece ao passar o mouse em cada fluxo. Ela costuma ser larga: os dados sozinhos não determinam os fluxos.</p>
+
+<h2>Como os fluxos são estimados</h2>
+<p>Para cada estado, o modelo procura uma <strong>matriz de transição</strong>: que fração dos eleitores de cada opção do 1º turno foi para cada opção do 2º. A matriz é a mesma em todas as seções do estado e é escolhida para errar o mínimo possível os resultados reais do 2º turno, seção por seção (programação linear). Ela também tem de reproduzir exatamente os totais do 2º turno do estado e respeitar os limites garantidos acima.</p>
+<p>A matriz é ajustada com os limites do país inteiro. Para cada estado, o ajuste final busca a reconstrução mais próxima da matriz que respeita os limites estaduais e os totais oficiais. No total nacional, esse ajuste move <span id="desl"></span> eleitores entre fluxos na estimativa principal (cerca de <span id="deslPct"></span> dos aptos no 2º turno). Os valores para as outras hipóteses são <span id="deslOutros"></span>. O ajuste procura preservar o número de pessoas que votaram só em um dos turnos. Em <span id="incomp"></span> combinações de estado e hipótese, preservar esse número excederia a faixa do estado. A lista traz a estimativa nacional de quem votou só no 1º turno antes e depois do ajuste.</p>
+<ul id="so1lista"></ul>
+<p>Todos os valores ficam dentro do intervalo garantido. A lista arredonda cada total depois de somar os fluxos. A comparação no painel soma fluxos já arredondados, o que pode produzir diferenças de poucos eleitores. Cada região soma os resultados de suas UFs. O total nacional inclui a votação no exterior.</p>
+<p><strong>Escala do 1º turno.</strong> Em algumas seções o número de aptos muda entre os turnos por causa de transferências temporárias. O modelo usa o 1º turno de cada seção na escala dos aptos do 2º turno. No Brasil, essa escala difere do total oficial em até <span id="escalaMax"></span> votos numa categoria. Os rótulos do diagrama mostram sempre o total oficial.</p>
+<h3>Como sabemos que o modelo funciona</h3>
+<table>
+  <thead><tr><th scope="col">Teste</th><th scope="col">Modelo por estado</th><th scope="col">Regra proporcional simples</th></tr></thead>
+  <tbody>
+    <tr><td>Erro ao prever o 2º turno em municípios que não entraram no ajuste</td><td id="e1"></td><td id="e0"></td></tr>
+    <tr><td>Erro ao recuperar fluxos conhecidos numa simulação</td><td id="s1"></td><td id="s0"></td></tr>
+  </tbody>
+</table>
+<p>O primeiro teste divide os municípios em cinco grupos fixos; o modelo é ajustado com quatro e testado no quinto. O erro é a porcentagem dos aptos colocados na categoria errada. A regra proporcional simples supõe que todos os votos em disputa se dividem entre Lula e Flávio na proporção nacional do ganho de cada um, e que ninguém troca de finalista nem deixa de votar.</p>
+<p>Um bom resultado nos totais não prova que cada fluxo esteja certo. Por isso o painel mostra sempre a faixa compatível com os dados ao lado da estimativa.</p>
+
+<h2>As hipóteses</h2>
+<p>Nenhum dado público mede quantas pessoas trocaram entre votar e não votar. Os dados garantem que pelo menos <span class="pis2"></span> votaram só no 1º turno. Cada opção no painel fixa uma hipótese dentro do que os dados permitem.</p>
+<ul id="listaHip"></ul>
+<p>Essa escolha muda principalmente quanto dos ganhos veio de quem não tinha votado no 1º turno e quantos eleitores de cada candidato deixaram de votar. Ela não muda os totais oficiais nem o ganho líquido de cada candidato.</p>
+<p>Ao comparar duas hipóteses, cada coluna usa os fluxos da hipótese indicada para o mesmo lugar. Os limites que acompanham cada fluxo vêm dos resultados por seção e valem para todas as hipóteses. Cada faixa se refere a um fluxo isolado. Os extremos de vários fluxos podem ser incompatíveis entre si.</p>
+
+<h2>Por que não há fluxos por município, zona ou seção</h2>
+<p>A matriz é estimada por estado. Aplicada a um município ou a uma seção, ela repete o padrão do estado e não traz informação própria daquele lugar — e as faixas compatíveis com os dados ficam muito largas. Para não apresentar como fato algo que é quase só o modelo, o painel mostra, nesses níveis, apenas os números oficiais.</p>
+
+<h2>Cuidados de leitura</h2>
+<ul>
+  <li>Os fluxos são estimativas agregadas, não o comportamento de pessoas.</li>
+  <li>A troca direta entre Lula e Flávio aparece pequena e pode ser efeito do modelo: em simulações, ele cria trocas desse tamanho que não existiam.</li>
+  <li>Associação entre o perfil de um lugar e seus votos não diz como cada grupo votou.</li>
+  <li>Os números do modelo usam o 1º turno de cada seção na escala dos aptos do 2º turno; por isso somas podem diferir dos totais oficiais em poucas centenas.</li>
+</ul>
+
+<h2>Glossário</h2>
+<dl>
+  <dt>Aptos</dt><dd>Eleitores que podiam votar na seção.</dd>
+  <dt>Abstenção / não votou</dt><dd>Aptos que não compareceram.</dd>
+  <dt>Fluxo</dt><dd>Quantidade estimada de eleitores que passou de uma opção do 1º turno para uma do 2º.</dd>
+  <dt>Faixa compatível com os dados</dt><dd>Menor e maior valor que um fluxo pode ter sem contradizer os resultados oficiais das seções.</dd>
+  <dt>Novos eleitores do 2º turno</dt><dd>Pessoas que não votaram no 1º turno e votaram no 2º.</dd>
+  <dt>Hipótese</dt><dd>Suposição sobre quantas pessoas trocaram entre votar e não votar; não é medida por nenhum dado público.</dd>
+</dl>
+
+<h2>Código e documentação completa</h2>
+<p>O estudo foi feito em notebooks com conferências automáticas, testes com resultados conhecidos e revisão independente de cada etapa. A documentação técnica completa está no arquivo <code>docs/METODOLOGIA.md</code> do projeto.</p>
+</div></main>
+<footer class="band"><div class="wrap" id="rodape"></div></footer>
+<script src="dados/resumo.js"></script>
+<script>
+{
+const R = window.RESUMO, nf = new Intl.NumberFormat("pt-BR"), f = x => nf.format(x);
+const p = x => (100 * x).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + "%";
+const t = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+t("nSecoes", f(R.unidades.BR.secoes)); t("pis", f(R.limites07[0])); t("tet", f(R.limites07[1])); t("ent", f(R.entradas07));
+t("entMi", (R.entradas07 / 1e6).toLocaleString("pt-BR", {maximumFractionDigits:1}));
+document.querySelectorAll(".pis2").forEach(e => e.textContent = f(R.limites07[0]));
+t("desl", f(R.deslocamento_nacional)); t("deslPct", p(R.deslocamento_nacional / R.unidades.BR.aptos2));
+t("escalaMax", f(R.unidades.BR.dif1_max));
+t("deslOutros", R.cenarios.filter(c => c.id !== "principal").map(c => c.nome.toLowerCase() + " " + f(R.deslocamento_cenarios[c.id])).join("; "));
+t("incomp", R.n_incompativeis[0] + " de " + R.n_incompativeis[1]);
+document.getElementById("so1lista").replaceChildren(...R.cenarios.map(({id, nome}) => {
+  const li = document.createElement("li"), [antes, depois] = R.so1_projecao[id];
+  li.textContent = nome + " · de " + f(antes) + " para " + f(depois);
+  return li;
+}));
+t("e1", p(R.erros.M3)); t("e0", p(R.erros.B0)); t("s1", p(R.erro_sim.M3)); t("s0", p(R.erro_sim.B0));
+document.getElementById("listaHip").innerHTML = R.cenarios.map(c => {
+  const li = document.createElement("li"); const b = document.createElement("strong"); b.textContent = c.nome + ": ";
+  li.append(b, c.descricao + " Brasil: " + f(R.unidades.BR.fluxos[c.id].slice(0, 9).reduce((a, r) => a + r[4], 0)) + " teriam votado só no 1º turno.");
+  return li.outerHTML; }).join("");
+t("rodape", "Dados: Tribunal Superior Eleitoral. Fluxos entre turnos são estimativas. Gerado em " + R.gerado_em + ".");
+}
+</script>
+</body>
+</html>

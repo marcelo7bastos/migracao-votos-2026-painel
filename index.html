@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Para onde foram os votos — 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f4f2;--ink:#161616;--ink2:#5c5c5c;--rule:#e2e2e0;--control:#81817c;--accent:#135ca9;
+  --lula:#f47230;--flavio:#257de0;--outros:#00b894;--bn:#b9b9b9;--abst:#7c7c7c}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;
+  --control:#77787a;--accent:#86bffd;--lula:#e76624;--flavio:#338ced;--outros:#00a888;--bn:#5e5e5e;--abst:#8c8c8c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;--control:#77787a;--accent:#86bffd;
+  --lula:#e76624;--flavio:#338ced;--outros:#00a888;--bn:#5e5e5e;--abst:#8c8c8c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{scroll-padding-top:72px}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+header{padding-block:24px 18px;border-bottom:1px solid var(--rule)}
+.contexto{font-size:14px;color:var(--ink2);margin:0 0 6px}
+h1{font-weight:800;font-size:clamp(24px,3.5vw,46px);line-height:1.05;letter-spacing:-.035em;margin:0 0 8px}
+.lead{font-size:16px;max-width:72ch;margin:0;color:var(--ink)}
+.lugarbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);font-size:15px}
+.lugarbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;min-height:48px;flex-wrap:wrap;padding-block:2px}
+#lugarbar{flex:1 1 11rem;overflow-wrap:anywhere}
+.share{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+button.acao{min-height:44px;border:1px solid var(--control);border-radius:6px;padding:6px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.share .acao{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"main filtros";gap:24px;padding-block:18px 34px}
+main{grid-area:main;container-type:inline-size}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi .rot{font-size:14px;color:var(--ink2)}
+.kpi .val{font-size:clamp(18px,2vw,26px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .sub{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.kpi.lula{box-shadow:inset 0 3px var(--lula)} .kpi.flavio{box-shadow:inset 0 3px var(--flavio)}
+h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;line-height:1.2}
+.secao{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:26px}
+#analise>.secao:first-child{border-top:0;padding-top:0}
+.sub2{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.hip{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}
+.hip button{min-height:44px;border:1px solid var(--control);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.hip button:hover{border-color:var(--ink2)}
+.hip button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.hipCompacta{display:none;align-items:center;gap:8px;margin:8px 0;font-size:14px;font-weight:600}
+.hipCompacta select{width:auto;flex:1}
+.chart-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-bottom:3px}
+.chart-title h2{margin:0}
+.chart-title .tag{margin:0}
+.orientacao{margin-bottom:3px}
+.fig{position:relative}
+.fig svg{display:block;max-width:100%;overflow:visible}
+.fig svg text{font:14px Figtree,system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.fig svg text.v{fill:var(--ink2);font-size:13px}
+.fig svg.compacto text{font-size:12px}
+.fig svg.compacto text.v{font-size:11px}
+.lk{fill-opacity:.42;transition:fill-opacity .12s;cursor:pointer}
+.lk:hover,.lk.on,.lk:focus-visible{fill-opacity:.88}
+.fig.foco .lk:not(.on){fill-opacity:.14}
+.fig.foco .lk:focus-visible{fill-opacity:.88}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink2);margin:8px 0}
+.legenda span::before,.segmento::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0;background:var(--c);border:1px solid var(--control)}
+#dica{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--control);border-radius:6px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:min(320px,calc(100vw - 24px));z-index:9;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--ink2);vertical-align:1px;white-space:nowrap}
+.tag.of{border-color:var(--ink)} .tag.es{border-style:dashed} .tag.gar{border-color:var(--ink2);border-width:2px}
+.filme{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.filme-cartao{background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--cartao-cor);border-radius:8px;padding:14px 16px 6px}
+.filme-topo{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.filme-topo h3{font-size:18px;line-height:1.2;margin:0}
+.filme-topo .tag{margin:0}
+.filme-oficial{margin:8px 0 4px}
+.filme-oficial td{font-size:16px;font-weight:600}
+.filme-oficial td small{font-weight:400}
+.filme-oficial thead th{color:var(--ink2)}
+.filme-oficial tbody tr:last-child>*{border-bottom:0}
+.filme-detalhes>summary{min-height:44px;border-top:1px solid var(--rule);font-size:15px;color:var(--accent);padding:10px 2px}
+.filme-detalhes[open]>summary .filme-fechado,.filme-detalhes:not([open])>summary .filme-aberto{display:none}
+.filme-conteudo{padding-block:4px 10px}
+.filme-conteudo h4{font-size:15px;margin:14px 0 4px}
+.filme-conteudo p{margin:4px 0 8px}
+.filme-conteudo details>summary{font-size:14px}
+@container (max-width:620px){.filme{grid-template-columns:1fr}}
+.barra{display:flex;height:10px;background:var(--bg2);margin:4px 0 8px;border-radius:2px;overflow:hidden}
+.barra span{background:var(--c);flex:none}
+.es-l{list-style:none;padding:0;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.es-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--rule);padding:3px 0}
+.es-l li>span:last-child{white-space:nowrap}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left}
+th,td{border-bottom:1px solid var(--rule);padding:6px 5px;text-align:right;vertical-align:top}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td small{display:block;color:var(--ink2);font-size:12px}
+.tabelaEstreita{display:none}
+.comparacao{display:grid;gap:8px}
+.comparacao label,.tabelaEstreita label{font-weight:600;font-size:14px}
+.comparacao select,.tabelaEstreita select{max-width:24rem}
+.tabelaAcoes{margin-bottom:10px}
+.tabelaEstreita th small{display:block;font-weight:400;color:var(--ink2)}
+details>summary{cursor:pointer;font-weight:800;font-size:17px;min-height:36px;padding:7px 0}
+.filtros{grid-area:filtros;align-self:start;position:sticky;top:56px;max-height:calc(100dvh - 64px);overflow-y:auto;padding:0 3px 3px}
+.filtros .caixa{border:1px solid var(--rule);background:var(--bg2);padding:12px 14px;border-radius:8px}
+.filtros label{display:block;font-size:14px;color:var(--ink2);margin:10px 0 3px}
+select,input{width:100%;min-height:44px;padding:7px 8px;border:1px solid var(--control);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+select:disabled,input:disabled{opacity:.75}
+.filtros .nivel{margin-top:12px;font-size:14px;color:var(--ink2)}
+.filtros .sub2{margin:3px 0 0}
+.endereco{max-width:30ch}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"filtros" "main";gap:8px;padding-top:4px}.filtros{position:static;max-height:none;overflow:visible}}
+footer{border-top:1px solid var(--rule);padding-block:16px 40px;color:var(--ink2);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pulo{position:absolute;z-index:2}
+.pulo:not(:focus-visible){width:1px;height:1px;min-height:0;padding:0;border:0;clip-path:inset(50%);overflow:hidden}
+@container (max-width:650px){.tabelaLarga{display:none}.tabelaEstreita{display:block}}
+@media (max-width:600px){
+  header{padding-block:14px 12px}.contexto{font-size:12px;margin-bottom:4px}.lead{font-size:14px;line-height:1.38}
+  .lugarbar .wrap{min-height:44px}.lugarbar{font-size:14px}.share .acao{font-size:13px}
+  #lugarbar{flex-basis:9rem}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:9px 10px}
+  .hip{display:none}.hipCompacta{display:flex}.chart-title h2{font-size:18px}.sub2{font-size:13px}
+  .filme{gap:12px}.filme-cartao{padding:10px 12px 2px}
+  .filme-oficial td small{font-size:11px}
+  table{font-size:13px}th,td{padding:5px 4px}
+}
+@media (prefers-reduced-motion:reduce){.lk{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p class="contexto">Presidencial 2026 · 1º turno em 4/10 e 2º em 25/10</p>
+  <h1>Para onde foram os votos?</h1>
+  <p class="lead" id="achado"></p>
+</div></header>
+<div class="lugarbar band"><div class="wrap">
+  <div id="lugarbar"></div>
+  <div class="share">
+    <button class="acao" id="copiar" type="button">Copiar endereço desta visão</button>
+    <input class="endereco" id="endereco" aria-label="Endereço desta visão" readonly hidden>
+  </div>
+</div></div>
+<div class="band"><div class="wrap grid">
+<aside class="filtros" aria-label="Escolha do lugar">
+  <details id="detFiltros" open><summary>Escolha o lugar</summary>
+  <div class="caixa">
+    <label for="selRegiao">Região</label><select id="selRegiao"></select>
+    <label for="selUF">Estado</label><select id="selUF"></select>
+    <label for="buscaMun">Buscar município</label><input id="buscaMun" type="search" autocomplete="off" disabled aria-describedby="statusMun">
+    <p class="sub2" id="statusMun" role="status"></p>
+    <label for="selMun">Município</label><select id="selMun" disabled></select>
+    <label for="selZona">Zona eleitoral</label><select id="selZona" disabled></select>
+    <label for="selSecao">Seção</label><select id="selSecao" disabled></select>
+    <div class="nivel" id="nivel"></div>
+  </div></details>
+</aside>
+<main>
+  <div id="analise" hidden>
+  <section class="secao" aria-labelledby="tSankey">
+    <div class="chart-title"><h2 id="tSankey">Fluxos entre os turnos</h2><span class="tag es">estimado</span></div>
+    <p class="sub2 orientacao">O voto é secreto. Cada conexão mostra uma estimativa.</p>
+    <div class="hip" id="hip" role="group" aria-label="Hipótese de comparecimento"></div>
+    <label class="hipCompacta" for="hipCurta">Hipótese <select id="hipCurta"></select></label>
+    <button class="acao pulo" id="pularFluxos" type="button">Pular os fluxos do gráfico</button>
+    <div class="fig" id="fig"></div>
+    <p class="sub2"><span class="tag of">oficial</span>Os rótulos trazem os totais. As barras do 1º turno usam a escala do modelo.</p>
+    <div class="legenda" aria-label="Cores do gráfico">
+      <span style="--c:var(--lula)">Lula</span><span style="--c:var(--flavio)">Flávio Bolsonaro</span><span style="--c:var(--outros)">Outros candidatos (1º turno)</span>
+      <span style="--c:var(--bn)">Branco e nulo</span><span style="--c:var(--abst)">Não votou</span>
+    </div>
+    <p class="sub2">Toque ou use Tab em uma faixa para ler a estimativa e seus limites. Selecione uma barra do 1º turno para destacar suas faixas.</p>
+    <details><summary id="leituraSankey">Como ler o gráfico</summary>
+      <p class="sub2">A hipótese supõe quantas pessoas votaram em apenas um dos turnos.</p>
+      <p class="sub2" id="descHip"></p>
+      <p class="sub2" id="notaSankey"></p>
+      <p class="sub2"><a href="metodologia.html">Como os números foram calculados</a></p>
+    </details>
+  </section>
+
+  <section class="secao">
+    <details id="detComp"><summary>Comparar duas hipóteses</summary>
+      <div class="comparacao">
+        <p class="sub2">As hipóteses variam o número de pessoas que votaram em apenas um turno. Os totais oficiais permanecem iguais.</p>
+        <label for="selComp">Segunda hipótese</label><select id="selComp"></select>
+        <div id="comparacao"></div>
+      </div>
+    </details>
+  </section>
+  </div>
+
+  <section class="secao" aria-labelledby="tOficiais">
+    <h2 id="tOficiais">Números oficiais</h2>
+    <p class="sub2" id="oficiaisSub"></p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <div id="detalhesFluxos" hidden>
+  <section class="secao" aria-labelledby="tFilme">
+    <h2 id="tFilme">O filme entre os turnos</h2>
+    <p class="sub2" id="filmeSub"></p>
+    <div class="filme" id="filme"></div>
+  </section>
+
+  <section class="secao">
+    <details id="detTab"><summary>Tabela dos fluxos estimados</summary>
+      <div class="tabelaAcoes"><button class="acao" id="csv" type="button">Baixar tabela em CSV</button></div>
+      <div class="tabelaLarga" id="tabela"></div>
+      <div class="tabelaEstreita">
+        <label for="selOrigem">Opção no 1º turno</label><select id="selOrigem" aria-controls="tabelaEstreita"></select>
+        <div id="tabelaEstreita"></div>
+      </div>
+      <p class="sub2">A soma de cada linha pode diferir do total oficial do 1º turno. O modelo ajusta a escala ao número de eleitores aptos do 2º turno de cada seção.</p>
+    </details>
+  </section>
+  </div>
+  <p class="sr" id="anuncio" role="status" aria-atomic="true"></p>
+</main>
+</div></div>
+<footer class="band"><div class="wrap" id="rodape"></div></footer>
+<div id="dica" role="tooltip" hidden></div>
+<script src="dados/resumo.js"></script>
+<script>
+{
+"use strict";
+const R = window.RESUMO;
+const ORI = R.origens, DES = R.destinos;                 // ordem dos dados
+const ORD_O = [1, 0, 2, 3, 4, 5, 6, 7, 8, 9];             // exibição: Lula, Flávio, Cury, Renan, Caiado, Zema, outros, branco, nulo, não votou
+const ORD_D = [1, 0, 2, 3, 4];                            // exibição: Lula, Flávio, branco, nulo, não votou
+const NO = {flavio:"Flávio", lula:"Lula", cury:"Cury", renan:"Renan", caiado:"Caiado", zema:"Zema", outros:"Outros 6", branco:"Branco", nulo:"Nulo", abstencao:"Não votou no 1º turno"};
+const ND = {flavio:"Flávio", lula:"Lula", branco:"Branco", nulo:"Nulo", abstencao:"Não votou no 2º turno"};
+const LONGO = {flavio:"Flávio Bolsonaro", lula:"Lula", cury:"Augusto Cury", renan:"Renan Santos", caiado:"Ronaldo Caiado", zema:"Zema", outros:"outros 6 candidatos", branco:"voto em branco", nulo:"voto nulo", abstencao:"quem não votou"};
+const COR = {flavio:"flavio", lula:"lula", cury:"outros", renan:"outros", caiado:"outros", zema:"outros", outros:"outros", branco:"bn", nulo:"bn", abstencao:"abst"};
+const nf = new Intl.NumberFormat("pt-BR");
+const fmt = x => nf.format(Math.round(x));
+const mi = x => Math.abs(x) >= 1e6 ? (x / 1e6).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " mi" : fmt(x);
+const pct = (a, b) => b > 0 ? (100 * a / b).toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%" : "–";
+const sn = x => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const est = {regiao: "", uf: "", mun: "", zona: "", secao: "", hip: "principal", comp: "", foco: -1};
+const carregando = new Map();
+let compAberta = false;
+window.DADOS_UF = window.DADOS_UF || {};
+
+function carregarUF(u) {
+  if (window.DADOS_UF[u]) return Promise.resolve(window.DADOS_UF[u]);
+  if (carregando.has(u)) return carregando.get(u);
+  const pedido = new Promise((ok, erro) => {
+    const s = document.createElement("script");
+    s.src = "dados/uf_" + u + ".js";
+    s.onload = () => window.DADOS_UF[u] ? ok(window.DADOS_UF[u]) : erro(new Error(u));
+    s.onerror = () => { s.remove(); erro(new Error(u)); };
+    document.head.appendChild(s);
+  });
+  carregando.set(u, pedido.finally(() => carregando.delete(u)));
+  return carregando.get(u);
+}
+function unidade() {
+  if (est.uf) return R.unidades["UF:" + est.uf];
+  if (est.regiao) return R.unidades["R:" + est.regiao];
+  return R.unidades.BR;
+}
+const nivelU = U => U.nivel === "pais" ? "Brasil e exterior" : U.nome === "Exterior" ? "Exterior" : U.nivel === "regiao" ? "região " + U.nome : U.nome + " (estado)";
+function somar(linhas) {
+  const t1 = new Array(10).fill(0), t2 = new Array(5).fill(0); let a1 = 0, a2 = 0;
+  for (const r of linhas) { a1 += r[2]; for (let i = 0; i < 10; i++) t1[i] += r[3 + i]; a2 += r[13]; for (let j = 0; j < 5; j++) t2[j] += r[14 + j]; }
+  return {t1, t2, aptos1: a1, aptos2: a2, secoes: linhas.length};
+}
+function observado() {
+  const U = unidade();
+  if (!est.mun) return {nome: nivelU(U), t1: U.t1, t2: U.t2, aptos1: U.aptos1, aptos2: U.aptos2, secoes: U.secoes, nivel: U.nivel};
+  const D = window.DADOS_UF[est.uf]; if (!D) return null;
+  const mun = D.m.find(x => String(x[0]) === est.mun);
+  let zonas = mun[2]; if (est.zona) zonas = zonas.filter(z => String(z[0]) === est.zona);
+  let linhas = zonas.flatMap(z => z[1]); if (est.secao) linhas = linhas.filter(r => String(r[0]) === est.secao);
+  let nome = mun[1] + " (" + est.uf + ")";
+  if (est.zona) nome += ", zona " + est.zona;
+  if (est.secao) nome += ", seção " + est.secao + (linhas[0] && D.locais[linhas[0][1]] ? ", " + D.locais[linhas[0][1]] : "");
+  return {nome, nivel: est.secao ? "seção" : est.zona ? "zona" : "município", ...somar(linhas)};
+}
+
+// ---------- filtros ----------
+function opcoes(sel, itens, vazio) {
+  sel.innerHTML = (vazio ? `<option value="">${esc(vazio)}</option>` : "") + itens.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+}
+function montarFiltros() {
+  opcoes($("selRegiao"), R.regioes.map(r => [r, r]), "Brasil e exterior (todas)");
+  atualizarUFs();
+  $("selRegiao").onchange = e => {
+    est.regiao = e.target.value; est.uf = est.mun = est.zona = est.secao = ""; est.foco = -1;
+    atualizarUFs(); atualizarMun(); render(true);
+  };
+  $("selUF").onchange = e => {
+    est.uf = e.target.value; est.mun = est.zona = est.secao = "";
+    est.foco = -1;
+    if (est.uf) { est.regiao = R.ufs[est.uf].regiao; $("selRegiao").value = est.regiao; }
+    atualizarMun(true); render(true);
+  };
+  $("selMun").onchange = e => escolherMun(e.target.value);
+  $("buscaMun").oninput = filtrarMun;
+  $("buscaMun").onkeydown = e => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    e.preventDefault();
+    const resultados = filtrarMun();
+    if (resultados.length === 1) escolherMun(String(resultados[0][0]));
+    else if (resultados.length) $("selMun").focus();
+  };
+  $("selZona").onchange = e => { est.zona = e.target.value; est.secao = ""; atualizarSecoes(); render(true); };
+  $("selSecao").onchange = e => { est.secao = e.target.value; render(true); };
+  if (window.matchMedia && matchMedia("(max-width:900px)").matches) $("detFiltros").open = false;
+}
+function escolherMun(valor) {
+  est.mun = valor; est.zona = est.secao = ""; est.foco = -1;
+  $("buscaMun").value = "";
+  filtrarMun(); atualizarZonas(); render(true);
+}
+function atualizarUFs() {
+  const ufs = Object.entries(R.ufs).filter(([u, v]) => !est.regiao || v.regiao === est.regiao).sort((a, b) => a[1].nome.localeCompare(b[1].nome, "pt-BR"));
+  opcoes($("selUF"), ufs.map(([u, v]) => [u, v.nome]), est.regiao ? "Toda a região" : "Todos");
+  $("selUF").value = est.uf;
+}
+async function atualizarMun(adiarCarregamento = false) {
+  const u = est.uf, s = $("selMun"), busca = $("buscaMun");
+  busca.value = ""; busca.disabled = s.disabled = true;
+  opcoes(s, [], u ? "Carregando…" : "Escolha um estado");
+  $("statusMun").textContent = u ? "Carregando municípios…" : "Escolha um estado para buscar.";
+  atualizarZonas();
+  if (!u) return;
+  if (adiarCarregamento && !window.DADOS_UF[u]) await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0)));
+  if (est.uf !== u) return;
+  try {
+    const D = await carregarUF(u);
+    if (est.uf !== u) return;
+    busca.disabled = s.disabled = false;
+    filtrarMun();
+    return D;
+  } catch (e) {
+    if (est.uf !== u) return;
+    opcoes(s, [], "Dados indisponíveis");
+    $("statusMun").textContent = "Municípios indisponíveis. Selecione novamente o estado para tentar de novo.";
+  }
+}
+const normalizar = nome => nome.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+function filtrarMun() {
+  const municipios = window.DADOS_UF[est.uf].m;
+  const termos = normalizar($("buscaMun").value.trim()).split(/\s+/).filter(Boolean);
+  const encontrados = termos.length ? municipios.filter(m => termos.every(t => normalizar(m[1]).includes(t))) : municipios;
+  const selecionado = est.mun && municipios.find(m => String(m[0]) === est.mun);
+  const opcoesMun = encontrados.map(m => [m[0], m[1]]);
+  if (selecionado && !encontrados.includes(selecionado)) opcoesMun.unshift([selecionado[0], selecionado[1] + " (selecionado)"]);
+  opcoes($("selMun"), opcoesMun, "Todo o estado");
+  $("selMun").value = est.mun;
+  $("statusMun").textContent = termos.length
+    ? (encontrados.length === 1 ? "1 município encontrado. Pressione Enter para selecionar." : encontrados.length ? fmt(encontrados.length) + " municípios encontrados. Selecione na lista." : "Nenhum município encontrado.")
+    : "Digite parte do nome ou escolha na lista.";
+  return encontrados;
+}
+function atualizarZonas() {
+  const s = $("selZona");
+  if (!est.mun) { opcoes(s, [], "Escolha um município"); s.disabled = true; atualizarSecoes(); return; }
+  const mun = window.DADOS_UF[est.uf].m.find(x => String(x[0]) === est.mun);
+  opcoes(s, mun[2].map(z => [z[0], "Zona " + z[0]]), "Todo o município"); s.disabled = false; atualizarSecoes();
+}
+function atualizarSecoes() {
+  const s = $("selSecao");
+  if (!est.zona) { opcoes(s, [], "Escolha uma zona"); s.disabled = true; return; }
+  const D = window.DADOS_UF[est.uf];
+  const z = D.m.find(x => String(x[0]) === est.mun)[2].find(z => String(z[0]) === est.zona);
+  opcoes(s, z[1].map(r => [r[0], "Seção " + r[0] + (D.locais[r[1]] ? " — " + D.locais[r[1]] : "")]), "Toda a zona"); s.disabled = false;
+}
+
+// ---------- hipóteses ----------
+function montarHipoteses() {
+  $("hip").innerHTML = R.cenarios.map(c => `<button type="button" data-id="${esc(c.id)}" aria-pressed="false">${esc(c.nome)}</button>`).join("");
+  opcoes($("hipCurta"), R.cenarios.map(c => [c.id, c.nome]));
+  const mudar = hip => { est.hip = hip; render(true); };
+  $("hip").querySelectorAll("button").forEach(b => b.onclick = () => mudar(b.dataset.id));
+  $("hipCurta").onchange = e => mudar(e.target.value);
+}
+
+// ---------- render ----------
+function gravarEndereco() {
+  const q = new URLSearchParams();
+  for (const k of ["regiao", "uf", "mun", "zona", "secao"]) if (est[k]) q.set(k, est[k]);
+  if (est.hip !== "principal") q.set("hip", est.hip);
+  if (!est.mun && $("detComp").open && est.comp) q.set("comp", est.comp);
+  const h = q.toString();
+  try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {}
+}
+async function lerEndereco() {
+  const hash = location.hash, q = new URLSearchParams(hash.slice(1));
+  est.regiao = est.uf = est.mun = est.zona = est.secao = ""; est.foco = -1;
+  est.hip = R.cenarios.some(c => c.id === q.get("hip")) ? q.get("hip") : "principal";
+  est.comp = R.cenarios.some(c => c.id === q.get("comp") && c.id !== est.hip) ? q.get("comp") : "";
+  compAberta = $("detComp").open = Boolean(est.comp);
+  const u = q.get("uf");
+  if (u && Object.hasOwn(R.ufs, u)) { est.uf = u; est.regiao = R.ufs[u].regiao; }
+  else if (R.regioes.includes(q.get("regiao"))) est.regiao = q.get("regiao");
+  $("selRegiao").value = est.regiao;
+  atualizarUFs();
+  const pedido = atualizarMun();
+  if (est.uf && q.has("mun")) {
+    const D = await pedido;
+    if (location.hash !== hash || est.uf !== u) return;
+    const mun = D?.m.find(x => String(x[0]) === q.get("mun"));
+    const zona = mun?.[2].find(z => String(z[0]) === q.get("zona"));
+    const secao = zona?.[1].find(r => String(r[0]) === q.get("secao"));
+    est.mun = mun ? String(mun[0]) : ""; est.zona = zona ? String(zona[0]) : ""; est.secao = secao ? String(secao[0]) : "";
+    $("selMun").value = est.mun; atualizarZonas();
+    $("selZona").value = est.zona; $("selSecao").value = est.secao;
+  }
+  render(true);
+}
+function render(anunciar) {
+  const o = observado(), U = unidade();
+  if (!o) return;
+  const local = Boolean(est.mun);
+  const sinal = x => Math.abs(x) >= 1e6
+    ? (x > 0 ? "+" : "−") + (Math.abs(x) / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 1}) + " mi"
+    : sn(x);
+  $("achado").innerHTML = `<span class="tag of">oficial</span>Saldo de votos entre os turnos<br>Lula <strong>${sinal(o.t2[1] - o.t1[1])}</strong> · Flávio Bolsonaro <strong>${sinal(o.t2[0] - o.t1[0])}</strong>`;
+  $("lugarbar").innerHTML = `Lugar <strong>${esc(o.nome)}</strong>`;
+  $("oficiaisSub").innerHTML = local
+    ? `${esc(o.nome)} · Tribunal Superior Eleitoral. <a href="#uf=${est.uf}&amp;hip=${est.hip}">Ver fluxos (${esc(U.nome)})</a>`
+    : esc(o.nome) + " · Tribunal Superior Eleitoral";
+  $("analise").hidden = $("detalhesFluxos").hidden = local;
+  cartoes(o);
+  $("dica").hidden = true;
+  $("nivel").textContent = local ? o.nome + " · números oficiais" : nivelU(U) + " · números oficiais e fluxos estimados";
+  if (local) {
+    for (const id of ["fig", "comparacao", "filme", "tabela", "tabelaEstreita"]) $(id).replaceChildren();
+  } else {
+    const F = U.fluxos[est.hip], cenario = R.cenarios.find(c => c.id === est.hip);
+    $("hip").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === est.hip)));
+    $("hipCurta").value = est.hip;
+    $("descHip").textContent = cenario.descricao;
+    $("notaSankey").innerHTML = `À direita, as barras mostram os totais oficiais do 2º turno. À esquerda, a escala usa o número de eleitores aptos no 2º turno em cada seção. Aqui, a diferença máxima para o total oficial é de ${fmt(U.dif1_max)} votos em uma categoria.`;
+    desenhar(); filme(o, U, F);
+    if ($("detComp").open) comparar(U, F);
+    if ($("detTab").open) tabela(F, U);
+  }
+  gravarEndereco();
+  if ($("endereco").hidden === false) $("endereco").value = location.href;
+  if (anunciar) $("anuncio").textContent = local
+    ? `${o.nome}. Números oficiais.`
+    : `${o.nome}. Hipótese ${R.cenarios.find(c => c.id === est.hip).nome}. Fluxos estimados atualizados.`;
+}
+function cartoes(o) {
+  const c1 = o.aptos1 - o.t1[9], c2 = o.aptos2 - o.t2[4], outros = o.t1[2] + o.t1[3] + o.t1[4] + o.t1[5] + o.t1[6];
+  const k = (cl, rot, val, sub) => `<div class="kpi ${cl}"><div class="rot">${rot}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  $("cards").innerHTML =
+    k("lula", "Lula, 2º turno", fmt(o.t2[1]), `1º turno: ${fmt(o.t1[1])} · <strong>${sn(o.t2[1] - o.t1[1])}</strong>`) +
+    k("flavio", "Flávio Bolsonaro, 2º turno", fmt(o.t2[0]), `1º turno: ${fmt(o.t1[0])} · <strong>${sn(o.t2[0] - o.t1[0])}</strong>`) +
+    k("", "Outros candidatos, 1º turno", fmt(outros), `${pct(outros, c1)} dos votantes`) +
+    k("", "Branco e nulo, 2º turno", fmt(o.t2[2] + o.t2[3]), `1º turno: ${fmt(o.t1[7] + o.t1[8])}`) +
+    k("", "Não votaram, 2º turno", fmt(o.t2[4]), `1º turno: ${fmt(o.t1[9])} · ${sn(o.t2[4] - o.t1[9])}`) +
+    k("", "Compareceram, 2º turno", fmt(c2), `${pct(c2, o.aptos2)} dos aptos · 1º: ${pct(c1, o.aptos1)}`);
+}
+function comparar(U, F) {
+  const outras = R.cenarios.filter(c => c.id !== est.hip);
+  if (!outras.some(c => c.id === est.comp)) est.comp = outras.find(c => c.id === "intermediaria")?.id || outras[0].id;
+  const s = $("selComp");
+  if (s.dataset.principal !== est.hip) {
+    opcoes(s, outras.map(c => [c.id, c.nome]));
+    s.dataset.principal = est.hip;
+  }
+  s.value = est.comp;
+  const nome = id => esc(R.cenarios.find(c => c.id === id).nome);
+  const indicadores = [
+    ["Votaram só no 1º turno", G => ORD_O.filter(i => i !== 9).reduce((a, i) => a + G[i][4], 0)],
+    ["Votaram só no 2º turno", G => G[9].slice(0, 4).reduce((a, x) => a + x, 0)],
+    ["Não votaram no 1º turno e votaram em Lula no 2º", G => G[9][1]],
+    ["Não votaram no 1º turno e votaram em Flávio no 2º", G => G[9][0]]
+  ];
+  const G = U.fluxos[est.comp];
+  $("comparacao").innerHTML = `<table><caption class="sub2"><span class="tag es">estimado</span>${esc(nivelU(U))}</caption>
+    <thead><tr><th scope="col">Eleitores</th><th scope="col">${nome(est.hip)}</th><th scope="col">${nome(est.comp)}</th></tr></thead>
+    <tbody>${indicadores.map(([r, f]) => `<tr><th scope="row">${r}</th><td>${fmt(f(F))}</td><td>${fmt(f(G))}</td></tr>`).join("")}</tbody></table>`;
+}
+
+// ---------- Sankey (escala comum nas duas pontas, ordem do 2º turno) ----------
+function desenhar() {
+  const U = unidade(), F = U.fluxos[est.hip], fig = $("fig");
+  const W = fig.clientWidth;
+  if (!W || est.mun) return;
+  const estreito = W < 560, H = estreito ? 420 : 546, topo = 34, base = 27;
+  const x0 = estreito ? 70 : 124, x1 = W - (estreito ? 85 : 145), nw = estreito ? 10 : 14, gap = estreito ? 6 : 8;
+  const totO = F.map(r => r.reduce((a, b) => a + b, 0)), totD = DES.map((_, j) => F.reduce((a, r) => a + r[j], 0));
+  const total = totO.reduce((a, b) => a + b, 0);
+  if (!total) { fig.textContent = "Sem fluxos estimados neste recorte."; return; }
+  const k = (H - topo - base - gap * 9) / total;                  // mesma escala dos dois lados
+  const gapD = (H - topo - base - total * k) / 4;
+  let y = topo; const yo = []; ORD_O.forEach(i => { yo[i] = y; y += totO[i] * k + gap; });
+  y = topo; const yd = []; ORD_D.forEach(j => { yd[j] = y; y += totD[j] * k + gapD; });
+  const afasta = (idx, ys, tots) => {
+    const cen = idx.map(i => ys[i] + tots[i] * k / 2), pos = [];
+    const d = n => estreito ? (n === idx.length - 1 ? 33 : 26) : 31;
+    cen.forEach((c, n) => pos.push(n ? Math.max(c, pos[n - 1] + d(n)) : Math.max(topo, c)));
+    pos[pos.length - 1] = Math.min(pos[pos.length - 1], H - base + 1);
+    for (let n = pos.length - 2; n >= 0; n--) pos[n] = Math.min(pos[n], pos[n + 1] - d(n + 1));
+    pos[0] = Math.max(topo, pos[0]);
+    for (let n = 1; n < pos.length; n++) pos[n] = Math.max(pos[n], pos[n - 1] + d(n));
+    return Object.fromEntries(idx.map((i, n) => [i, pos[n]]));
+  };
+  const lo_ = afasta(ORD_O, yo, totO), ld_ = afasta(ORD_D, yd, totD);
+  const oo = [...yo], od = [...yd];
+  const ativo = document.activeElement;
+  const focoAnterior = fig.contains(ativo) && ativo.dataset;
+  let s = `<svg class="${estreito ? "compacto" : ""}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Fluxos estimados do 1º para o 2º turno, ${esc(nivelU(U))}">`;
+  s += `<text x="${x0 - 8}" y="16" text-anchor="end" font-weight="600">1º turno</text><text x="${x1 + nw + 8}" y="16" font-weight="600">2º turno</text>`;
+  ORD_O.forEach(i => ORD_D.forEach(j => {
+    const v = F[i][j]; if (v <= 0) return;
+    const h = v * k, ya = oo[i], yb = od[j], xa = x0 + nw, xb = x1, xm = (xa + xb) / 2;
+    s += `<path class="lk" role="img" tabindex="0" data-i="${i}" data-j="${j}" fill="var(--${COR[ORI[i]]})" aria-label="${esc(NO[ORI[i]])} para ${esc(ND[DES[j]])}. Estimativa de ${fmt(v)}. Faixa compatível com os dados de ${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}." d="M${xa},${ya} C${xm},${ya} ${xm},${yb} ${xb},${yb} L${xb},${yb + h} C${xm},${yb + h} ${xm},${ya + h} ${xa},${ya + h} Z"/>`;
+    oo[i] += h; od[j] += h;
+  }));
+  const rot = (txt, val, x, y, anc, cy) => {
+    let r = "";
+    if (Math.abs(y - cy) > 3) r += `<path d="M${anc === "end" ? x + 3 : x - 3},${y - 4} L${anc === "end" ? x + 6 : x - 6},${cy}" stroke="var(--ink2)" fill="none"/>`;
+    if (txt.startsWith("Não votou") && estreito)
+      return r + `<text x="${x}" y="${y - 9}" text-anchor="${anc}">Não votou</text><text class="v" x="${x}" y="${y + 3}" text-anchor="${anc}">${esc(txt.replace("Não votou ", ""))}</text><text class="v" x="${x}" y="${y + 15}" text-anchor="${anc}">${esc(val)}</text>`;
+    const [l1, l2] = txt.startsWith("Não votou") ? ["Não votou", txt.replace("Não votou ", "") + " · " + val] : [txt, val];
+    return r + `<text x="${x}" y="${y - 2}" text-anchor="${anc}">${esc(l1)}</text><text class="v" x="${x}" y="${y + (estreito ? 10 : 13)}" text-anchor="${anc}">${esc(l2)}</text>`;
+  };
+  ORD_O.forEach(i => {
+    s += `<g class="no" tabindex="0" role="button" aria-pressed="${est.foco === i}" aria-label="${esc(NO[ORI[i]])}. Total oficial ${fmt(U.t1[i])}, na escala do modelo ${fmt(totO[i])}. Enter destaca os fluxos." data-o="${i}" style="cursor:pointer">
+      <g aria-hidden="true"><rect x="1" y="${lo_[i] - (i === 9 && estreito ? 17 : 12)}" width="${x0 - 1}" height="${i === 9 && estreito ? 36 : 26}" fill="transparent"/>
+      <rect x="${x0}" y="${yo[i]}" width="${nw}" height="${Math.max(totO[i] * k, 1.5)}" rx="2" fill="var(--${COR[ORI[i]]})"/>
+      ${rot(NO[ORI[i]], mi(U.t1[i]), x0 - 8, lo_[i], "end", yo[i] + totO[i] * k / 2)}</g></g>`;
+  });
+  ORD_D.forEach(j => {
+    s += `<g role="img" aria-label="${esc(ND[DES[j]])}. 2º turno, total oficial ${fmt(U.t2[j])}."><g aria-hidden="true">
+      <rect x="${x1}" y="${yd[j]}" width="${nw}" height="${Math.max(totD[j] * k, 1.5)}" rx="2" fill="var(--${COR[DES[j]]})"/>
+      ${rot(ND[DES[j]], mi(U.t2[j]), x1 + nw + 8, ld_[j], "start", yd[j] + totD[j] * k / 2)}</g></g>`;
+  });
+  fig.innerHTML = s + "</svg>";
+  fig.classList.toggle("foco", est.foco >= 0);
+  const dica = $("dica");
+  const mostrarDica = (txt, x, y) => {
+    dica.innerHTML = txt;
+    dica.hidden = false;
+    const largura = dica.offsetWidth, altura = dica.offsetHeight;
+    dica.style.left = Math.max(8, Math.min(x + 12, document.documentElement.clientWidth - largura - 8)) + "px";
+    dica.style.top = Math.max(8, Math.min(y + 12, innerHeight - altura - 8)) + "px";
+  };
+  fig.querySelectorAll(".lk").forEach(p => {
+    const i = +p.dataset.i, j = +p.dataset.j;
+    if (est.foco === i) p.classList.add("on");
+    const txt = `<strong>${esc(LONGO[ORI[i]])} → ${esc(ND[DES[j]].toLowerCase())}</strong><br>Estimativa: <strong>${fmt(F[i][j])}</strong> (${pct(F[i][j], totO[i])} de ${esc(NO[ORI[i]])})<br>Faixa compatível com os dados: ${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}`;
+    const mostra = (x, y) => mostrarDica(txt, x, y);
+    p.addEventListener("mousemove", e => mostra(e.clientX, e.clientY));
+    p.addEventListener("click", e => mostra(e.clientX, e.clientY));
+    const mostrarNoCentro = () => { const r = p.getBoundingClientRect(); mostra(r.left + r.width / 2, r.top + r.height / 2); };
+    p.addEventListener("focus", mostrarNoCentro);
+    p.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostrarNoCentro(); }
+    });
+    p.addEventListener("mouseleave", () => { dica.hidden = true; });
+    p.addEventListener("blur", () => { dica.hidden = true; });
+  });
+  fig.querySelectorAll(".no").forEach(n => {
+    const i = +n.dataset.o;
+    const alterna = () => {
+      const destaque = est.foco !== i;
+      est.foco = destaque ? i : -1;
+      fig.classList.toggle("foco", destaque);
+      fig.querySelectorAll(".no").forEach(no => no.setAttribute("aria-pressed", String(destaque && no === n)));
+      fig.querySelectorAll(".lk").forEach(p => p.classList.toggle("on", destaque && Number(p.dataset.i) === i));
+      $("anuncio").textContent = destaque ? `Fluxos de ${NO[ORI[i]]} em destaque.` : "Destaque de fluxos removido.";
+    };
+    n.onclick = alterna;
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); alterna(); } });
+    const txt = `<strong>${esc(NO[ORI[i]])}</strong><br>Total oficial do 1º turno: <strong>${fmt(U.t1[i])}</strong><br>Na escala do modelo: ${fmt(totO[i])} (diferença de ${sn(totO[i] - U.t1[i])})<br>Clique ou Enter: destacar os fluxos`;
+    const mostra = (x, y) => mostrarDica(txt, x, y);
+    n.addEventListener("mousemove", e => mostra(e.clientX, e.clientY));
+    n.addEventListener("focus", () => { const r = n.getBoundingClientRect(); mostra(r.right, r.top); });
+    n.addEventListener("mouseleave", () => { dica.hidden = true; }); n.addEventListener("blur", () => { dica.hidden = true; });
+  });
+  if (focoAnterior) {
+    const seletor = focoAnterior.o !== undefined ? `.no[data-o="${focoAnterior.o}"]` : `.lk[data-i="${focoAnterior.i}"][data-j="${focoAnterior.j}"]`;
+    fig.querySelector(seletor)?.focus({preventScroll: true});
+  }
+}
+
+// ---------- o filme ----------
+function barra(itens, maximo) {
+  return `<div class="barra" aria-hidden="true">${itens.map(([, n, cor]) =>
+    `<span style="--c:var(--${cor});width:${maximo ? n / maximo * 100 : 0}%"></span>`).join("")}</div>`;
+}
+function linhas(itens) {
+  return `<ul class="es-l">${itens.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
+}
+function filme(o, U, F) {
+  const filme = $("filme");
+  const abertos = new Set(Array.from(filme.querySelectorAll("details[open]"), d => d.dataset.filme));
+  const abertura = id => abertos.has(id) ? " open" : "";
+  const OUT = [2, 3, 4, 5, 6];
+  $("filmeSub").textContent = `${nivelU(U)} · hipótese “${nomeHip(est.hip)}”. Abra um cartão para ver os fluxos estimados.`;
+  const cartao = (id, nome, oficiais, detalhe) => `
+    <article class="filme-cartao" style="--cartao-cor:var(--${id})" aria-labelledby="filme-${id}">
+      <div class="filme-topo">
+        <h3 id="filme-${id}">${nome}</h3>
+        <span class="tag of">oficial</span>
+      </div>
+      <table class="filme-oficial" aria-label="Números oficiais · ${nome}">
+        <thead><tr><th scope="col">Indicador</th><th scope="col">1º turno</th><th scope="col">2º turno</th></tr></thead>
+        <tbody>${oficiais.map(([rotulo, a, b]) => `<tr><th scope="row">${rotulo}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody>
+      </table>
+      <details class="filme-detalhes" data-filme="${id}"${abertura(id)}>
+        <summary><span class="filme-fechado">Ver detalhes</span><span class="filme-aberto">Recolher detalhes</span><span class="sr"> · ${nome}</span></summary>
+        <div class="filme-conteudo">${detalhe}</div>
+      </details>
+    </article>`;
+  const finalistas = [[1, "Lula"], [0, "Flávio Bolsonaro"]].map(([c, nome]) => {
+    const entradas = [
+      ["De outros candidatos", OUT.reduce((a, k) => a + F[k][c], 0), "outros"],
+      ["De quem votou branco ou nulo", F[7][c] + F[8][c], "bn"],
+      ["De quem não votou no 1º turno", F[9][c], "abst"],
+      ["Do outro finalista", F[1 - c][c], COR[ORI[1 - c]]]
+    ];
+    const saidas = [
+      ["Para o outro finalista", F[c][1 - c], COR[ORI[1 - c]]],
+      ["Para branco ou nulo", F[c][2] + F[c][3], "bn"],
+      ["Deixaram de votar no 2º turno", F[c][4], "abst"]
+    ];
+    const soma = itens => itens.reduce((total, [, n]) => total + n, 0);
+    return {c, nome, entradas, saidas, totE: soma(entradas), totS: soma(saidas)};
+  });
+  const maximo = Math.max(...finalistas.flatMap(({totE, totS}) => [totE, totS]));
+  const rotulos = itens => itens.map(([txt, n, cor]) => [`<span class="segmento" style="--c:var(--${cor})">${txt}</span>`, fmt(n)]);
+  const cartoes = finalistas.map(({c, nome, entradas, saidas, totE, totS}) => {
+    const id = COR[ORI[c]], subId = id + "-outros";
+    return cartao(id, nome, [["Votos", fmt(o.t1[c]), fmt(o.t2[c])]],
+      `<p><span class="tag of">oficial</span>Saldo entre os turnos <strong>${sn(o.t2[c] - o.t1[c])}</strong></p>
+      <p><span class="tag es">estimado</span>Manteve <strong>${fmt(F[c][c])}</strong> eleitores do 1º turno.</p>
+      <p class="sub2">As barras dos dois finalistas usam a mesma escala.</p>
+      <h4>${fmt(totE)} entradas</h4>${barra(entradas, maximo)}${linhas(rotulos(entradas))}
+      <h4>${fmt(totS)} saídas</h4>${barra(saidas, maximo)}${linhas(rotulos(saidas))}
+      <details data-filme="${subId}"${abertura(subId)}><summary>Entradas de outros candidatos</summary>
+        ${linhas(OUT.map(k => [esc(LONGO[ORI[k]]), fmt(F[k][c])]))}
+      </details>
+      <p><span class="tag es">estimado</span>Saldo de <strong>${sn(totE - totS)}</strong> votos na escala do modelo. A troca direta entre os finalistas é pequena e pode ser efeito do modelo.</p>`);
+  });
+
+  const soPrimeiro = G => G.slice(0, 9).reduce((a, linha) => a + linha[4], 0);
+  const soSegundo = G => G[9].slice(0, 4).reduce((a, v) => a + v, 0);
+  const faixaH = (f) => { const v = R.cenarios.map(cn => f(U.fluxos[cn.id])); return `${mi(Math.min(...v))} a ${mi(Math.max(...v))}`; };
+  const br = U.nivel === "pais" ? `<p><span class="tag gar">garantido</span>Pelo menos ${fmt(R.limites07[0])} pessoas votaram só no 1º turno e pelo menos cerca de ${(R.entradas07 / 1e6).toLocaleString("pt-BR", {maximumFractionDigits:1})} milhões só no 2º.</p>` : "";
+  const absteram = (n, aptos) => fmt(n) + (aptos > 0 ? `<small>${pct(n, aptos)} dos aptos</small>` : "");
+  const c1 = o.aptos1 - o.t1[9], c2 = o.aptos2 - o.t2[4];
+  cartoes.push(cartao("abst", "Abstenções",
+    [["Não votaram", absteram(o.t1[9], o.aptos1), absteram(o.t2[4], o.aptos2)]],
+    `<h4>Quem votou em apenas um turno</h4>
+    <p><span class="tag es">estimado</span><strong>${fmt(soPrimeiro(F))}</strong> votaram só no 1º turno e <strong>${fmt(soSegundo(F))}</strong> só no 2º.</p>
+    <p class="sub2">Faixa entre as hipóteses: ${faixaH(soPrimeiro)} no 1º e ${faixaH(soSegundo)} no 2º.</p>
+    ${br}
+    <h4>Como votou quem compareceu só no 2º turno</h4>
+    <p><span class="tag es">estimado</span>Pessoas que não compareceram no 1º turno e votaram no 2º.</p>
+    ${linhas([["Votaram em Lula", fmt(F[9][1])], ["Votaram em Flávio", fmt(F[9][0])], ["Votaram branco ou nulo", fmt(F[9][2] + F[9][3])]])}
+    <h4>Quem não votou no 2º turno</h4>
+    <p><span class="tag es">estimado</span>Como esse grupo se distribuiu no 1º turno.</p>
+    ${linhas([["Também não votaram no 1º", fmt(F[9][4])], ["Votaram em Lula", fmt(F[1][4])], ["Votaram em Flávio", fmt(F[0][4])], ["Votaram em outros candidatos", fmt(OUT.reduce((a, k) => a + F[k][4], 0))], ["Votaram branco ou nulo", fmt(F[7][4] + F[8][4])]])}
+    <p><span class="tag of">oficial</span>Compareceram ${fmt(c1)} pessoas no 1º turno e ${fmt(c2)} no 2º (${sn(c2 - c1)}).</p>`));
+  cartoes.push(cartao("bn", "Brancos e nulos",
+    [["Brancos", fmt(o.t1[7]), fmt(o.t2[2])], ["Nulos", fmt(o.t1[8]), fmt(o.t2[3])]],
+    `<p><span class="tag es">estimado</span>Entre quem votou branco ou nulo no 1º turno:</p>
+    ${linhas([["Votaram em Lula", fmt(F[7][1] + F[8][1])], ["Votaram em Flávio", fmt(F[7][0] + F[8][0])], ["Votaram branco ou nulo", fmt(F[7][2] + F[7][3] + F[8][2] + F[8][3])], ["Não votaram no 2º turno", fmt(F[7][4] + F[8][4])]])}`));
+  filme.innerHTML = cartoes.join("");
+}
+const nomeOrigem = i => i === 9 ? NO[ORI[i]] : LONGO[ORI[i]].replace(/^./, c => c.toUpperCase());
+const nomeHip = id => R.cenarios.find(c => c.id === id).nome;
+function tabelaEstreita(F, U) {
+  const i = Number($("selOrigem").value);
+  $("tabelaEstreita").innerHTML = `<table>
+    <caption class="sub2">${esc(nivelU(U))} · ${esc(nomeHip(est.hip))}<br>
+      <span class="tag of">oficial</span>${fmt(U.t1[i])} no 1º turno<br>
+      <span class="tag gar">garantido</span>Limites compatíveis com os dados</caption>
+    <thead><tr><th scope="col">2º turno</th><th scope="col">Estimado</th><th scope="col">Mín.</th><th scope="col">Máx.</th></tr></thead>
+    <tbody>${ORD_D.map(j => `<tr><th scope="row">${esc(ND[DES[j]])}<small>Oficial ${fmt(U.t2[j])}</small></th><td>${fmt(F[i][j])}</td><td>${fmt(U.lo[i][j])}</td><td>${fmt(U.hi[i][j])}</td></tr>`).join("")}</tbody></table>`;
+}
+function tabela(F, U) {
+  $("tabela").innerHTML = `<table>
+    <caption class="sub2">${esc(nivelU(U))} · ${esc(nomeHip(est.hip))}<br><span class="tag es">estimado</span>Fluxos <span class="tag gar">garantido</span>Limites compatíveis com os dados, abaixo de cada estimativa</caption>
+    <thead><tr><th scope="col">1º turno ↓ / 2º turno →</th>${ORD_D.map(j => `<th scope="col">${esc(ND[DES[j]])}</th>`).join("")}<th scope="col">Total 1º turno (oficial)</th></tr></thead>
+    <tbody>${ORD_O.map(i => `<tr><th scope="row">${esc(nomeOrigem(i))}</th>${ORD_D.map(j => `<td>${fmt(F[i][j])}<small>${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}</small></td>`).join("")}<td>${fmt(U.t1[i])}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><th scope="row">Total 2º turno (oficial)</th>${ORD_D.map(j => `<td>${fmt(U.t2[j])}</td>`).join("")}<td></td></tr></tfoot></table>`;
+  tabelaEstreita(F, U);
+}
+function baixarCSV() {
+  if (est.mun) return;
+  const U = unidade(), F = U.fluxos[est.hip];
+  const cab = ["recorte", "nível", "hipótese", "origem_1º_turno", "destino_2º_turno",
+    "fluxo_estimado", "limite_inferior_garantido", "limite_superior_garantido", "total_oficial_origem", "total_oficial_destino"];
+  const registros = ORD_O.flatMap(i => ORD_D.map(j => [
+    nivelU(U), U.nivel, nomeHip(est.hip), nomeOrigem(i), ND[DES[j]], F[i][j], U.lo[i][j], U.hi[i][j], U.t1[i], U.t2[j]
+  ]));
+  const linha = row => row.map(v => typeof v === "number" ? v : '"' + v.replaceAll('"', '""') + '"').join(";");
+  const url = URL.createObjectURL(new Blob(["\ufeff", [cab, ...registros].map(linha).join("\r\n"), "\r\n"], {type: "text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = "fluxos-" + normalizar(est.uf || est.regiao || "brasil-e-exterior").replaceAll(" ", "-") + "-" + est.hip + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("anuncio").textContent = "Download da tabela de fluxos iniciado.";
+}
+async function copiarEndereco() {
+  const campo = $("endereco"), botao = $("copiar"), href = location.href;
+  let copiou = false;
+  try { await navigator.clipboard.writeText(href); copiou = true; } catch (e) {}
+  if (!copiou) {
+    campo.hidden = false; campo.value = href; campo.focus(); campo.select();
+    try { copiou = document.execCommand("copy"); } catch (e) {}
+  }
+  if (copiou) {
+    campo.hidden = true; botao.focus({preventScroll:true});
+    $("anuncio").textContent = "Endereço desta visão copiado.";
+    botao.textContent = "Endereço copiado";
+    clearTimeout(timerCopiar);
+    timerCopiar = setTimeout(() => { botao.textContent = "Copiar endereço desta visão"; }, 1800);
+  } else {
+    $("anuncio").textContent = "Endereço selecionado para copiar.";
+  }
+}
+$("rodape").innerHTML = `Dados: Tribunal Superior Eleitoral (resultados por seção, 2026). Fluxos entre turnos são estimativas de um modelo estatístico; o voto é secreto. <a href="metodologia.html">Metodologia</a>. Versão 2, gerada em ${esc(R.gerado_em)}.`;
+let timerCopiar, rz = 0, larguraAnterior = 0;
+const obs = new ResizeObserver(([e]) => {
+  const largura = Math.round(e.contentRect.width);
+  if (largura === larguraAnterior) return;
+  larguraAnterior = largura;
+  cancelAnimationFrame(rz); rz = requestAnimationFrame(desenhar);
+});
+montarFiltros(); montarHipoteses();
+opcoes($("selOrigem"), ORD_O.map(i => [i, nomeOrigem(i)]));
+$("selOrigem").onchange = () => { const U = unidade(); tabelaEstreita(U.fluxos[est.hip], U); };
+$("detTab").ontoggle = () => {
+  if ($("detTab").open && !est.mun) { const U = unidade(); tabela(U.fluxos[est.hip], U); }
+};
+$("detComp").ontoggle = () => {
+  if ($("detComp").open === compAberta) return;
+  compAberta = $("detComp").open;
+  if (compAberta && !est.mun) { const U = unidade(); comparar(U, U.fluxos[est.hip]); }
+  gravarEndereco();
+};
+$("selComp").onchange = e => {
+  est.comp = e.target.value;
+  const U = unidade();
+  comparar(U, U.fluxos[est.hip]); gravarEndereco();
+  $("anuncio").textContent = `Comparação atualizada para ${nivelU(U)}. Segunda hipótese, ${nomeHip(est.comp)}.`;
+};
+$("csv").onclick = baixarCSV;
+$("copiar").onclick = copiarEndereco;
+$("pularFluxos").onclick = () => $("leituraSankey").focus();
+document.addEventListener("pointerdown", e => { if (!$("fig").contains(e.target)) $("dica").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("dica").hidden = true; });
+window.addEventListener("scroll", () => { $("dica").hidden = true; }, {passive:true});
+window.addEventListener("hashchange", lerEndereco);
+lerEndereco().then(() => { obs.observe($("fig")); document.documentElement.dataset.pronto = "1"; });
+}
+</script>
+</body>
+</html>
