@@ -41,21 +41,43 @@ def estados(N, c1, c2, theta):
     return A, O1, O2, X
 
 
-def theta_para_total(N, c1, c2, alvo_O1, lo=-12.0, hi=12.0, tol=0.5):
-    """θ (busca em log θ) para que Σ O1 = alvo. Σ O1 diminui quando θ cresce."""
-    f = lambda lt: (c1 - a_plackett(N, c1, c2, float(np.exp(lt)))).sum() - alvo_O1
+def theta_para_total(N, c1, c2, alvo_O1, lado="acima", lo=-12.0, hi=12.0, tol=0.01, theta_por_celula=None):
+    """θ (busca em log θ) para que Σ O1 fique no alvo, do lado admissível.
+
+    Σ O1 diminui quando θ cresce. lado = "acima": devolve θ com Σ O1 ≥ alvo (piso); "abaixo": Σ O1 ≤ alvo (teto).
+    theta_por_celula: função (θ) -> vetor de θ por célula (para variantes com θ diferente por grupo).
+    """
+    def soma(lt):
+        th = float(np.exp(lt))
+        if theta_por_celula is None:
+            return (c1 - a_plackett(N, c1, c2, th)).sum()
+        return (c1 - a_plackett_vetor(N, c1, c2, theta_por_celula(th))).sum()
+    f = lambda lt: soma(lt) - alvo_O1
     flo, fhi = f(lo), f(hi)
-    if flo < 0:            # mesmo a maior renovação não chega ao alvo
+    if flo < 0:
         return 0.0, False
-    if fhi > 0:            # mesmo a maior permanência fica acima do alvo
+    if fhi > 0:
         return float("inf"), False
-    for _ in range(200):
+    for _ in range(300):
         mid = (lo + hi) / 2
-        v = f(mid)
-        if abs(v) <= tol:
-            break
-        if v > 0:
-            lo = mid
+        fm = f(mid)
+        if fm >= 0:
+            lo, flo = mid, fm
         else:
-            hi = mid
-    return float(np.exp((lo + hi) / 2)), True
+            hi, fhi = mid, fm
+        if hi - lo < 1e-12 or (flo - fhi) <= tol:
+            break
+    return (float(np.exp(lo)) if lado == "acima" else float(np.exp(hi))), True
+
+
+def a_plackett_vetor(N, c1, c2, theta):
+    """Como a_plackett, com θ por célula (vetor finito e positivo)."""
+    N = np.asarray(N, float)
+    lo = np.maximum(0.0, c1 + c2 - N)
+    hi = np.minimum(c1, c2)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        p1, p2 = np.where(N > 0, c1 / N, 0.0), np.where(N > 0, c2 / N, 0.0)
+        S = 1.0 + (theta - 1.0) * (p1 + p2)
+        disc = np.maximum(S * S - 4.0 * theta * (theta - 1.0) * p1 * p2, 0.0)
+        p11 = (2.0 * theta * p1 * p2) / (S + np.sqrt(disc))
+    return np.clip(np.nan_to_num(p11) * N, lo, hi)

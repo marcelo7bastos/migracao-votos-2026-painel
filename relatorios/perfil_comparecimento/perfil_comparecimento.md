@@ -1,6 +1,6 @@
 # 09 · Perfil de quem compareceu em cada seção (IPF)
 
-Gerado em 02/12/2026 00:30 pelo notebook `09_perfil_comparecimento.ipynb` · universo: critério da origem · **sem votos em candidatos**
+Gerado em 02/12/2026 00:44 pelo notebook `09_perfil_comparecimento.ipynb` · universo: critério da origem · **sem votos em candidatos**
 
 ## Testes sintéticos (§0)
 
@@ -44,7 +44,7 @@ Gerado em 02/12/2026 00:30 pelo notebook `09_perfil_comparecimento.ipynb` · uni
 
 ## Validação com verdade conhecida: zonas como pseudo-seções (§2)
 
-| Turno | Método | Erro por célula zona × grupo | Erro zona × faixa etária |
+| Turno | Método | Erro por célula zona × grupo (Σ|est. − verd.| / Σ verd.) | Erro zona × faixa etária (mesma fórmula) |
 |---|---:|---:|---:|
 | 1 | I1 | 1,528% | 0,769% |
 | 1 | I3 | 1,535% | 0,769% |
@@ -58,6 +58,15 @@ Gerado em 02/12/2026 00:30 pelo notebook `09_perfil_comparecimento.ipynb` · uni
 | 2 | _(725 zonas em 190 municípios; I1 convergiu: True; I3: True)_ |  |  |
 
 Redução do erro por célula da I3 em relação à I1: 1º turno -0,5%, 2º turno 0,2%. Critério definido antes (≥ 5% nos dois turnos) → **estimativa principal: I1**.
+
+## Simulação sobre cadastros reais, com interação conhecida dentro da zona (§2b)
+
+| Intensidade da interação γ | IPF (I1): erro por célula | IPF (I1): erro por seção × faixa etária | Taxa da seção: erro por célula |
+|---|---:|---:|---:|
+| 0,00 | 0,00% | 0,00% | 12,60% |
+| 0,25 | 2,37% | 2,36% | 12,94% |
+| 0,50 | 4,77% | 4,75% | 13,82% |
+| 1,00 | 9,27% | 9,22% | 16,41% |
 
 ## Conferências e aceite (§3, §4, §6)
 
@@ -94,6 +103,38 @@ Convergência da estimativa principal no Brasil: 100,000% das zonas-turno → **
 | Diferença I1 × I3 por seção × faixa etária | 0,34% | 0,24% |
 | Diferença na variação entre turnos, por seção × faixa etária (Σ|dif.| / Σ|variação|) | 5,23% |  |
 
+## Limites de identificação por seção × faixa etária (§5b)
+
+| Turno | Faixa etária | Estimado (soma) | Soma dos limites inferiores | Soma dos limites superiores | Largura média relativa |
+|---|---:|---:|---:|---:|---:|
+| 1 | (sem informação) | 681 | 0 | 815 | 119,7% |
+| 1 | 16-17 | 1.425.749 | 52.128 | 1.631.650 | 110,8% |
+| 1 | 18-24 | 13.487.898 | 1.877.175 | 17.490.325 | 115,8% |
+| 1 | 25-34 | 23.174.488 | 5.356.582 | 29.991.582 | 106,3% |
+| 1 | 35-44 | 25.603.853 | 5.883.556 | 31.017.368 | 98,2% |
+| 1 | 45-59 | 34.931.805 | 11.058.585 | 40.364.279 | 83,9% |
+| 1 | 60-69 | 17.552.345 | 645.691 | 20.115.255 | 110,9% |
+| 1 | 70+ | 8.755.074 | 564.540 | 17.210.727 | 190,1% |
+| 2 | (sem informação) | 742 | 0 | 863 | 116,3% |
+| 2 | 16-17 | 1.437.224 | 50.889 | 1.631.655 | 110,0% |
+| 2 | 18-24 | 13.607.744 | 2.028.237 | 17.490.219 | 113,6% |
+| 2 | 25-34 | 23.477.757 | 6.297.388 | 29.991.385 | 100,9% |
+| 2 | 35-44 | 25.973.243 | 7.070.505 | 31.017.352 | 92,2% |
+| 2 | 45-59 | 35.428.013 | 13.145.580 | 40.364.290 | 76,8% |
+| 2 | 60-69 | 17.877.821 | 1.146.188 | 20.115.252 | 106,1% |
+| 2 | 70+ | 10.049.990 | 1.014.761 | 17.212.243 | 161,2% |
+
+Limites externos condicionados às margens adotadas; a margem de seção contém a parte estimada na etapa 08.
+
+## Resíduos de convergência por zona e turno (§4)
+
+| Turno | Zonas | Mediana do erro máx. de margem | Percentil 99 | Máximo |
+|---|---:|---:|---:|---:|
+| 1 | 6.292 | 5.6e-08 | 0.00028 | 0.00097 |
+| 2 | 6.292 | 3.5e-08 | 0.00024 | 0.00099 |
+
+Detalhe em `dados.tratados/09_perfil/residuos_zona.parquet` (erro máximo de margem por zona, I1 e I3).
+
 ## Compatibilidade com os limites da etapa 07 (§6)
 
 | Medida implícita nas células (Brasil + exterior) | I1 | I3 |
@@ -112,20 +153,20 @@ Convergência da estimativa principal no Brasil: 100,000% das zonas-turno → **
 
 ## Diagnóstico por UF e turno (§4)
 
-| UF | Turno | Células | Seções | Zonas | Zonas harmon. | Eleitores harmon. | Iter. I1 | Iter. I3 | Zonas não conv. I1 | Erro máx. I1 | Σ|I1 − I3| | s |
+| UF | Turno | Células | Seções | Zonas | Zonas harmon. | Eleitores harmon. | Iter. I1 | Iter. I3 | Zonas não conv. I1 | Erro máx. de margem I1 (eleitores) | Σ|I1 − I3| (eleitores) | Tempo (segundos) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | AC | 1 | 153.267 | 2.270 | 23 | 1 | 1 | 9 | 10 | 0 | 0.00046 | 3.065 | 0 |
 | AC | 2 | 153.267 | 2.270 | 23 | 0 | 0 | 9 | 11 | 0 | 0.00082 | 2.768 | 0 |
-| AL | 1 | 505.005 | 7.097 | 107 | 3 | 3 | 16 | 127 | 0 | 0.00068 | 10.134 | 2 |
+| AL | 1 | 505.005 | 7.097 | 107 | 3 | 3 | 16 | 127 | 0 | 0.00068 | 10.134 | 3 |
 | AL | 2 | 505.005 | 7.097 | 107 | 4 | 4 | 15 | 41 | 0 | 0.00069 | 6.743 | 1 |
 | AM | 1 | 563.073 | 8.155 | 74 | 4 | 5 | 10 | 14 | 0 | 0.00082 | 12.894 | 1 |
 | AM | 2 | 563.073 | 8.155 | 74 | 7 | 11 | 10 | 17 | 0 | 0.00073 | 10.476 | 1 |
 | AP | 1 | 127.716 | 1.911 | 18 | 1 | 6 | 9 | 12 | 0 | 0.00052 | 2.510 | 0 |
 | AP | 2 | 127.716 | 1.911 | 18 | 0 | 0 | 9 | 12 | 0 | 0.00039 | 2.386 | 0 |
-| BA | 1 | 2.494.912 | 35.457 | 450 | 2 | 13 | 13 | 43 | 0 | 0.00052 | 51.416 | 5 |
+| BA | 1 | 2.494.912 | 35.457 | 450 | 2 | 13 | 13 | 43 | 0 | 0.00052 | 51.416 | 6 |
 | BA | 2 | 2.494.912 | 35.457 | 450 | 3 | 3 | 12 | 30 | 0 | 0.00058 | 32.559 | 4 |
 | CE | 1 | 1.641.569 | 23.754 | 205 | 4 | 5 | 10 | 14 | 0 | 0.00049 | 28.942 | 2 |
-| CE | 2 | 1.641.569 | 23.754 | 205 | 2 | 3 | 9 | 13 | 0 | 0.00039 | 19.221 | 1 |
+| CE | 2 | 1.641.569 | 23.754 | 205 | 2 | 3 | 9 | 13 | 0 | 0.00039 | 19.221 | 2 |
 | DF | 1 | 526.411 | 6.961 | 19 | 2 | 2 | 13 | 11 | 0 | 0.00061 | 9.968 | 0 |
 | DF | 2 | 526.411 | 6.961 | 19 | 2 | 2 | 13 | 10 | 0 | 0.00045 | 7.116 | 0 |
 | ES | 1 | 746.539 | 9.828 | 85 | 0 | 0 | 14 | 49 | 0 | 0.00046 | 16.457 | 2 |
@@ -135,22 +176,22 @@ Convergência da estimativa principal no Brasil: 100,000% das zonas-turno → **
 | MA | 1 | 1.140.704 | 18.051 | 223 | 3 | 3 | 12 | 52 | 0 | 0.00051 | 23.901 | 3 |
 | MA | 2 | 1.140.704 | 18.051 | 223 | 3 | 3 | 10 | 18 | 0 | 0.00062 | 17.340 | 1 |
 | MG | 1 | 3.976.999 | 52.048 | 898 | 19 | 28 | 23 | 59 | 0 | 0.00093 | 89.288 | 13 |
-| MG | 2 | 3.976.999 | 52.048 | 898 | 14 | 21 | 22 | 183 | 0 | 0.00099 | 60.870 | 32 |
+| MG | 2 | 3.976.999 | 52.048 | 898 | 14 | 21 | 22 | 183 | 0 | 0.00099 | 60.870 | 33 |
 | MS | 1 | 557.276 | 7.095 | 88 | 1 | 1 | 12 | 51 | 0 | 0.00087 | 12.260 | 1 |
 | MS | 2 | 557.276 | 7.095 | 88 | 1 | 1 | 12 | 12 | 0 | 0.00053 | 7.882 | 1 |
 | MT | 1 | 665.212 | 8.282 | 147 | 0 | 0 | 12 | 30 | 0 | 0.00075 | 14.117 | 1 |
 | MT | 2 | 665.212 | 8.282 | 147 | 1 | 1 | 11 | 23 | 0 | 0.00051 | 9.612 | 1 |
-| PA | 1 | 1.408.085 | 20.817 | 160 | 14 | 39 | 10 | 35 | 0 | 0.00074 | 31.922 | 3 |
+| PA | 1 | 1.408.085 | 20.817 | 160 | 14 | 39 | 10 | 35 | 0 | 0.00074 | 31.922 | 2 |
 | PA | 2 | 1.408.085 | 20.817 | 160 | 10 | 31 | 9 | 29 | 0 | 0.00092 | 23.653 | 2 |
 | PB | 1 | 777.023 | 10.690 | 230 | 0 | 0 | 12 | 57 | 0 | 0.00076 | 13.020 | 2 |
 | PB | 2 | 777.023 | 10.690 | 230 | 1 | 1 | 12 | 40 | 0 | 0.00072 | 8.774 | 2 |
 | PE | 1 | 1.597.954 | 21.377 | 209 | 1 | 1 | 11 | 35 | 0 | 0.00059 | 30.817 | 3 |
 | PE | 2 | 1.597.954 | 21.377 | 209 | 4 | 4 | 10 | 33 | 0 | 0.00068 | 19.492 | 3 |
-| PI | 1 | 651.116 | 10.208 | 230 | 0 | 0 | 13 | 43 | 0 | 0.00075 | 11.819 | 2 |
+| PI | 1 | 651.116 | 10.208 | 230 | 0 | 0 | 13 | 43 | 0 | 0.00075 | 11.819 | 1 |
 | PI | 2 | 651.116 | 10.208 | 230 | 2 | 3 | 12 | 12 | 0 | 0.00053 | 8.751 | 1 |
 | PR | 1 | 2.161.899 | 27.139 | 421 | 4 | 34 | 12 | 18 | 0 | 0.00058 | 44.776 | 3 |
 | PR | 2 | 2.161.899 | 27.139 | 421 | 2 | 2 | 12 | 48 | 0 | 0.00074 | 30.399 | 5 |
-| RJ | 1 | 2.876.506 | 37.675 | 183 | 3 | 4 | 14 | 506 | 0 | 0.00051 | 87.454 | 60 |
+| RJ | 1 | 2.876.506 | 37.675 | 183 | 3 | 4 | 14 | 506 | 0 | 0.00051 | 87.454 | 59 |
 | RJ | 2 | 2.876.506 | 37.675 | 183 | 2 | 4 | 13 | 365 | 0 | 0.00064 | 64.421 | 42 |
 | RN | 1 | 599.195 | 8.113 | 172 | 0 | 0 | 11 | 39 | 0 | 0.00072 | 10.897 | 1 |
 | RN | 2 | 599.195 | 8.113 | 172 | 0 | 0 | 11 | 17 | 0 | 0.00059 | 7.013 | 1 |
@@ -159,13 +200,13 @@ Convergência da estimativa principal no Brasil: 100,000% das zonas-turno → **
 | RR | 1 | 102.831 | 1.514 | 16 | 0 | 0 | 8 | 16 | 0 | 0.00039 | 1.996 | 0 |
 | RR | 2 | 102.831 | 1.514 | 16 | 0 | 0 | 8 | 19 | 0 | 0.00035 | 1.704 | 0 |
 | RS | 1 | 2.130.570 | 27.517 | 522 | 2 | 2 | 15 | 16 | 0 | 0.00081 | 44.517 | 3 |
-| RS | 2 | 2.130.570 | 27.517 | 522 | 1 | 3 | 15 | 301 | 0 | 0.0005 | 31.765 | 26 |
+| RS | 2 | 2.130.570 | 27.517 | 522 | 1 | 3 | 15 | 301 | 0 | 0.0005 | 31.765 | 27 |
 | SC | 1 | 1.388.170 | 17.304 | 315 | 3 | 3 | 12 | 38 | 0 | 0.00069 | 28.728 | 3 |
 | SC | 2 | 1.388.170 | 17.304 | 315 | 0 | 0 | 11 | 14 | 0 | 0.00095 | 19.706 | 1 |
 | SE | 1 | 385.175 | 5.908 | 77 | 1 | 1 | 15 | 14 | 0 | 0.00051 | 7.095 | 0 |
 | SE | 2 | 385.175 | 5.908 | 77 | 0 | 0 | 14 | 14 | 0 | 0.0005 | 4.609 | 0 |
-| SP | 1 | 8.180.405 | 103.594 | 779 | 17 | 111 | 20 | 200 | 0 | 0.00097 | 202.276 | 75 |
-| SP | 2 | 8.180.405 | 103.594 | 779 | 10 | 11 | 20 | 116 | 0 | 0.00085 | 142.218 | 54 |
+| SP | 1 | 8.180.405 | 103.594 | 779 | 17 | 111 | 20 | 200 | 0 | 0.00097 | 202.276 | 71 |
+| SP | 2 | 8.180.405 | 103.594 | 779 | 10 | 11 | 20 | 116 | 0 | 0.00085 | 142.218 | 45 |
 | TO | 1 | 313.208 | 4.374 | 140 | 0 | 0 | 13 | 20 | 0 | 0.00067 | 5.121 | 0 |
 | TO | 2 | 313.208 | 4.374 | 140 | 0 | 0 | 15 | 28 | 0 | 0.00055 | 3.873 | 1 |
 | ZZ | 1 | 116.358 | 1.351 | 186 | 56 | 640 | 9 | 35 | 0 | 0.00035 | 9.037 | 0 |
@@ -176,10 +217,11 @@ Convergência da estimativa principal no Brasil: 100,000% das zonas-turno → **
 - `dados.tratados/09_perfil/perfil_<UF>.parquet`: por célula seção × grupo (`gid`), cadastro `n` e comparecimento estimado `c1_prop`, `c2_prop` (I1) e `c1_est`, `c2_est` (I3).
 - `dados.tratados/09_perfil/grupos.parquet`: tradução de `gid` para gênero, idade, escolaridade e estado civil.
 - `dados.tratados/09_perfil/diagnostico_ipf.parquet`: diagnóstico por UF e turno.
+- `dados.tratados/09_perfil/residuos_zona.parquet`: erro máximo de margem por zona e turno (I1 e I3).
 
 ## Limites
 
-- O comparecimento por célula é **estimado** sob a hipótese do modelo (sem interação de terceira ordem seção × grupo × situação, além da semente). Somado por zona e grupo ou por seção, reproduz o observado.
+- O comparecimento por célula é **estimado** sob a hipótese do modelo (sem interação de terceira ordem seção × grupo × situação, além da semente). Somado por zona e grupo, reproduz o **observado**; somado por seção, reproduz a **margem harmonizada**, que contém a parte estimada na etapa 08 (transferidos).
 - Com cerca de 1,5 eleitor por célula na seção mediana, as estimativas por célula devem ser lidas somadas.
 - O IPF por turno **não** identifica quem compareceu nos dois turnos (etapa 10).
 - O comparecimento por seção na origem contém a distribuição estimada dos transferidos (etapa 08).

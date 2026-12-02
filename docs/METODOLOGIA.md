@@ -80,13 +80,16 @@ Cada conferência do relatório indica a seção do notebook (§0 testes, §2 ba
 Quantos eleitores de cada grupo (gênero × idade × escolaridade × estado civil; 359 combinações) compareceram em cada seção, em cada turno?
 
 ### Dados
-[O] Cadastro por seção × grupo (`dados.tratados/07_minimos/cadastro_*.parquet`, 37.413.013 células, 158.745.463 aptos); comparecimento por seção na origem (etapa 08); comparecimento por zona × grupo (base de comparecimento). Universo da origem.
+- **[O]** Cadastro por seção × grupo (`dados.tratados/07_minimos/cadastro_*.parquet`, 37.413.013 células, 158.745.463 aptos) e comparecimento por zona × grupo (base de comparecimento). Universo da origem.
+- **[E dentro de L] Margem de seção — não observada.** Comparecimento oficial da seção (destino, observado) − transferidos que votaram nela + transferidos dela que votaram fora; os dois últimos termos são estimados na etapa 08 (1º turno: 504.182 e 560.286 de 125,3 milhões; 337.836 das 498.859 seções têm algum termo estimado), dentro de um limite externo exato (largura total de 1,13 milhão), e depois harmonizados à soma observada da zona. *(Correção após a 1ª avaliação: a versão anterior rotulava esta margem como observada.)*
 
 ### Método
 1. **IPF com capacidade [E].** Em cada zona e turno, tabela seção × grupo × {compareceu, absteve} ajustada às margens [seção, grupo] = cadastro, [seção, situação] e [grupo, situação]. A solução é `comparecimento/abstenção = exp(α_seção + β_grupo) × semente`, com `0 ≤ c ≤ N` e zeros estruturais preservados. Critério de parada: erro máximo de margem < 0,001 eleitor (até 5.000 iterações).
 2. **Harmonização das margens de seção.** O comparecimento por seção na origem (parcialmente estimado na etapa 08) é ajustado à soma observada da zona, distribuindo a diferença proporcionalmente dentro de `0 ≤ C ≤ N`: 148 zonas e 987 eleitores no 1º turno; 147 zonas e 1.785 eleitores no 2º (a maior parte no exterior: 640 e 1.646).
-3. **Duas inicializações.** I1 proporcional (máxima entropia; única para sementes de forma produto — teste sintético). I3 estatística: `logit r_g = a_g + b_g·logit R_local`, estimada entre zonas (WLS por grupo; b médio ponderado 1,10 no 1º turno e 1,02 no 2º) e aplicada às seções.
-4. **Validação com verdade real (pseudo-seções).** Em 190 municípios com 2+ zonas (725 zonas), zona = "seção" e município = "zona"; o comparecimento por zona × grupo observado é a verdade. Relação da I3 estimada entre municípios (sem vazamento).
+3. **Duas inicializações.** I1 proporcional (máxima entropia; única para sementes de forma produto — teste sintético). I3 estatística: `logit r_g = a_g + b_g·logit R_local`, estimada entre zonas (WLS por grupo; b médio ponderado 1,10 no 1º turno e 1,02 no 2º) e aplicada às seções com a taxa derivada da margem harmonizada (não observada).
+4. **Validação com verdade real (pseudo-seções).** Em 190 municípios com 2+ zonas (725 zonas), zona = "seção" e município = "zona"; o comparecimento por zona × grupo observado é a verdade. A relação da I3 é estimada com totais por município de todos os municípios do país (sem o exterior); os totais por zona × grupo nunca entram no ajuste; o teste mede a reconstrução condicionada às margens municipais (a generalização para municípios fora do ajuste não é testada). Medida: erro por célula = Σ|estimado − verdade| / Σ verdade sobre as células zona × grupo com aptos > 0.
+4b. **Simulação sobre cadastros reais (dentro da zona; conselho do revisor).** 300 zonas sorteadas (semente 2026), cadastro real; verdade `logit p = α_s + β_g + γ·u_s·v_g` (α da taxa real da seção, β da taxa real do grupo na zona, v = faixa etária padronizada, u ~ N(0,1)), γ ∈ {0; 0,25; 0,5; 1}.
+4c. **Limites de identificação por seção × faixa etária**, condicionados às margens adotadas: `max(0, C_s − (N_s − N_sa)) ≤ c_sa ≤ min(N_sa, C_s, C_za)`.
 5. **Critérios definidos antes dos resultados:** I3 só seria a principal se reduzisse o erro por célula em ≥ 5% nos dois turnos; aceite com convergência ≥ 99,9% das zonas-turno do Brasil; capacidade como ERRO.
 
 ### Resultados
@@ -94,13 +97,59 @@ Quantos eleitores de cada grupo (gênero × idade × escolaridade × estado civi
 - **Ajuste:** convergência em 100% das 12.212 zonas-turno do Brasil e nas 372 do exterior; no máximo 23 iterações (I1); capacidade respeitada nas 74.826.026 células-turno; aptos por zona × grupo do cadastro = base de comparecimento em todas as UFs.
 - **Perfil [O nas margens]:** o comparecimento de quem tem 70 anos ou mais subiu de 50,86% para 58,38% (+7,52 p.p.); nas outras faixas, +0,69 a +1,62 p.p.
 - **Sensibilidade à inicialização:** I1 × I3 diferem 0,66% (1º turno) e 0,45% (2º) do comparecimento por célula; 0,34% e 0,24% por seção × faixa etária; 5,2% na variação entre turnos por seção × faixa etária.
+- **Simulação dentro da zona:** erro por célula do IPF de 0,00% (γ = 0), 2,37% (0,25), 4,77% (0,5) e 9,27% (1,0); taxa da seção: 12,6% a 16,4%. O erro cresce com a interação não modelada.
+- **Limites de identificação [L]:** largos — a soma das larguras por seção × faixa vai de 77% (45–59, 2º turno) a 190% (70+, 1º turno) do estimado. As margens restringem pouco o valor por seção × faixa: ele depende do modelo, e deve ser lido somado.
 - **Compatibilidade com o 07 [L]:** mínimo implícito de quem votou só no 1º turno (Σ max(0, c1 − c2) nas células) = 1.129.602 — acima dos mínimos das partições que o IPF reproduz (seção 515.855; zona × 4 grupos 841.418; programação linear 854.204) e abaixo do piso da Parte A (1.853.910), que usa 11 colunas que o IPF não tem. A etapa 10 impõe esse piso.
 
 ### Limites
-- O valor por célula é estimado sob a hipótese de ausência de interação de 3ª ordem (além da semente); somado por seção ou por zona × grupo, reproduz o observado.
+- O valor por célula é estimado sob a hipótese de ausência de interação de 3ª ordem (além da semente). Somado por zona × grupo, reproduz o observado; somado por seção, reproduz a margem harmonizada (que contém a parte estimada na etapa 08).
 - Cerca de 1,5 eleitor por célula na seção mediana: ler as estimativas somadas.
 - O IPF por turno não identifica quem compareceu nos dois turnos (etapa 10).
 - A validação por pseudo-seções avalia o método um nível acima (zonas dentro de municípios); dentro da zona, a heterogeneidade entre seções pode ser diferente.
+
+### Avaliação do revisor
+- **1ª avaliação: 5,0 (falha grave)** — margem de seção rotulada como observada. Corrigido; acrescentados limites de identificação, simulação sobre cadastros reais, resíduos por zona e documentação da métrica.
+- **2ª avaliação: 5,0 (falha grave remanescente)** — duas frases do notebook ainda chamavam de "observada/real" a taxa da seção usada na I3 e na simulação. Esgotadas as duas avaliações, corrigi as duas frases (sem mudança de números), registrei que os limites usam margens recuperadas das células (resíduo < 0,001 eleitor) e que a validação da I3 é condicionada às margens municipais. Etapa seguida com essas correções, conforme a regra do fluxo.
+
+---
+
+## 10 · Mudanças de comparecimento entre os turnos
+
+**Notebook:** `10_transicoes_comparecimento.ipynb` · **Código:** `scripts/transicoes10.py` · **Testes:** `scripts/testes_10_sinteticos.py` (20) · **Relatório:** `relatorios/transicoes_comparecimento/transicoes_comparecimento.md`
+
+### Pergunta
+Quantas pessoas votaram nos dois turnos (A), só no 1º (O1), só no 2º (O2) ou em nenhum (X)?
+
+### Dados
+Células seção × grupo da etapa 09 (estimativa principal I1): N [O]; c1 e c2 [E]. Somados por zona × grupo, c1 e c2 reproduzem o observado; somados por seção, a margem harmonizada (parcialmente estimada na etapa 08).
+
+### Método
+- **[L] Identidades e limites por célula:** `A + O1 = c1`, `A + O2 = c2`, soma = N; `max(0, c1 + c2 − N) ≤ A ≤ min(c1, c2)`.
+- **[E] Cenários por razão de chances θ** constante entre comparecer no 1º e no 2º turno (tabela 2×2 de Plackett; A é a raiz estável da quadrática, sempre dentro de Fréchet). θ = 1: independência condicional; θ → ∞: menor movimento; θ → 0: maior.
+- **[L] Restrição obrigatória:** total nacional de O1 entre 1.853.910 e 25.931.252 (etapa 07, Parte A, mesmo universo da origem). Mínimo e máximo admissíveis: θ resolvido por bisseção em log θ para atingir o piso e o teto.
+- **Cenários fixados antes dos resultados:** mínimo admissível; alta persistência θ = 50; intermediária θ = 10; independência θ = 1; máximo admissível. **Referência para a etapa 11: θ = 10 [decisão do executor — revisar].** Não há evidência externa local para calibrar θ; o valor é uma hipótese, e a etapa 11 mostra a sensibilidade a todos os cenários admissíveis.
+- **Sensibilidade à inicialização do IPF** (I1 × I3 para o mesmo θ), separada do intervalo de identificação; não é intervalo de confiança. Quantificada no total nacional e por UF, faixa etária e seção.
+- **Cenários-limite do lado admissível:** a bisseção devolve θ com Σ O1 ≥ piso (mínimo) e Σ O1 ≤ teto (máximo); resíduo publicado sem arredondamento.
+- **Variante por idade (conselho do revisor):** θ(70+) = θ(demais) × 1/4 e × 4, com θ(demais) ajustado para o mesmo total nacional do cenário de referência.
+
+### Resultados (Brasil + exterior)
+| Cenário | θ | Só 1º turno | Só 2º turno | Dois turnos | Nenhum |
+|---|---:|---:|---:|---:|---:|
+| Mínimo admissível | 1.048 | 1.853.910 | 4.815.118 | 123.422.522 | 28.653.913 |
+| Alta persistência | 50 | 6.113.746 | 9.074.954 | 119.162.686 | 24.394.077 |
+| **Intermediária (referência)** | 10 | 11.600.325 | 14.561.533 | 113.676.107 | 18.907.498 |
+| Independência condicional | 1 | 21.338.336 | 24.299.544 | 103.938.096 | 9.169.487 |
+| Máximo admissível | 0,187 | 25.931.252 | 28.892.460 | 99.345.180 | 4.576.571 |
+
+- θ → ∞ (1.129.602) e θ ≤ 0,1 (≥ 26,9 milhões) são **inadmissíveis** pelos limites do 07.
+- **Intervalo de identificação:** 1.853.910 a 25.931.252 (só 1º turno). **Sensibilidade à inicialização do IPF:** até 23.703 pessoas no total nacional.
+- **Por idade:** os 70+ concentram a entrada líquida (só 2º turno − só 1º turno = +1.295.975 em qualquer cenário, porque o saldo é margem); a quantidade bruta de entradas e saídas varia com θ (70+, só 2º turno: 1,39 milhão no mínimo e 5,78 milhões no máximo admissível).
+- Conferências: estados somam N e reproduzem c1 e c2 nas 37.413.013 células, em todos os cenários.
+
+### Limites
+- θ igual em todas as células é simplificação; persistência pode variar por perfil e lugar.
+- Os cenários não são estimativas pontuais da verdade; nenhum dado público identifica θ.
+- Universo da origem.
 
 ### Avaliação do revisor
 _(após a avaliação)_

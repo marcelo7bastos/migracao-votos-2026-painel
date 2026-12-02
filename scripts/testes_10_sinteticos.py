@@ -40,15 +40,21 @@ def testes():
     tot = [(c1 - t10.a_plackett(N, c1, c2, th)).sum() for th in (0.1, 1, 10, 100)]
     ok("Σ O1 diminui quando θ cresce", all(x > y for x, y in zip(tot, tot[1:])))
     alvo = (tot[1] + tot[2]) / 2
-    th, achou = t10.theta_para_total(N, c1, c2, alvo)
-    ok("Busca de θ reproduz o total pedido (±0,5)", achou and abs((c1 - t10.a_plackett(N, c1, c2, th)).sum() - alvo) <= 0.5, f"θ = {th:.3f}")
+    th, achou = t10.theta_para_total(N, c1, c2, alvo, lado="acima")
+    v_ = (c1 - t10.a_plackett(N, c1, c2, th)).sum()
+    ok("Busca de θ (lado acima): total ≥ alvo e a menos de 0,01", achou and 0 <= v_ - alvo <= 0.01, f"θ = {th:.3f}; resíduo {v_ - alvo:.4f}")
+    th2, _ = t10.theta_para_total(N, c1, c2, alvo, lado="abaixo")
+    v2 = (c1 - t10.a_plackett(N, c1, c2, th2)).sum()
+    ok("Busca de θ (lado abaixo): total ≤ alvo e a menos de 0,01", 0 <= alvo - v2 <= 0.01, f"resíduo {alvo - v2:.4f}")
+    thv = np.full(N.size, 7.0)
+    ok("θ por célula constante = θ escalar", np.allclose(t10.a_plackett_vetor(N, c1, c2, thv), t10.a_plackett(N, c1, c2, 7.0)))
     # verdade simulada: indivíduos com persistência conhecida; o θ verdadeiro recupera A no agregado
     Nn = np.full(3000, 50.0)
     p1 = rng.uniform(0.6, 0.9, 3000); th_v = 15.0
     # gera tabela 2x2 esperada com θ verdadeiro e margens p1, p2
     p2 = np.clip(p1 + rng.normal(0.02, 0.03, 3000), 0.05, 0.95)
     Av = t10.a_plackett(Nn, Nn * p1, Nn * p2, th_v)
-    th_est, _ = t10.theta_para_total(Nn, Nn * p1, Nn * p2, (Nn * p1 - Av).sum(), tol=1e-6)
+    th_est, _ = t10.theta_para_total(Nn, Nn * p1, Nn * p2, (Nn * p1 - Av).sum(), tol=1e-7)
     ok("Com θ verdadeiro comum às células, o total de saídas identifica θ", abs(th_est - th_v) / th_v < 1e-3, f"θ estimado {th_est:.4f}")
     return res
 
