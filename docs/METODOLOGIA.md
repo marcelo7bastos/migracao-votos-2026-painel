@@ -206,18 +206,23 @@ Associação contextual; votos no destino × perfil na origem; perfil de compare
 **Notebook:** `13_agrupamento.ipynb` (55 min) · **Código:** `scripts/agrupamento13.py` (ILR, mistura gaussiana por EM, BIC, ARI, V de Cramér; NumPy/SciPy) · **Testes:** `scripts/testes_13_sinteticos.py` (8) · **Relatório:** `relatorios/agrupamento/agrupamento.md`
 
 ### Método
-- **(a) Perfil, sem votos [O → I]:** composição do cadastro por variável (gênero 2, idade 7, escolaridade 4, estado civil 4) → ILR por variável (base de Helmert; zeros substituídos multiplicativamente com δ = 0,5/aptos) → 13 coordenadas padronizadas.
-- **(b) Mudança eleitoral, sem perfil:** Δ participação nos aptos de Lula, Flávio, branco+nulo e abstenção, mais a participação dos outros candidatos no 1º turno; não composicional → só padronização.
-- Mistura gaussiana com covariância completa; ajuste numa amostra de 60 mil seções sorteadas com probabilidade ∝ aptos (semente 2026) — ponderação pelo tamanho; todas as 498.818 seções classificadas.
-- **Regras definidas antes:** k = menor k com BIC a até 2% da amplitude da grade acima do mínimo (k de 2 a 12); estabilidade = ARI médio (5 sementes + 5 bootstrap) ≥ 0,8, reduzindo k até atingir.
+- **(a) Perfil, sem votos:** composição do cadastro por variável (gênero 2, idade 7, escolaridade 4, estado civil 4) → ILR por variável (base de Helmert; zeros substituídos multiplicativamente com δ = 0,5/aptos) → 13 coordenadas padronizadas.
+- **(b) Mudança eleitoral, sem perfil:** Δ participação nos aptos de Lula, Flávio, branco+nulo e abstenção; não composicional → só padronização. *(Revisado após a 1ª avaliação: a versão anterior incluía a participação dos outros candidatos no 1º turno, que é exatamente a soma das quatro variações; fechamento conferido nos dados com desvio < 1e-9.)*
+- Mistura gaussiana com covariância completa; ajuste numa amostra de 60 mil seções sorteadas com probabilidade ∝ aptos (semente 2026); classificação de todas as 498.818 seções.
+- **Regras definidas antes:** k = menor k com BIC a até 2% da amplitude da grade acima do mínimo (2 a 12); estabilidade = ARI médio (5 sementes + 5 bootstrap) ≥ 0,8, reduzindo k até atingir. Reportados: dispersão do ARI por protocolo, concordância por grupo (rótulos alinhados por permutação de máxima sobreposição) e o contraste principal em cada um dos 10 ajustes alternativos.
+- Cruzamento ponderado pelos aptos do 2º turno; V de Cramér contando seções e ponderado.
 
 ### Resultados
-- **(a):** BIC indicou k = 11 (ARI 0,56); só k = 3 foi estável (ARI 0,86). Grupos: **0** — 59,9% dos aptos, perfil médio (60+ 26,6%; sem fundamental 29,8%); **1** — 16,9%, mais escolarizado (superior 17,9%; 1,2% das seções no exterior); **2** — 23,2%, jovem e menos escolarizado (16–24 20,4%; sem fundamental 37,8%; superior 5,1%).
-- **(b):** BIC indicou k = 7 (ARI 0,36); só k = 3 estável (ARI 0,87). **0** — 5,0% dos aptos: abstenção subiu (+2,79 p.p.), Flávio caiu (−1,36), Lula +3,70; **1** — 74,1%: padrão geral (Lula +6,80, Flávio +1,78, abstenção −2,05); **2** — 20,8%: onde havia mais voto em outros candidatos (8,98%) e os dois cresceram (Lula +6,28, Flávio +5,26).
-- **Cruzamento [I]:** o grupo de mudança 0 pesa 13,8% dos aptos no perfil jovem/menos escolarizado e cerca de 2% nos demais; o grupo 2 pesa mais no perfil escolarizado (29,1%). Associação fraca (V de Cramér 0,19). Descritivo; não causal.
+- **(a):** BIC → k = 11 (instável); **k = 3 estável** (ARI 0,86). Grupos: **0** — 59,9% dos aptos, perfil médio; **1** — 16,9%, mais escolarizado (superior 17,9%); **2** — 23,2%, jovem e menos escolarizado (16–24 20,4%; sem fundamental 37,8%; superior 5,1%). Concordância média por grupo 91–95%.
+- **(b):** BIC → k = 9 (instável); **k = 3 estável** (ARI médio 0,84: 0,92 entre sementes, 0,75 no bootstrap). **0** — 4,4% dos aptos: abstenção subiu (+3,22 p.p.), Flávio caiu (−1,53), Lula +3,38; **1** — 26,5%: mais voto em outros candidatos no 1º (8,56%), os dois crescem (Lula +6,28; Flávio +4,93); **2** — 69,1%: padrão geral (Lula +6,84; Flávio +1,60; abstenção −2,01). Concordância média 89–98%.
+- **Cruzamento [I]:** o grupo de mudança 0 pesa **12,3%** dos aptos no perfil jovem/menos escolarizado e ~2% nos demais; nos 10 ajustes alternativos, **9,0% a 15,6%** contra **1,1% a 2,9%** — contraste robusto à reamostragem. V de Cramér 0,19 (seções) e 0,18 (ponderado). Descritivo; não causal.
+- **Sensibilidade exploratória (a) com k = 8** (ARI 0,775, abaixo do limiar): os 8 grupos subdividem os 3 principais (ex.: grupo 4 = 91,5% do perfil 2 e 19,5% em mudança 0), preservando o contraste.
+
+### Dicionário
+`dados.tratados/13_agrupamento/grupos_secoes.parquet`: chave `uf, mun, zona, secao`; `grupo_perfil` e `grupo_mudanca` (rótulos da partição de referência, semente 2026).
 
 ### Limites
-Sem componente espacial explícito (pendência); grupos com k maior que 3 não são estáveis e não foram interpretados; (b) mistura efeitos de comparecimento e de voto.
+Sem componente espacial explícito (pendência) — a etapa 14 usa os grupos só como descrição; estabilidade ao bootstrap menor que entre sementes; (b) mistura efeitos de comparecimento e de voto.
 
 ### Avaliação do revisor
 _(após a avaliação)_

@@ -82,7 +82,7 @@ def ajustar_lp(X, Y, a1, a2, lim_saida=None, X_nac=None, metodo="highs-ipm"):
     return P, r
 
 
-def ajustar_lp_conjunto(blocos, lim_saida=None, metodo="highs-ipm"):
+def ajustar_lp_conjunto(blocos, lim_saida=None, metodo="highs-ipm", lim_fluxos=None):
     """Várias matrizes (uma por bloco: país, região ou UF) ajustadas num só LP.
 
     blocos: lista de (X_amostra, Y_amostra, a1_amostra, a2_amostra, Xtot_unidade, Ytot_unidade), em que Xtot é o
@@ -122,15 +122,29 @@ def ajustar_lp_conjunto(blocos, lim_saida=None, metodo="highs-ipm"):
     A_eq = vstack([A_res, A_ex]).tocsr()
     b_eq = np.r_[np.concatenate(b_eq), extra_b]
     A_ub = b_ub = None
+    esc = float(sum(np.sum(b[4]) for b in blocos))
+    linhas_ub, b_ub_l = [], []
     if lim_saida is not None:
-        esc = float(sum(np.sum(b[4]) for b in blocos))
         v = np.zeros(nP + 2 * nE)
         for k, (_, _, _, _, Xtot, _) in enumerate(blocos):
             for i in range(10):
                 if i != I_ABS:
                     v[50 * k + i * 5 + J_ABS] = Xtot[i] / esc
-        A_ub = csr_matrix(np.vstack([-v, v]))
-        b_ub = np.array([-lim_saida[0] / esc, lim_saida[1] / esc])
+        linhas_ub += [-v, v]
+        b_ub_l += [-lim_saida[0] / esc, lim_saida[1] / esc]
+    if lim_fluxos is not None:
+        # limites de identificação de cada fluxo nacional i→j: LO ≤ Σ_b Xtot_b,i P_b[i, j] ≤ HI
+        LO, HI = lim_fluxos
+        for i in range(10):
+            for j in range(5):
+                v = np.zeros(nP + 2 * nE)
+                for k, (_, _, _, _, Xtot, _) in enumerate(blocos):
+                    v[50 * k + i * 5 + j] = Xtot[i] / esc
+                linhas_ub += [-v, v]
+                b_ub_l += [-LO[i, j] / esc, HI[i, j] / esc]
+    if linhas_ub:
+        A_ub = csr_matrix(np.vstack(linhas_ub))
+        b_ub = np.array(b_ub_l)
     c = np.r_[np.zeros(nP), np.ones(2 * nE)]
     r = linprog(c, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=(0, None), method=metodo)
     if r.status != 0:
@@ -142,9 +156,9 @@ def ajustar_lp_conjunto(blocos, lim_saida=None, metodo="highs-ipm"):
     return Ps
 
 
-def ajustar_lp_total(X, Y, a1, a2, Xtot, Ytot, lim_saida=None):
+def ajustar_lp_total(X, Y, a1, a2, Xtot, Ytot, lim_saida=None, lim_fluxos=None):
     """Um bloco: matriz única com totais do 2º turno exatos (ver ajustar_lp_conjunto)."""
-    return ajustar_lp_conjunto([(X, Y, a1, a2, Xtot, Ytot)], lim_saida)[0]
+    return ajustar_lp_conjunto([(X, Y, a1, a2, Xtot, Ytot)], lim_saida, lim_fluxos=lim_fluxos)[0]
 
 
 def fluxos(X, a1, a2, P):
