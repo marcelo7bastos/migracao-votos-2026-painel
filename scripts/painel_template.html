@@ -68,15 +68,28 @@ h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;line-heig
 #dica{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--control);border-radius:6px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:min(320px,calc(100vw - 24px));z-index:9;overflow-wrap:anywhere}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--ink2);vertical-align:1px;white-space:nowrap}
 .tag.of{border-color:var(--ink)} .tag.es{border-style:dashed} .tag.gar{border-color:var(--ink2);border-width:2px}
-.filme{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 32px;align-items:start}
-.filme article h3{font-size:17px;margin:0 0 4px}
-.filme p{margin:4px 0 8px}
+.filme{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.filme-cartao{background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--cartao-cor);border-radius:8px;padding:14px 16px 6px}
+.filme-topo{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.filme-topo h3{font-size:18px;line-height:1.2;margin:0}
+.filme-topo .tag{margin:0}
+.filme-oficial{margin:8px 0 4px}
+.filme-oficial td{font-size:16px;font-weight:600}
+.filme-oficial td small{font-weight:400}
+.filme-oficial thead th{color:var(--ink2)}
+.filme-oficial tbody tr:last-child>*{border-bottom:0}
+.filme-detalhes>summary{min-height:44px;border-top:1px solid var(--rule);font-size:15px;color:var(--accent);padding:10px 2px}
+.filme-detalhes[open]>summary .filme-fechado,.filme-detalhes:not([open])>summary .filme-aberto{display:none}
+.filme-conteudo{padding-block:4px 10px}
+.filme-conteudo h4{font-size:15px;margin:14px 0 4px}
+.filme-conteudo p{margin:4px 0 8px}
+.filme-conteudo details>summary{font-size:14px}
+@container (max-width:620px){.filme{grid-template-columns:1fr}}
 .barra{display:flex;height:10px;background:var(--bg2);margin:4px 0 8px;border-radius:2px;overflow:hidden}
 .barra span{background:var(--c);flex:none}
 .es-l{list-style:none;padding:0;margin:4px 0 8px;font-variant-numeric:tabular-nums}
 .es-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--rule);padding:3px 0}
-.es-l li span:last-child{white-space:nowrap}
-.es-l li.tot{font-weight:600;border-bottom:none}
+.es-l li>span:last-child{white-space:nowrap}
 table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
 caption{text-align:left}
 th,td{border-bottom:1px solid var(--rule);padding:6px 5px;text-align:right;vertical-align:top}
@@ -110,6 +123,8 @@ footer{border-top:1px solid var(--rule);padding-block:16px 40px;color:var(--ink2
   #lugarbar{flex-basis:9rem}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:9px 10px}
   .hip{display:none}.hipCompacta{display:flex}.chart-title h2{font-size:18px}.sub2{font-size:13px}
+  .filme{gap:12px}.filme-cartao{padding:10px 12px 2px}
+  .filme-oficial td small{font-size:11px}
   table{font-size:13px}th,td{padding:5px 4px}
 }
 @media (prefers-reduced-motion:reduce){.lk{transition:none}}
@@ -576,15 +591,29 @@ function barra(itens, maximo) {
     `<span style="--c:var(--${cor});width:${maximo ? n / maximo * 100 : 0}%"></span>`).join("")}</div>`;
 }
 function linhas(itens) {
-  return `<ul class="es-l">${itens.filter(x => x).map(([a, b, tot]) => `<li${tot ? ' class="tot"' : ""}><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
+  return `<ul class="es-l">${itens.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
 }
 function filme(o, U, F) {
-  const hipNome = R.cenarios.find(c => c.id === est.hip).nome;
-  const onde = esc(nivelU(U));
+  const filme = $("filme");
+  const abertos = new Set(Array.from(filme.querySelectorAll("details[open]"), d => d.dataset.filme));
+  const abertura = id => abertos.has(id) ? " open" : "";
   const OUT = [2, 3, 4, 5, 6];
-  $("filmeSub").innerHTML = `${onde} · hipótese “${esc(hipNome)}”. As quatro barras de entradas e saídas dos finalistas usam a mesma escala em número de eleitores.`;
-  const of = (txt) => `<p><span class="tag of">oficial</span>${txt}</p>`;
-  let h = "";
+  $("filmeSub").textContent = `${nivelU(U)} · hipótese “${nomeHip(est.hip)}”. Abra um cartão para ver os fluxos estimados.`;
+  const cartao = (id, nome, oficiais, detalhe) => `
+    <article class="filme-cartao" style="--cartao-cor:var(--${id})" aria-labelledby="filme-${id}">
+      <div class="filme-topo">
+        <h3 id="filme-${id}">${nome}</h3>
+        <span class="tag of">oficial</span>
+      </div>
+      <table class="filme-oficial" aria-label="Números oficiais · ${nome}">
+        <thead><tr><th scope="col">Indicador</th><th scope="col">1º turno</th><th scope="col">2º turno</th></tr></thead>
+        <tbody>${oficiais.map(([rotulo, a, b]) => `<tr><th scope="row">${rotulo}</th><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody>
+      </table>
+      <details class="filme-detalhes" data-filme="${id}"${abertura(id)}>
+        <summary><span class="filme-fechado">Ver detalhes</span><span class="filme-aberto">Recolher detalhes</span><span class="sr"> · ${nome}</span></summary>
+        <div class="filme-conteudo">${detalhe}</div>
+      </details>
+    </article>`;
   const finalistas = [[1, "Lula"], [0, "Flávio Bolsonaro"]].map(([c, nome]) => {
     const entradas = [
       ["De outros candidatos", OUT.reduce((a, k) => a + F[k][c], 0), "outros"],
@@ -602,30 +631,44 @@ function filme(o, U, F) {
   });
   const maximo = Math.max(...finalistas.flatMap(({totE, totS}) => [totE, totS]));
   const rotulos = itens => itens.map(([txt, n, cor]) => [`<span class="segmento" style="--c:var(--${cor})">${txt}</span>`, fmt(n)]);
-  for (const {c, nome, entradas, saidas, totE, totS} of finalistas) {
-    h += `<article><h3>${nome}</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[c])} votos no 1º turno e ${fmt(o.t2[c])} no 2º (${sn(o.t2[c] - o.t1[c])}).`) +
-      `<p><span class="tag es">estimado</span>Manteve <strong>${fmt(F[c][c])}</strong> eleitores do 1º turno.</p>` +
-      `<p><strong>${fmt(totE)} entradas</strong></p>` + barra(entradas, maximo) + linhas(rotulos(entradas)) +
-      `<p><strong>${fmt(totS)} saídas</strong></p>` + barra(saidas, maximo) + linhas(rotulos(saidas)) +
-      `<details><summary>Entradas de outros candidatos em detalhe</summary>${linhas(OUT.map(k => [esc(LONGO[ORI[k]]), fmt(F[k][c])]))}</details>` +
-      `<p><span class="tag es">estimado</span>Saldo de <strong>${sn(totE - totS)}</strong> votos na escala do modelo. A troca direta entre os finalistas é pequena e pode ser efeito do modelo.</p></article>`;
-  }
-  // novos eleitores e quem saiu
-  const novos = F[9][0] + F[9][1] + F[9][2] + F[9][3], sairam = [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + F[i][4], 0);
+  const cartoes = finalistas.map(({c, nome, entradas, saidas, totE, totS}) => {
+    const id = COR[ORI[c]], subId = id + "-outros";
+    return cartao(id, nome, [["Votos", fmt(o.t1[c]), fmt(o.t2[c])]],
+      `<p><span class="tag of">oficial</span>Saldo entre os turnos <strong>${sn(o.t2[c] - o.t1[c])}</strong></p>
+      <p><span class="tag es">estimado</span>Manteve <strong>${fmt(F[c][c])}</strong> eleitores do 1º turno.</p>
+      <p class="sub2">As barras dos dois finalistas usam a mesma escala.</p>
+      <h4>${fmt(totE)} entradas</h4>${barra(entradas, maximo)}${linhas(rotulos(entradas))}
+      <h4>${fmt(totS)} saídas</h4>${barra(saidas, maximo)}${linhas(rotulos(saidas))}
+      <details data-filme="${subId}"${abertura(subId)}><summary>Entradas de outros candidatos</summary>
+        ${linhas(OUT.map(k => [esc(LONGO[ORI[k]]), fmt(F[k][c])]))}
+      </details>
+      <p><span class="tag es">estimado</span>Saldo de <strong>${sn(totE - totS)}</strong> votos na escala do modelo. A troca direta entre os finalistas é pequena e pode ser efeito do modelo.</p>`);
+  });
+
+  const soPrimeiro = G => G.slice(0, 9).reduce((a, linha) => a + linha[4], 0);
+  const soSegundo = G => G[9].slice(0, 4).reduce((a, v) => a + v, 0);
   const faixaH = (f) => { const v = R.cenarios.map(cn => f(U.fluxos[cn.id])); return `${mi(Math.min(...v))} a ${mi(Math.max(...v))}`; };
   const br = U.nivel === "pais" ? `<p><span class="tag gar">garantido</span>Pelo menos ${fmt(R.limites07[0])} pessoas votaram só no 1º turno e pelo menos cerca de ${(R.entradas07 / 1e6).toLocaleString("pt-BR", {maximumFractionDigits:1})} milhões só no 2º.</p>` : "";
-  h += `<article><h3>Quem só votou no 2º turno</h3><p class="sub2">Pessoas que não votaram no 1º turno e votaram no 2º — não são novos inscritos no cadastro.</p>` + of(`${esc(o.nome)}: ${fmt(o.aptos1 - o.t1[9])} votaram no 1º turno e ${fmt(o.aptos2 - o.t2[4])} no 2º (${sn((o.aptos2 - o.t2[4]) - (o.aptos1 - o.t1[9]))}). O saldo não diz quantos entraram e quantos saíram.`) +
-    `<p><span class="tag es">estimado</span>${onde}: <strong>${fmt(novos)}</strong> pessoas votaram só no 2º turno (faixa entre as hipóteses: ${faixaH(G => G[9][0] + G[9][1] + G[9][2] + G[9][3])}).</p>${br}` +
-    linhas([["votaram em Lula", fmt(F[9][1])], ["votaram em Flávio", fmt(F[9][0])], ["votaram branco ou nulo", fmt(F[9][2] + F[9][3])], ["Total que só votou no 2º turno", fmt(novos), true]]) +
-    `<p>Na direção contrária, <strong>${fmt(sairam)}</strong> votaram no 1º turno e não no 2º (faixa entre as hipóteses: ${faixaH(G => [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + G[i][4], 0))}).</p></article>`;
-  h += `<article><h3>Quem não votou no 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[9])} não votaram no 1º turno e ${fmt(o.t2[4])} no 2º (${pct(o.t2[4], o.aptos2)} dos aptos).`) +
-    `<p><span class="tag es">estimado</span>${onde}: dos ${fmt(U.t2[4])} que não votaram no 2º turno,</p>` +
-    linhas([["também não tinham votado no 1º", fmt(F[9][4])], ["tinham votado em Lula", fmt(F[1][4])], ["tinham votado em Flávio", fmt(F[0][4])], ["tinham votado em outros candidatos", fmt(OUT.reduce((a, k) => a + F[k][4], 0))], ["tinham votado branco ou nulo", fmt(F[7][4] + F[8][4])]]) +
-    `<p>É o bloco que mais depende da hipótese escolhida.</p></article>`;
-  h += `<article><h3>Branco e nulo</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[7] + o.t1[8])} votos brancos e nulos no 1º turno e ${fmt(o.t2[2] + o.t2[3])} no 2º.`) +
-    `<p><span class="tag es">estimado</span>${onde}: de quem votou branco ou nulo no 1º turno,</p>` +
-    linhas([["foi para Lula", fmt(F[7][1] + F[8][1])], ["foi para Flávio", fmt(F[7][0] + F[8][0])], ["repetiu branco ou nulo", fmt(F[7][2] + F[7][3] + F[8][2] + F[8][3])], ["não votou no 2º turno", fmt(F[7][4] + F[8][4])]]) + `</article>`;
-  $("filme").innerHTML = h;
+  const absteram = (n, aptos) => fmt(n) + (aptos > 0 ? `<small>${pct(n, aptos)} dos aptos</small>` : "");
+  const c1 = o.aptos1 - o.t1[9], c2 = o.aptos2 - o.t2[4];
+  cartoes.push(cartao("abst", "Abstenções",
+    [["Não votaram", absteram(o.t1[9], o.aptos1), absteram(o.t2[4], o.aptos2)]],
+    `<h4>Quem votou em apenas um turno</h4>
+    <p><span class="tag es">estimado</span><strong>${fmt(soPrimeiro(F))}</strong> votaram só no 1º turno e <strong>${fmt(soSegundo(F))}</strong> só no 2º.</p>
+    <p class="sub2">Faixa entre as hipóteses: ${faixaH(soPrimeiro)} no 1º e ${faixaH(soSegundo)} no 2º.</p>
+    ${br}
+    <h4>Como votou quem compareceu só no 2º turno</h4>
+    <p><span class="tag es">estimado</span>Pessoas que não compareceram no 1º turno e votaram no 2º.</p>
+    ${linhas([["Votaram em Lula", fmt(F[9][1])], ["Votaram em Flávio", fmt(F[9][0])], ["Votaram branco ou nulo", fmt(F[9][2] + F[9][3])]])}
+    <h4>Quem não votou no 2º turno</h4>
+    <p><span class="tag es">estimado</span>Como esse grupo se distribuiu no 1º turno.</p>
+    ${linhas([["Também não votaram no 1º", fmt(F[9][4])], ["Votaram em Lula", fmt(F[1][4])], ["Votaram em Flávio", fmt(F[0][4])], ["Votaram em outros candidatos", fmt(OUT.reduce((a, k) => a + F[k][4], 0))], ["Votaram branco ou nulo", fmt(F[7][4] + F[8][4])]])}
+    <p><span class="tag of">oficial</span>Compareceram ${fmt(c1)} pessoas no 1º turno e ${fmt(c2)} no 2º (${sn(c2 - c1)}).</p>`));
+  cartoes.push(cartao("bn", "Brancos e nulos",
+    [["Brancos", fmt(o.t1[7]), fmt(o.t2[2])], ["Nulos", fmt(o.t1[8]), fmt(o.t2[3])]],
+    `<p><span class="tag es">estimado</span>Entre quem votou branco ou nulo no 1º turno:</p>
+    ${linhas([["Votaram em Lula", fmt(F[7][1] + F[8][1])], ["Votaram em Flávio", fmt(F[7][0] + F[8][0])], ["Votaram branco ou nulo", fmt(F[7][2] + F[7][3] + F[8][2] + F[8][3])], ["Não votaram no 2º turno", fmt(F[7][4] + F[8][4])]])}`));
+  filme.innerHTML = cartoes.join("");
 }
 const nomeOrigem = i => i === 9 ? NO[ORI[i]] : LONGO[ORI[i]].replace(/^./, c => c.toUpperCase());
 const nomeHip = id => R.cenarios.find(c => c.id === id).nome;
