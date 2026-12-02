@@ -2,168 +2,212 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Do 1º ao 2º turno — para onde foram os votos (2026)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Para onde foram os votos — 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#5f5f5f;--grid:#e3e3e3;--accent:#257de0;
-  --s-flavio:#257de0;--s-lula:#f47230;--s-outros:#00b894;--s-bn:#b8b8b8;--s-abst:#7a7a7a;--aviso:#fff7e6;--aviso-borda:#f2a600}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#121212;--surface-1:#1c1c1c;--text-primary:#efefef;
-  --text-secondary:#a3a3a3;--grid:#333;--accent:#338ced;--s-flavio:#338ced;--s-lula:#e76624;--s-outros:#00a888;--s-bn:#5c5c5c;--s-abst:#8a8a8a;--aviso:#2a2416;--aviso-borda:#d28e05}}
-:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#121212;--surface-1:#1c1c1c;--text-primary:#efefef;--text-secondary:#a3a3a3;--grid:#333;--accent:#338ced;
-  --s-flavio:#338ced;--s-lula:#e76624;--s-outros:#00a888;--s-bn:#5c5c5c;--s-abst:#8a8a8a;--aviso:#2a2416;--aviso-borda:#d28e05}
-*{box-sizing:border-box}
-body{margin:0}
-.viz-root{background:var(--surface-0);color:var(--text-primary);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{background:var(--surface-1);border-bottom:1px solid var(--grid);padding:20px 28px}
-header h1{margin:0 0 6px;font-size:24px}
-header p{margin:4px 0;color:var(--text-secondary);max-width:980px}
-.aviso{background:var(--aviso);border-left:4px solid var(--aviso-borda);padding:8px 12px;margin-top:10px;font-size:14px;max-width:980px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:20px 28px;max-width:1500px;margin:0 auto}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.filtros{order:-1}}
-.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:14px 16px}
-.filtros{position:sticky;top:12px;align-self:start}
-.filtros h2,.bloco h2{font-size:16px;margin:0 0 10px}
-.filtros label{display:block;font-size:13px;color:var(--text-secondary);margin:10px 0 3px}
-.filtros select,.filtros input{width:100%;padding:7px 8px;border:1px solid var(--grid);border-radius:6px;background:var(--surface-1);color:var(--text-primary);font:inherit;font-size:14px}
-.filtros .nivel{margin-top:14px;font-size:13px;color:var(--text-secondary)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
-.kpi .rot{font-size:13px;color:var(--text-secondary)}
-.kpi .val{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
-.kpi .sub{font-size:13px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
-.bloco{margin-bottom:16px}
-.cenarios{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
-.cenarios button{border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
-.cenarios button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.desc-cen{font-size:13px;color:var(--text-secondary);min-height:20px}
-.destaque{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
-.destaque .faixa{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.barra{position:relative;height:14px;background:var(--grid);border-radius:7px;margin-top:6px}
-.barra i{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:var(--text-primary)}
-.sankey svg text{fill:var(--text-primary);font:12px system-ui,sans-serif}
-.sankey svg text.sec{fill:var(--text-secondary);font-size:11px}
-.sankey .lk{fill-opacity:.42;transition:fill-opacity .12s}
-.sankey .lk:hover,.sankey .lk.on{fill-opacity:.85}
-.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-secondary);margin-top:6px}
+/* VOICE trabalho: editoria de gráficos de jornal, para o público geral
+   IDEA o mapa de transferência de votos da noite da apuração
+   PICTURE o Sankey do lugar escolhido, desenhado em tamanho real, na ordem do 2º turno
+   COLOUR fundo branco; tinta quase preta; Lula laranja, Flávio azul, outros verde-água; branco/nulo e abstenção em cinzas
+   TYPE Figtree 800 nos títulos + Figtree no texto
+   LAYOUT laptop: achado no topo, cartões, hipótese e Sankey à esquerda, filtros à direita; celular: título, lugar, filtros recolhidos, hipótese, Sankey */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f4f2;--ink:#161616;--ink2:#5c5c5c;--rule:#e2e2e0;--accent:#257de0;
+  --lula:#f47230;--flavio:#257de0;--outros:#00b894;--bn:#b9b9b9;--abst:#7c7c7c;--aviso:#fff6e0;--aviso2:#e0a100}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;
+  --accent:#338ced;--lula:#e76624;--flavio:#338ced;--outros:#00a888;--bn:#5e5e5e;--abst:#8c8c8c;--aviso:#2a2416;--aviso2:#d28e05}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121314;--bg2:#1b1c1e;--ink:#eeeeee;--ink2:#a4a4a4;--rule:#2f3033;--accent:#338ced;
+  --lula:#e76624;--flavio:#338ced;--outros:#00a888;--bn:#5e5e5e;--abst:#8c8c8c;--aviso:#2a2416;--aviso2:#d28e05}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+header{padding-block:28px 18px;border-bottom:1px solid var(--rule)}
+h1{font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.lead{font-size:17px;max-width:70ch;margin:0;color:var(--ink)}
+.aviso{background:var(--aviso);border-left:4px solid var(--aviso2);padding:8px 12px;margin-top:14px;font-size:15px;max-width:96ch}
+.lugarbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:8px;font-size:15px}
+.lugarbar strong{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;padding-block:22px 40px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.filtros{order:-1}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:22px}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi .rot{font-size:14px;color:var(--ink2)}
+.kpi .val{font-size:clamp(20px,2vw,26px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .sub{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.kpi.lula .val{color:var(--lula)} .kpi.flavio .val{color:var(--flavio)}
+h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;line-height:1.2}
+.secao{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:26px}
+.sub2{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.hip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hip button{min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:22px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
+.hip button:hover{border-color:var(--ink2)}
+.hip button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.hip button:focus-visible,.lk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eixo{position:relative;height:74px;margin:14px 8px 4px}
+.eixo .linha{position:absolute;left:0;right:0;top:30px;height:2px;background:var(--rule)}
+.eixo .pt{position:absolute;top:22px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--ink2)}
+.eixo .pt.on{background:var(--lula);border-color:var(--lula);width:22px;height:22px;margin-left:-11px;top:20px}
+.eixo .rt{position:absolute;top:48px;font-size:13px;color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+.eixo .rt.on{color:var(--ink);font-weight:600}
+.eixo .tt{position:absolute;top:0;font-size:13px;color:var(--ink2);white-space:nowrap}
+.fig{position:relative}
+.fig svg text{font:14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig svg text.v{fill:var(--ink2);font-size:13px}
+.lk{fill-opacity:.42;transition:fill-opacity .12s;cursor:pointer}
+.lk:hover,.lk.on,.lk:focus{fill-opacity:.88}
+.fig.foco .lk:not(.on){fill-opacity:.14}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:6px}
 .legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-#dica{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;max-width:320px;z-index:9}
-.filme h3{margin:14px 0 4px;font-size:15px}
-.filme p{margin:4px 0}
-.obs{color:var(--text-primary)} .est{color:var(--text-primary)}
-.tag{display:inline-block;font-size:11px;border:1px solid var(--grid);border-radius:4px;padding:0 5px;margin-right:6px;color:var(--text-secondary);vertical-align:1px}
-table{border-collapse:collapse;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--grid);padding:4px 8px;text-align:right}
+#dica{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:320px;z-index:9}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--ink2);vertical-align:1px;white-space:nowrap}
+.tag.of{border-color:var(--ink)} .tag.es{border-style:dashed}
+.filme{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 32px;align-items:start}
+.filme article h3{font-size:17px;margin:0 0 4px}
+.filme p{margin:4px 0 8px}
+.es-l{list-style:none;padding:0;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.es-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--rule);padding:3px 0}
+.es-l li span:last-child{white-space:nowrap}
+.es-l li.tot{font-weight:600;border-bottom:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:right;vertical-align:top}
+th{font-weight:600}
 th:first-child,td:first-child{text-align:left}
-details summary{cursor:pointer;font-weight:600}
-.nota{font-size:13px;color:var(--text-secondary)}
-footer{padding:10px 28px 30px;color:var(--text-secondary);font-size:13px;max-width:1500px;margin:0 auto}
-.carregando{opacity:.5}
+td small{display:block;color:var(--ink2);font-size:12px;white-space:nowrap}
+details>summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.filtros{align-self:start;position:sticky;top:56px}
+.filtros .caixa{border:1px solid var(--rule);background:var(--bg2);padding:12px 14px;border-radius:8px}
+.filtros label{display:block;font-size:14px;color:var(--ink2);margin:10px 0 3px}
+.filtros select{width:100%;min-height:44px;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.filtros .nivel{margin-top:12px;font-size:14px;color:var(--ink2)}
+@media (max-width:900px){.filtros{position:static}}
+footer{border-top:1px solid var(--rule);padding-block:16px 40px;color:var(--ink2);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){table{font-size:13px}th,td{padding:5px 4px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.lk{transition:none}}
 </style>
 </head>
 <body>
-<div class="viz-root">
-<header>
-  <h1>Do 1º ao 2º turno: para onde foram os votos?</h1>
-  <p>Eleição presidencial de 2026 — 1º turno em 04/10 e 2º turno em 25/10. Lula ganhou 10,4 milhões de votos entre os turnos e Flávio Bolsonaro, 3,7 milhões. De onde vieram?</p>
-  <p>Os <strong>números oficiais</strong> (TSE) mostram quanto cada opção teve em cada turno. Os <strong>fluxos</strong> do diagrama — quantos eleitores de um candidato foram para outro — são <strong>estimativas</strong> de um modelo estatístico, porque o voto é secreto e ninguém sabe em quem cada pessoa votou.</p>
-  <div class="aviso"><strong>Como ler:</strong> o diagrama mostra uma reconstrução compatível com os resultados, não trajetórias de pessoas. Parte dela depende de uma hipótese — quantas pessoas trocaram de "votou" para "não votou" entre os turnos. Escolha a hipótese nos botões e veja o que muda. Os fluxos são estimados para o Brasil, as regiões e os estados; para município, zona e seção, o painel mostra só os números oficiais.</div>
-</header>
-<div class="layout">
+<header class="band"><div class="wrap">
+  <h1>Lula ganhou 10,4 milhões de votos entre os turnos; Flávio, 3,7 milhões. De onde vieram?</h1>
+  <p class="lead">Eleição presidencial de 2026, 1º turno em 4/10 e 2º em 25/10. Os totais de cada turno são <strong>oficiais</strong> (TSE). Os fluxos entre eles são <strong>estimativas</strong>: o voto é secreto e ninguém sabe em quem cada pessoa votou. <a href="metodologia.html">Como os números foram calculados</a>.</p>
+  <p class="aviso">Parte da história depende de uma hipótese — quantas pessoas trocaram entre votar e não votar de um turno para o outro. Escolha a hipótese e veja o que muda. Os fluxos são estimados para o Brasil, as regiões e os estados; para município, zona e seção, o painel mostra só números oficiais.</p>
+</div></header>
+<div class="lugarbar band"><div class="wrap" id="lugarbar" aria-live="polite"></div></div>
+<div class="band"><div class="wrap grid">
 <main>
-  <section class="cards" id="cards" aria-live="polite"></section>
-  <section class="card bloco">
-    <h2>Hipótese sobre quem deixou de votar ou passou a votar</h2>
-    <div class="cenarios" id="cenarios" role="group" aria-label="Cenários"></div>
-    <div class="desc-cen" id="descCen"></div>
+  <section class="cards" id="cards" aria-label="Números oficiais do lugar escolhido"></section>
+
+  <section class="secao" aria-labelledby="tHip">
+    <h2 id="tHip">Hipótese: quantos trocaram entre votar e não votar?</h2>
+    <div class="hip" id="hip" role="group" aria-label="Hipóteses"></div>
+    <p class="sub2" id="descHip"></p>
   </section>
-  <section class="card bloco" id="destaque"></section>
-  <section class="card bloco">
-    <h2 id="tituloSankey">Fluxos estimados</h2>
-    <div class="nota" id="notaSankey"></div>
-    <div class="sankey" id="sankey"></div>
+
+  <section class="secao" aria-labelledby="tFaixa">
+    <h2 id="tFaixa">O que muda com a hipótese</h2>
+    <p class="sub2" id="faixaTxt"></p>
+    <div class="eixo" id="eixo" aria-hidden="true"></div>
+  </section>
+
+  <section class="secao" aria-labelledby="tSankey">
+    <h2 id="tSankey">Fluxos estimados</h2>
+    <p class="sub2" id="notaSankey"></p>
+    <div class="fig" id="fig"></div>
     <div class="legenda">
-      <span style="--c:var(--s-flavio)">Flávio Bolsonaro</span><span style="--c:var(--s-lula)">Lula</span><span style="--c:var(--s-outros)">Outros candidatos (1º turno)</span>
-      <span style="--c:var(--s-bn)">Branco e nulo</span><span style="--c:var(--s-abst)">Não votou</span>
+      <span style="--c:var(--lula)">Lula</span><span style="--c:var(--flavio)">Flávio Bolsonaro</span><span style="--c:var(--outros)">Outros candidatos (1º turno)</span>
+      <span style="--c:var(--bn)">Branco e nulo</span><span style="--c:var(--abst)">Não votou</span>
     </div>
-    <p class="nota">Passe o mouse (ou toque) num fluxo para ver o valor estimado e a faixa compatível com os dados.</p>
+    <p class="sub2">Passe o mouse, toque ou navegue com Tab por um fluxo para ver a estimativa e a faixa compatível com os dados. Clique num nó para destacar só os fluxos dele.</p>
   </section>
-  <section class="card bloco filme" id="filme"></section>
-  <section class="card bloco">
-    <details><summary>Tabela dos fluxos estimados</summary><div id="tabela"></div></details>
+
+  <section class="secao" aria-labelledby="tFilme">
+    <h2 id="tFilme">O filme entre os turnos</h2>
+    <p class="sub2" id="filmeSub"></p>
+    <div class="filme" id="filme"></div>
   </section>
-  <section class="card bloco">
-    <details><summary>Como os números foram calculados</summary>
-      <div class="nota" id="metodo"></div>
-    </details>
+
+  <section class="secao">
+    <details id="detTab"><summary>Tabela dos fluxos estimados</summary><div class="scroll" id="tabela"></div></details>
   </section>
+  <p class="sr" id="anuncio" aria-live="polite"></p>
 </main>
-<aside class="filtros card">
-  <h2>Escolha o lugar</h2>
-  <label for="selRegiao">Região</label><select id="selRegiao"></select>
-  <label for="selUF">Estado</label><select id="selUF"></select>
-  <label for="selMun">Município</label><select id="selMun" disabled></select>
-  <label for="selZona">Zona eleitoral</label><select id="selZona" disabled></select>
-  <label for="selSecao">Seção</label><select id="selSecao" disabled></select>
-  <div class="nivel" id="nivel"></div>
+<aside class="filtros" aria-label="Escolha do lugar">
+  <details id="detFiltros" open><summary>Escolha o lugar</summary>
+  <div class="caixa">
+    <label for="selRegiao">Região</label><select id="selRegiao"></select>
+    <label for="selUF">Estado</label><select id="selUF"></select>
+    <label for="selMun">Município</label><select id="selMun" disabled></select>
+    <label for="selZona">Zona eleitoral</label><select id="selZona" disabled></select>
+    <label for="selSecao">Seção</label><select id="selSecao" disabled></select>
+    <div class="nivel" id="nivel"></div>
+  </div></details>
 </aside>
-</div>
-<footer id="rodape"></footer>
-<div id="dica" role="tooltip"></div>
-</div>
+</div></div>
+<footer class="band"><div class="wrap" id="rodape"></div></footer>
+<div id="dica" role="tooltip" hidden></div>
 <script src="dados/resumo.js"></script>
 <script>
+{
 "use strict";
 const R = window.RESUMO;
-const ORI = R.origens, DES = R.destinos;
-const NOME = {flavio:"Flávio", lula:"Lula", cury:"Cury", renan:"Renan", caiado:"Caiado", zema:"Zema", outros:"Outros 6", branco:"Branco", nulo:"Nulo", abstencao:"Não votou"};
-const NOME_LONGO = {flavio:"Flávio Bolsonaro", lula:"Lula", cury:"Augusto Cury", renan:"Renan Santos", caiado:"Ronaldo Caiado", zema:"Zema", outros:"outros 6 candidatos", branco:"voto em branco", nulo:"voto nulo", abstencao:"abstenção"};
-const GRUPO = {flavio:"flavio", lula:"lula", cury:"outros", renan:"outros", caiado:"outros", zema:"outros", outros:"outros", branco:"bn", nulo:"bn", abstencao:"abst"};
+const ORI = R.origens, DES = R.destinos;                 // ordem dos dados
+const ORD_O = [1, 0, 2, 3, 4, 5, 6, 7, 8, 9];             // exibição: Lula, Flávio, Cury, Renan, Caiado, Zema, outros, branco, nulo, não votou
+const ORD_D = [1, 0, 2, 3, 4];                            // exibição: Lula, Flávio, branco, nulo, não votou
+const NO = {flavio:"Flávio", lula:"Lula", cury:"Cury", renan:"Renan", caiado:"Caiado", zema:"Zema", outros:"Outros 6", branco:"Branco", nulo:"Nulo", abstencao:"Não votou no 1º turno"};
+const ND = {flavio:"Flávio", lula:"Lula", branco:"Branco", nulo:"Nulo", abstencao:"Não votou no 2º turno"};
+const LONGO = {flavio:"Flávio Bolsonaro", lula:"Lula", cury:"Augusto Cury", renan:"Renan Santos", caiado:"Ronaldo Caiado", zema:"Zema", outros:"outros 6 candidatos", branco:"voto em branco", nulo:"voto nulo", abstencao:"quem não votou"};
+const COR = {flavio:"flavio", lula:"lula", cury:"outros", renan:"outros", caiado:"outros", zema:"outros", outros:"outros", branco:"bn", nulo:"bn", abstencao:"abst"};
 const nf = new Intl.NumberFormat("pt-BR");
 const fmt = x => nf.format(Math.round(x));
-const mi = x => Math.abs(x) >= 1e6 ? (x / 1e6).toLocaleString("pt-BR", {maximumFractionDigits: 2, minimumFractionDigits: 2}) + " milhões" : fmt(x);
-const pct = (a, b) => b > 0 ? (100 * a / b).toLocaleString("pt-BR", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + "%" : "–";
-const sinal = x => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x));
-const est = {regiao: "", uf: "", mun: "", zona: "", secao: "", cenario: "principal"};
+const mi = x => Math.abs(x) >= 1e6 ? (x / 1e6).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " mi" : fmt(x);
+const pct = (a, b) => b > 0 ? (100 * a / b).toLocaleString("pt-BR", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%" : "–";
+const sn = x => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const est = {regiao: "", uf: "", mun: "", zona: "", secao: "", hip: "principal", foco: -1};
 window.DADOS_UF = window.DADOS_UF || {};
 
-// ---------- dados ----------
 function carregarUF(u) {
   return new Promise((ok, erro) => {
     if (window.DADOS_UF[u]) return ok(window.DADOS_UF[u]);
     const s = document.createElement("script");
     s.src = "dados/uf_" + u + ".js";
     s.onload = () => ok(window.DADOS_UF[u]);
-    s.onerror = () => erro(new Error("não foi possível carregar " + u));
+    s.onerror = () => erro(new Error(u));
     document.head.appendChild(s);
   });
 }
-function unidadeSankey() {
-  if (est.uf) return {chave: "UF:" + est.uf, ...R.unidades["UF:" + est.uf]};
-  if (est.regiao) return {chave: "R:" + est.regiao, ...R.unidades["R:" + est.regiao]};
-  return {chave: "BR", ...R.unidades.BR};
+function unidade() {
+  if (est.uf) return R.unidades["UF:" + est.uf];
+  if (est.regiao) return R.unidades["R:" + est.regiao];
+  return R.unidades.BR;
 }
-// soma das seções (linha: [secao, idxLocal, aptos1, 10 origens, aptos2, 5 destinos])
+const nivelU = U => U.nivel === "pais" ? "Brasil e exterior" : U.nome === "Exterior" ? "Exterior" : U.nivel === "regiao" ? "região " + U.nome : U.nome + " (estado)";
 function somar(linhas) {
   const t1 = new Array(10).fill(0), t2 = new Array(5).fill(0); let a1 = 0, a2 = 0;
   for (const r of linhas) { a1 += r[2]; for (let i = 0; i < 10; i++) t1[i] += r[3 + i]; a2 += r[13]; for (let j = 0; j < 5; j++) t2[j] += r[14 + j]; }
   return {t1, t2, aptos1: a1, aptos2: a2, secoes: linhas.length};
 }
 function observado() {
-  const U = unidadeSankey();
-  if (!est.mun) return {nome: U.nome, nivel: U.nivel, t1: U.t1, t2: U.t2, aptos1: U.aptos1, aptos2: U.aptos2, secoes: U.secoes};
+  const U = unidade();
+  if (!est.mun) return {nome: nivelU(U), t1: U.t1, t2: U.t2, aptos1: U.aptos1, aptos2: U.aptos2, secoes: U.secoes, nivel: U.nivel};
   const D = window.DADOS_UF[est.uf]; if (!D) return null;
   const mun = D.m.find(x => String(x[0]) === est.mun);
   let zonas = mun[2]; if (est.zona) zonas = zonas.filter(z => String(z[0]) === est.zona);
   let linhas = zonas.flatMap(z => z[1]); if (est.secao) linhas = linhas.filter(r => String(r[0]) === est.secao);
   let nome = mun[1] + " (" + est.uf + ")";
-  if (est.zona) nome += " · zona " + est.zona;
-  if (est.secao) nome += " · seção " + est.secao + (linhas[0] && D.locais[linhas[0][1]] ? " — " + D.locais[linhas[0][1]] : "");
+  if (est.zona) nome += ", zona " + est.zona;
+  if (est.secao) nome += ", seção " + est.secao + (linhas[0] && D.locais[linhas[0][1]] ? ", " + D.locais[linhas[0][1]] : "");
   return {nome, nivel: est.secao ? "seção" : est.zona ? "zona" : "município", ...somar(linhas)};
 }
 
 // ---------- filtros ----------
-const $ = id => document.getElementById(id);
 function opcoes(sel, itens, vazio) {
-  sel.innerHTML = (vazio ? `<option value="">${vazio}</option>` : "") + itens.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  sel.innerHTML = (vazio ? `<option value="">${esc(vazio)}</option>` : "") + itens.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
 }
 function montarFiltros() {
   opcoes($("selRegiao"), R.regioes.map(r => [r, r]), "Brasil e exterior (todas)");
@@ -177,6 +221,7 @@ function montarFiltros() {
   $("selMun").onchange = e => { est.mun = e.target.value; est.zona = est.secao = ""; atualizarZonas(); render(); };
   $("selZona").onchange = e => { est.zona = e.target.value; est.secao = ""; atualizarSecoes(); render(); };
   $("selSecao").onchange = e => { est.secao = e.target.value; render(); };
+  if (window.matchMedia && matchMedia("(max-width:900px)").matches) $("detFiltros").open = false;
 }
 function atualizarUFs() {
   const ufs = Object.entries(R.ufs).filter(([u, v]) => !est.regiao || v.regiao === est.regiao).sort((a, b) => a[1].nome.localeCompare(b[1].nome, "pt-BR"));
@@ -187,12 +232,9 @@ function atualizarUFs() {
 async function atualizarMun() {
   const s = $("selMun");
   if (!est.uf) { opcoes(s, [], "Escolha um estado"); s.disabled = true; atualizarZonas(); return; }
-  s.disabled = true; opcoes(s, [], "Carregando…"); document.body.classList.add("carregando");
-  try {
-    const D = await carregarUF(est.uf);
-    opcoes(s, D.m.map(x => [x[0], x[1]]), "Todo o estado"); s.disabled = false;
-  } catch (e) { opcoes(s, [], "Dados indisponíveis"); }
-  document.body.classList.remove("carregando");
+  s.disabled = true; opcoes(s, [], "Carregando…");
+  try { const D = await carregarUF(est.uf); opcoes(s, D.m.map(x => [x[0], x[1]]), "Todo o estado"); s.disabled = false; }
+  catch (e) { opcoes(s, [], "Dados indisponíveis"); }
   atualizarZonas();
 }
 function atualizarZonas() {
@@ -209,126 +251,165 @@ function atualizarSecoes() {
   opcoes(s, z[1].map(r => [r[0], "Seção " + r[0] + (D.locais[r[1]] ? " — " + D.locais[r[1]] : "")]), "Toda a zona"); s.disabled = false;
 }
 
-// ---------- cartões ----------
-function render() {
-  const o = observado(), U = unidadeSankey();
-  if (!o) return;
-  const c1 = o.aptos1 - o.t1[9], c2 = o.aptos2 - o.t2[4];
-  const outros = o.t1[2] + o.t1[3] + o.t1[4] + o.t1[5] + o.t1[6];
-  const kpi = (rot, val, sub) => `<div class="card kpi"><div class="rot">${rot}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
-  $("cards").innerHTML =
-    kpi("Lugar", `<span style="font-size:17px">${o.nome}</span>`, `${fmt(o.secoes)} seções · números oficiais do TSE`) +
-    kpi("Lula", fmt(o.t2[1]), `1º turno: ${fmt(o.t1[1])} · <strong>${sinal(o.t2[1] - o.t1[1])}</strong>`) +
-    kpi("Flávio Bolsonaro", fmt(o.t2[0]), `1º turno: ${fmt(o.t1[0])} · <strong>${sinal(o.t2[0] - o.t1[0])}</strong>`) +
-    kpi("Outros candidatos (1º turno)", fmt(outros), `${pct(outros, c1)} dos votantes do 1º turno`) +
-    kpi("Branco e nulo", fmt(o.t2[2] + o.t2[3]), `1º turno: ${fmt(o.t1[7] + o.t1[8])}`) +
-    kpi("Não votaram", fmt(o.t2[4]), `1º turno: ${fmt(o.t1[9])} · ${pct(o.t2[4], o.aptos2)} dos aptos no 2º`) +
-    kpi("Compareceram", fmt(c2), `1º turno: ${fmt(c1)} · ${sinal(c2 - c1)}`);
-  // cenários
-  $("cenarios").innerHTML = R.cenarios.map(c => `<button type="button" data-id="${c.id}" aria-pressed="${c.id === est.cenario}">${c.nome}</button>`).join("");
-  $("cenarios").querySelectorAll("button").forEach(b => b.onclick = () => { est.cenario = b.dataset.id; render(); });
-  $("descCen").textContent = R.cenarios.find(c => c.id === est.cenario).descricao;
-  destaque(U);
-  const F = U.fluxos[est.cenario];
-  $("tituloSankey").textContent = "Fluxos estimados — " + U.nome;
-  $("notaSankey").innerHTML = est.mun ? `<span class="tag">nota</span>Os fluxos são estimados para o estado (${U.nome}). Para ${o.nome}, os cartões acima e o primeiro parágrafo de cada bloco abaixo trazem só números oficiais.` :
-    `<span class="tag">estimado</span>Somas das estimativas estaduais. As barras da esquerda e da direita são os totais oficiais de cada turno.`;
-  sankey(F, U);
-  filme(o, U, F);
-  tabela(F, U);
-  $("nivel").textContent = est.mun ? "Nível escolhido: " + o.nivel + " — números oficiais." : "Nível escolhido: " + (U.nivel === "pais" ? "Brasil" : U.nivel === "regiao" ? "região" : "estado") + " — números oficiais e fluxos estimados.";
-}
-function destaque(U) {
-  const v = R.cenarios.map(c => U.fluxos[c.id][9][1]);
-  const lo = Math.min(...v), hi = Math.max(...v), atual = U.fluxos[est.cenario][9][1];
-  const pos = hi > lo ? 100 * (atual - lo) / (hi - lo) : 50;
-  const ganho = U.t2[1] - U.t1[1];
-  $("destaque").innerHTML = `<h2>O que depende da hipótese</h2>
-    <div class="destaque"><div class="faixa">${mi(lo)} a ${mi(hi)}</div>
-    <div>é a faixa, entre as hipóteses, de quantos votos de Lula no 2º turno (${U.nome}) viriam de quem <strong>não votou</strong> no 1º turno. Neste cenário: <strong>${mi(atual)}</strong>. O ganho líquido de Lula (${sinal(ganho)}) é oficial e não muda; o que muda é quanto dele foi mobilização de quem não votava e quanto foi conversão de quem votava em outra opção.</div></div>
-    <div class="barra" aria-hidden="true"><i style="left:calc(${pos}% - 2px)"></i></div>`;
+// ---------- hipóteses ----------
+function montarHipoteses() {
+  $("hip").innerHTML = R.cenarios.map(c => `<button type="button" data-id="${esc(c.id)}" aria-pressed="false">${esc(c.nome)}</button>`).join("");
+  $("hip").querySelectorAll("button").forEach(b => b.onclick = () => { est.hip = b.dataset.id; render(true); });
 }
 
-// ---------- Sankey ----------
-function sankey(F, U) {
-  const W = 760, H = 560, x0 = 150, x1 = 590, gap = 6, nw = 14, topo = 34, util = H - 90;
+// ---------- render ----------
+function render(anunciar) {
+  const o = observado(), U = unidade();
+  if (!o) return;
+  const F = U.fluxos[est.hip];
+  $("hip").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === est.hip)));
+  $("descHip").textContent = R.cenarios.find(c => c.id === est.hip).descricao;
+  $("lugarbar").innerHTML = `Lugar: <strong>${esc(o.nome)}</strong>` + (est.mun ? ` · números oficiais deste lugar; fluxos estimados de <strong>${esc(nivelU(U))}</strong>` : ` · números oficiais e fluxos estimados`);
+  cartoes(o);
+  faixa(U);
+  $("tSankey").textContent = "Fluxos estimados — " + nivelU(U);
+  $("notaSankey").innerHTML = (est.mun ? `<span class="tag">atenção</span>Os fluxos são do estado inteiro, não de ${esc(o.nome)}. ` : "") +
+    `<span class="tag es">estimado</span>As barras dos dois lados são os totais oficiais de cada turno; as faixas entre elas são estimadas. Nós na ordem do 2º turno.`;
+  desenhar();
+  filme(o, U, F);
+  tabela(F, U);
+  $("nivel").textContent = est.mun ? "Nível: " + o.nivel + " — números oficiais." : "Nível: " + nivelU(U) + " — números oficiais e fluxos estimados.";
+  if (anunciar) $("anuncio").textContent = `Hipótese ${R.cenarios.find(c => c.id === est.hip).nome}: votos de Lula vindos de quem não votou no 1º turno, ${mi(F[9][1])}.`;
+}
+function cartoes(o) {
+  const c1 = o.aptos1 - o.t1[9], c2 = o.aptos2 - o.t2[4], outros = o.t1[2] + o.t1[3] + o.t1[4] + o.t1[5] + o.t1[6];
+  const k = (cl, rot, val, sub) => `<div class="kpi ${cl}"><div class="rot">${rot}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  $("cards").innerHTML =
+    k("lula", "Lula, 2º turno", fmt(o.t2[1]), `1º turno: ${fmt(o.t1[1])} · <strong>${sn(o.t2[1] - o.t1[1])}</strong>`) +
+    k("flavio", "Flávio Bolsonaro, 2º turno", fmt(o.t2[0]), `1º turno: ${fmt(o.t1[0])} · <strong>${sn(o.t2[0] - o.t1[0])}</strong>`) +
+    k("", "Outros candidatos, 1º turno", fmt(outros), `${pct(outros, c1)} dos votantes`) +
+    k("", "Branco e nulo, 2º turno", fmt(o.t2[2] + o.t2[3]), `1º turno: ${fmt(o.t1[7] + o.t1[8])}`) +
+    k("", "Não votaram, 2º turno", fmt(o.t2[4]), `1º turno: ${fmt(o.t1[9])} · ${sn(o.t2[4] - o.t1[9])}`) +
+    k("", "Compareceram, 2º turno", fmt(c2), `${pct(c2, o.aptos2)} dos aptos · 1º: ${pct(c1, o.aptos1)}`);
+}
+function faixa(U) {
+  const pts = R.cenarios.map(c => ({id: c.id, nome: c.nome, v: U.fluxos[c.id][9][1]}));
+  const lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v)), at = U.fluxos[est.hip][9][1];
+  $("faixaTxt").innerHTML = `Votos de Lula no 2º turno vindos de quem <strong>não votou</strong> no 1º turno (${esc(nivelU(U))}): de <strong>${mi(lo)}</strong> a <strong>${mi(hi)}</strong> entre as cinco hipóteses; <strong>${mi(at)}</strong> na escolhida. O ganho líquido de Lula (${sn(U.t2[1] - U.t1[1])}) é oficial e não muda; muda quanto dele veio de quem não votava e quanto de quem votava em outra opção.`;
+  const X = v => hi > lo ? 4 + 92 * (v - lo) / (hi - lo) : 50;
+  let h = `<div class="linha"></div><span class="tt" style="left:0">${mi(lo)}</span><span class="tt" style="right:0">${mi(hi)}</span>`;
+  pts.forEach((p, k) => { const on = p.id === est.hip; h += `<span class="pt${on ? " on" : ""}" style="left:${X(p.v)}%"></span>` + (on ? `<span class="rt on" style="left:${X(p.v)}%;transform:translateX(${X(p.v) < 15 ? "-12px" : X(p.v) > 85 ? "calc(-100% + 12px)" : "-50%"})">${esc(p.nome)}</span>` : ""); });
+  $("eixo").innerHTML = h;
+}
+
+// ---------- Sankey (escala comum nas duas pontas, ordem do 2º turno) ----------
+function desenhar() {
+  const U = unidade(), F = U.fluxos[est.hip], fig = $("fig");
+  const W = Math.max(fig.clientWidth, 320), estreito = W < 560;
+  const H = estreito ? 640 : 660, topo = 28, base = 40;
+  const x0 = estreito ? 92 : 150, x1 = W - (estreito ? 98 : 160), nw = 14, gap = 8;
   const totO = F.map(r => r.reduce((a, b) => a + b, 0)), totD = DES.map((_, j) => F.reduce((a, r) => a + r[j], 0));
   const total = totO.reduce((a, b) => a + b, 0);
-  const eo = (util - gap * 9) / total, ed = (util - gap * 4) / total;
-  let y = topo; const yo = totO.map(v => { const r = y; y += v * eo + gap; return r; });
-  y = topo; const yd = totD.map(v => { const r = y; y += v * ed + gap; return r; });
-  const sc = (c, p = 14) => { const o = []; for (const v of c) o.push(o.length ? Math.max(v, o[o.length - 1] + p) : v); return o; };
-  const lo_ = sc(totO.map((v, i) => yo[i] + v * eo / 2 + 4)), ld_ = sc(totD.map((v, j) => yd[j] + v * ed / 2 + 4));
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Diagrama de fluxos do 1º para o 2º turno, ${U.nome}">`;
-  s += `<text class="sec" x="${x0 + nw}" y="20" text-anchor="end">1º turno</text><text class="sec" x="${x1}" y="20">2º turno</text>`;
+  const k = (H - topo - base - gap * 9) / total;                  // mesma escala dos dois lados
+  const gapD = (H - topo - base - total * k) / 4;
+  let y = topo; const yo = []; ORD_O.forEach(i => { yo[i] = y; y += totO[i] * k + gap; });
+  y = topo; const yd = []; ORD_D.forEach(j => { yd[j] = y; y += totD[j] * k + gapD; });
+  const afasta = (idx, ys, tots) => {          // rótulos a 31 px uns dos outros, o mais perto possível do centro do nó
+    const cen = idx.map(i => ys[i] + tots[i] * k / 2), pos = [];
+    const d = n => (estreito && n === idx.length - 1) ? 46 : 31;   // o último ("Não votou") tem 3 linhas na tela estreita
+    cen.forEach((c, n) => pos.push(n ? Math.max(c, pos[n - 1] + d(n)) : c));
+    for (let n = pos.length - 1; n >= 0; n--) pos[n] = Math.min(pos[n], n === pos.length - 1 ? cen[n] : pos[n + 1] - d(n + 1));
+    for (let n = 1; n < pos.length; n++) pos[n] = Math.max(pos[n], pos[n - 1] + d(n));
+    const out = {}; idx.forEach((i, n) => out[i] = pos[n]); return out; };
+  const lo_ = afasta(ORD_O, yo, totO), ld_ = afasta(ORD_D, yd, totD);
   const oo = [...yo], od = [...yd];
-  ORI.forEach((o, i) => DES.forEach((d, j) => {
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fluxos estimados do 1º para o 2º turno, ${esc(nivelU(U))}">`;
+  s += `<text class="v" x="${x0 + nw}" y="16" text-anchor="end">1º turno</text><text class="v" x="${x1}" y="16">2º turno</text>`;
+  ORD_O.forEach(i => ORD_D.forEach(j => {
     const v = F[i][j]; if (v <= 0) return;
-    const ho = v * eo, hd = v * ed, ya = oo[i], yb = od[j], xa = x0 + nw, xb = x1, xm = (xa + xb) / 2;
-    s += `<path class="lk" data-i="${i}" data-j="${j}" fill="var(--s-${GRUPO[o]})" d="M${xa},${ya} C${xm},${ya} ${xm},${yb} ${xb},${yb} L${xb},${yb + hd} C${xm},${yb + hd} ${xm},${ya + ho} ${xa},${ya + ho} Z"/>`;
-    oo[i] += ho; od[j] += hd;
+    const h = v * k, ya = oo[i], yb = od[j], xa = x0 + nw, xb = x1, xm = (xa + xb) / 2;
+    s += `<path class="lk" tabindex="0" data-i="${i}" data-j="${j}" fill="var(--${COR[ORI[i]]})" aria-label="${esc(LONGO[ORI[i]])} para ${esc(ND[DES[j]])}: ${fmt(v)}" d="M${xa},${ya} C${xm},${ya} ${xm},${yb} ${xb},${yb} L${xb},${yb + h} C${xm},${yb + h} ${xm},${ya + h} ${xa},${ya + h} Z"/>`;
+    oo[i] += h; od[j] += h;
   }));
-  ORI.forEach((o, i) => {
-    s += `<rect x="${x0}" y="${yo[i]}" width="${nw}" height="${Math.max(totO[i] * eo, 1)}" rx="2" fill="var(--s-${GRUPO[o]})"/>`;
-    s += `<text x="${x0 - 6}" y="${lo_[i]}" text-anchor="end">${NOME[o]} <tspan class="sec">${mi(U.t1[i])}</tspan></text>`;
+  const rot = (txt, val, x, y, anc, cy) => {
+    let r = "";
+    if (Math.abs(y - cy) > 3) r += `<path d="M${anc === "end" ? x + 3 : x - 3},${y - 4} L${anc === "end" ? x + 6 : x - 6},${cy}" stroke="var(--ink2)" fill="none"/>`;
+    if (txt.startsWith("Não votou") && estreito)
+      return r + `<text x="${x}" y="${y - 10}" text-anchor="${anc}">Não votou</text><text class="v" x="${x}" y="${y + 5}" text-anchor="${anc}">${esc(txt.replace("Não votou ", ""))}</text><text class="v" x="${x}" y="${y + 20}" text-anchor="${anc}">${esc(val)}</text>`;
+    const [l1, l2] = txt.startsWith("Não votou") ? ["Não votou", txt.replace("Não votou ", "") + " · " + val] : [txt, val];
+    return r + `<text x="${x}" y="${y - 2}" text-anchor="${anc}">${esc(l1)}</text><text class="v" x="${x}" y="${y + 13}" text-anchor="${anc}">${esc(l2)}</text>`;
+  };
+  ORD_O.forEach(i => {
+    s += `<rect class="no" data-o="${i}" x="${x0}" y="${yo[i]}" width="${nw}" height="${Math.max(totO[i] * k, 1.5)}" rx="2" fill="var(--${COR[ORI[i]]})" style="cursor:pointer"/>`;
+    s += rot(NO[ORI[i]], mi(U.t1[i]), x0 - 8, lo_[i], "end", yo[i] + totO[i] * k / 2);
   });
-  DES.forEach((d, j) => {
-    s += `<rect x="${x1}" y="${yd[j]}" width="${nw}" height="${Math.max(totD[j] * ed, 1)}" rx="2" fill="var(--s-${GRUPO[d]})"/>`;
-    s += `<text x="${x1 + nw + 6}" y="${ld_[j]}">${NOME[d]} <tspan class="sec">${mi(U.t2[j])}</tspan></text>`;
+  ORD_D.forEach(j => {
+    s += `<rect x="${x1}" y="${yd[j]}" width="${nw}" height="${Math.max(totD[j] * k, 1.5)}" rx="2" fill="var(--${COR[DES[j]]})"/>`;
+    s += rot(ND[DES[j]], mi(U.t2[j]), x1 + nw + 8, ld_[j], "start", yd[j] + totD[j] * k / 2);
   });
-  s += "</svg>";
-  $("sankey").innerHTML = s;
+  fig.innerHTML = s + "</svg>";
+  fig.classList.toggle("foco", est.foco >= 0);
   const dica = $("dica");
-  $("sankey").querySelectorAll(".lk").forEach(p => {
+  fig.querySelectorAll(".lk").forEach(p => {
     const i = +p.dataset.i, j = +p.dataset.j;
-    const txt = `<strong>${NOME_LONGO[ORI[i]]} → ${NOME_LONGO[DES[j]]}</strong><br>Estimativa neste cenário: <strong>${fmt(F[i][j])}</strong> (${pct(F[i][j], totO[i])} de ${NOME[ORI[i]]})<br>Faixa compatível com os dados: ${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}`;
-    const mostra = e => { dica.innerHTML = txt; dica.style.display = "block"; const pt = e.touches ? e.touches[0] : e; dica.style.left = Math.min(pt.clientX + 14, innerWidth - 330) + "px"; dica.style.top = (pt.clientY + 14) + "px"; p.classList.add("on"); };
-    p.addEventListener("mousemove", mostra); p.addEventListener("touchstart", mostra, {passive: true});
-    p.addEventListener("mouseleave", () => { dica.style.display = "none"; p.classList.remove("on"); });
+    if (est.foco === i) p.classList.add("on");
+    const txt = `<strong>${esc(LONGO[ORI[i]])} → ${esc(ND[DES[j]].toLowerCase())}</strong><br>Estimativa: <strong>${fmt(F[i][j])}</strong> (${pct(F[i][j], totO[i])} de ${esc(NO[ORI[i]])})<br>Faixa compatível com os dados: ${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}`;
+    const mostra = (x, y) => { dica.innerHTML = txt; dica.hidden = false; dica.style.left = Math.min(x + 14, innerWidth - 330) + "px"; dica.style.top = (y + 14) + "px"; };
+    p.addEventListener("mousemove", e => mostra(e.clientX, e.clientY));
+    p.addEventListener("touchstart", e => mostra(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
+    p.addEventListener("focus", () => { const r = p.getBoundingClientRect(); mostra(r.left + r.width / 2, r.top + r.height / 2); });
+    p.addEventListener("mouseleave", () => { dica.hidden = true; });
+    p.addEventListener("blur", () => { dica.hidden = true; });
   });
+  fig.querySelectorAll(".no").forEach(n => n.onclick = () => { const i = +n.dataset.o; est.foco = est.foco === i ? -1 : i; desenhar(); });
 }
 
 // ---------- o filme ----------
+function linhas(itens) {
+  return `<ul class="es-l">${itens.filter(x => x).map(([a, b, tot]) => `<li${tot ? ' class="tot"' : ""}><span>${a}</span><span>${b}</span></li>`).join("")}</ul>`;
+}
 function filme(o, U, F) {
-  const cen = R.cenarios.find(c => c.id === est.cenario).nome.toLowerCase();
-  const col = j => F.map(r => r[j]), lin = i => F[i];
-  const outrosIdx = [2, 3, 4, 5, 6];
-  const principal = (j) => { const k = outrosIdx.reduce((a, b) => F[b][j] > F[a][j] ? b : a); return `${NOME_LONGO[ORI[k]]}: ${fmt(F[k][j])}`; };
-  const obsTxt = (nome, a, b, extra = "") => `<p class="obs"><span class="tag">oficial</span>${o.nome}: no 1º turno, ${nome} teve <strong>${fmt(a)}</strong>; no 2º, <strong>${fmt(b)}</strong> (${sinal(b - a)})${extra}.</p>`;
-  const onde = est.mun ? `no estado (${U.nome})` : `em ${U.nome}`;
-  let h = `<h2>O filme entre os turnos</h2><p class="nota">Primeiro, o que os números oficiais mostram para o lugar escolhido. Depois, o que o modelo estima ${onde}, na hipótese “${cen}”.</p>`;
+  const hipNome = R.cenarios.find(c => c.id === est.hip).nome;
+  const onde = esc(nivelU(U));
+  const OUT = [2, 3, 4, 5, 6];
+  $("filmeSub").innerHTML = `Em cada bloco, primeiro o que é <span class="tag of">oficial</span> para ${esc(o.nome)}; depois o que o modelo <span class="tag es">estima</span> para ${onde}, na hipótese “${esc(hipNome)}”.`;
+  const of = (txt) => `<p><span class="tag of">oficial</span>${txt}</p>`;
+  let h = "";
   for (const [c, nome] of [[1, "Lula"], [0, "Flávio Bolsonaro"]]) {
-    const j = c, entra = col(j), sai = lin(c);
-    const deOutros = outrosIdx.reduce((a, k) => a + entra[k], 0), deBN = entra[7] + entra[8], deAbs = entra[9], doOutro = entra[1 - c];
-    h += `<h3>${nome}</h3>` + obsTxt(nome, o.t1[c], o.t2[c]) +
-      `<p class="est"><span class="tag">estimado</span>Dos ${fmt(U.t2[c])} votos de ${nome} no 2º turno ${onde}, o modelo estima que <strong>${fmt(entra[c])}</strong> vieram de quem já tinha votado nele; <strong>${fmt(deOutros)}</strong> de eleitores de outros candidatos (o maior grupo, ${principal(j)}); <strong>${fmt(deBN)}</strong> de quem votou em branco ou anulou; e <strong>${fmt(deAbs)}</strong> de quem não tinha votado no 1º turno (faixa compatível com os dados: ${fmt(U.lo[9][j])} a ${fmt(U.hi[9][j])}). ` +
-      `Na direção contrária, ${fmt(sai[4])} eleitores dele no 1º turno não teriam votado no 2º e ${fmt(sai[2] + sai[3])} teriam votado em branco ou nulo. A troca direta com o outro finalista é pequena (${fmt(doOutro)} na sua direção, ${fmt(sai[1 - c])} na direção oposta) e pode ser efeito do modelo.</p>`;
+    const ent = OUT.map(k => [`de ${esc(LONGO[ORI[k]])}`, fmt(F[k][c])]).concat([[`de quem votou branco ou nulo`, fmt(F[7][c] + F[8][c])], [`de quem não votou no 1º turno`, fmt(F[9][c])], [`do outro finalista`, fmt(F[1 - c][c])]]);
+    const totE = OUT.reduce((a, k) => a + F[k][c], 0) + F[7][c] + F[8][c] + F[9][c] + F[1 - c][c];
+    const totS = F[c][1 - c] + F[c][2] + F[c][3] + F[c][4];
+    h += `<article><h3>${nome}</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[c])} votos no 1º turno e ${fmt(o.t2[c])} no 2º (${sn(o.t2[c] - o.t1[c])}).`) +
+      `<p><span class="tag es">estimado</span>${onde}: manteve <strong>${fmt(F[c][c])}</strong> eleitores do 1º turno.</p>` +
+      `<p><strong>Entradas</strong> (eleitores que chegaram):</p>` + linhas(ent.concat([["Total de entradas", fmt(totE), true]])) +
+      `<p><strong>Saídas</strong> (eleitores do 1º turno que foram para outra opção):</p>` +
+      linhas([["para o outro finalista", fmt(F[c][1 - c])], ["para branco ou nulo", fmt(F[c][2] + F[c][3])], ["deixaram de votar no 2º turno", fmt(F[c][4])], ["Total de saídas", fmt(totS), true]]) +
+      `<p>Entradas − saídas = <strong>${sn(totE - totS)}</strong>, o ganho de ${nome} na escala do modelo (o oficial é ${sn(U.t2[c] - U.t1[c])}). A troca direta entre os finalistas é pequena e pode ser efeito do modelo.</p></article>`;
   }
-  const ab = col(4);
-  h += `<h3>Quem não votou</h3>` + obsTxt("a abstenção", o.t1[9], o.t2[4], `; no 2º turno, ${pct(o.t2[4], o.aptos2)} dos aptos não votaram`) +
-    `<p class="est"><span class="tag">estimado</span>Dos ${fmt(U.t2[4])} que não votaram no 2º turno ${onde}, o modelo estima que <strong>${fmt(ab[9])}</strong> também não tinham votado no 1º, e <strong>${fmt(U.t2[4] - ab[9])}</strong> tinham votado: ${fmt(ab[1])} em Lula, ${fmt(ab[0])} em Flávio, ${fmt(outrosIdx.reduce((a, k) => a + ab[k], 0))} em outros candidatos e ${fmt(ab[7] + ab[8])} em branco ou nulo. Esse é o número que mais depende da hipótese escolhida.</p>`;
-  const bn = [col(2), col(3)];
-  h += `<h3>Branco e nulo</h3>` + obsTxt("o voto em branco ou nulo", o.t1[7] + o.t1[8], o.t2[2] + o.t2[3]) +
-    `<p class="est"><span class="tag">estimado</span>De quem votou em branco ou nulo no 1º turno ${onde} (${fmt(U.t1[7] + U.t1[8])}), o modelo estima que ${fmt(F[7][1] + F[8][1])} foram para Lula, ${fmt(F[7][0] + F[8][0])} para Flávio e ${fmt(F[7][2] + F[7][3] + F[8][2] + F[8][3])} repetiram branco ou nulo.</p>`;
+  // novos eleitores e quem saiu
+  const novos = F[9][0] + F[9][1] + F[9][2] + F[9][3], sairam = [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + F[i][4], 0);
+  const faixaH = (f) => { const v = R.cenarios.map(cn => f(U.fluxos[cn.id])); return `${mi(Math.min(...v))} a ${mi(Math.max(...v))}`; };
+  const br = U.nivel === "pais" ? ` Para o Brasil, os dados garantem que pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º; somadas ao aumento do comparecimento, isso dá pelo menos cerca de 4,8 milhões de novos eleitores.` : "";
+  h += `<article><h3>Novos eleitores do 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.aptos1 - o.t1[9])} votaram no 1º turno e ${fmt(o.aptos2 - o.t2[4])} no 2º (${sn((o.aptos2 - o.t2[4]) - (o.aptos1 - o.t1[9]))}). O saldo não diz quantos entraram e quantos saíram.`) +
+    `<p><span class="tag es">estimado</span>${onde}: <strong>${fmt(novos)}</strong> pessoas votaram só no 2º turno (faixa entre as hipóteses: ${faixaH(G => G[9][0] + G[9][1] + G[9][2] + G[9][3])}).${br}</p>` +
+    linhas([["votaram em Lula", fmt(F[9][1])], ["votaram em Flávio", fmt(F[9][0])], ["votaram branco ou nulo", fmt(F[9][2] + F[9][3])], ["Total de novos eleitores", fmt(novos), true]]) +
+    `<p>Na direção contrária, <strong>${fmt(sairam)}</strong> votaram no 1º turno e não no 2º (faixa entre as hipóteses: ${faixaH(G => [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + G[i][4], 0))}).</p></article>`;
+  h += `<article><h3>Quem não votou no 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[9])} não votaram no 1º turno e ${fmt(o.t2[4])} no 2º (${pct(o.t2[4], o.aptos2)} dos aptos).`) +
+    `<p><span class="tag es">estimado</span>${onde}: dos ${fmt(U.t2[4])} que não votaram no 2º turno,</p>` +
+    linhas([["também não tinham votado no 1º", fmt(F[9][4])], ["tinham votado em Lula", fmt(F[1][4])], ["tinham votado em Flávio", fmt(F[0][4])], ["tinham votado em outros candidatos", fmt(OUT.reduce((a, k) => a + F[k][4], 0))], ["tinham votado branco ou nulo", fmt(F[7][4] + F[8][4])]]) +
+    `<p>É o bloco que mais depende da hipótese escolhida.</p></article>`;
+  h += `<article><h3>Branco e nulo</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[7] + o.t1[8])} votos brancos e nulos no 1º turno e ${fmt(o.t2[2] + o.t2[3])} no 2º.`) +
+    `<p><span class="tag es">estimado</span>${onde}: de quem votou branco ou nulo no 1º turno,</p>` +
+    linhas([["foi para Lula", fmt(F[7][1] + F[8][1])], ["foi para Flávio", fmt(F[7][0] + F[8][0])], ["repetiu branco ou nulo", fmt(F[7][2] + F[7][3] + F[8][2] + F[8][3])], ["não votou no 2º turno", fmt(F[7][4] + F[8][4])]]) + `</article>`;
   $("filme").innerHTML = h;
 }
 function tabela(F, U) {
-  let t = `<table><thead><tr><th>1º turno → 2º turno</th>${DES.map(d => `<th>${NOME[d]}</th>`).join("")}<th>Total</th></tr></thead><tbody>`;
-  ORI.forEach((o, i) => { t += `<tr><td>${NOME_LONGO[o]}</td>${F[i].map((v, j) => `<td title="faixa: ${fmt(U.lo[i][j])} a ${fmt(U.hi[i][j])}">${fmt(v)}</td>`).join("")}<td>${fmt(U.t1[i])}</td></tr>`; });
-  t += `<tr><td><strong>Total 2º turno (oficial)</strong></td>${U.t2.map(v => `<td><strong>${fmt(v)}</strong></td>`).join("")}<td></td></tr></tbody></table>`;
-  t += `<p class="nota">${U.nome}, hipótese “${R.cenarios.find(c => c.id === est.cenario).nome}”. Fluxos estimados (passe o mouse numa célula para ver a faixa compatível com os dados). A coluna “Total” é o total oficial do 1º turno; a soma de cada linha pode diferir dele em poucas centenas por causa de seções com número de aptos diferente entre os turnos.</p>`;
+  let t = `<table><caption class="sub2" style="text-align:left">${esc(nivelU(U))} · hipótese “${esc(R.cenarios.find(c => c.id === est.hip).nome)}”. Em cada célula, a estimativa e, abaixo, a faixa compatível com os dados.</caption><thead><tr><th>1º turno ↓ / 2º turno →</th>${ORD_D.map(j => `<th>${esc(ND[DES[j]])}</th>`).join("")}<th>Total 1º turno (oficial)</th></tr></thead><tbody>`;
+  ORD_O.forEach(i => { t += `<tr><td>${esc(i === 9 ? "Não votou no 1º turno" : LONGO[ORI[i]].replace(/^./, c => c.toUpperCase()))}</td>${ORD_D.map(j => `<td>${fmt(F[i][j])}<small>${fmt(U.lo[i][j])}–${fmt(U.hi[i][j])}</small></td>`).join("")}<td>${fmt(U.t1[i])}</td></tr>`; });
+  t += `<tr><td><strong>Total 2º turno (oficial)</strong></td>${ORD_D.map(j => `<td><strong>${fmt(U.t2[j])}</strong></td>`).join("")}<td></td></tr></tbody></table>`;
+  t += `<p class="sub2">A soma de cada linha pode diferir do total oficial do 1º turno em poucas centenas: o modelo aplica o 1º turno na escala dos aptos do 2º turno de cada seção.</p>`;
   $("tabela").innerHTML = t;
 }
-function metodo() {
-  $("metodo").innerHTML = `<p><strong>Dados:</strong> resultados oficiais por seção eleitoral do TSE (votação e detalhe da apuração), nas ${fmt(R.unidades.BR.secoes)} seções instaladas nos dois turnos.</p>
-  <p><strong>Modelo:</strong> para cada estado, uma matriz de transição (que fração dos eleitores de cada opção no 1º turno foi para cada opção no 2º), estimada por programação linear de modo a errar o menos possível os resultados das seções. Testado em municípios que não entraram no ajuste, erra ${pct(R.erros.M3, 1)} dos aptos, contra ${pct(R.erros.B0, 1)} da regra proporcional simples; em simulações com fluxos conhecidos, recupera os fluxos com erro de ${pct(R.erro_sim.M3, 1)} (regra simples: ${pct(R.erro_sim.B0, 1)}).</p>
-  <p><strong>Garantido pelos dados:</strong> pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º (e no máximo ${fmt(R.limites07[1])}); todas as hipóteses respeitam essa faixa. A “faixa compatível com os dados” de cada fluxo é o mínimo e o máximo que os resultados das seções permitem.</p>
-  <p><strong>Hipóteses:</strong> quanto as pessoas trocaram entre votar e não votar não é medido por nenhum dado público. Cada botão fixa uma hipótese; a estimativa principal fica no menor nível de troca compatível com os dados.</p>
-  <p><strong>Limites:</strong> o voto é secreto — o painel mostra reconstruções agregadas, não o comportamento de pessoas. Relações entre o perfil de um lugar e seus votos não dizem como cada grupo votou. Os fluxos são estimados por estado; região e Brasil somam os estados.</p>
-  <p>Metodologia completa, código e avaliações: <code>docs/METODOLOGIA.md</code> no projeto.</p>`;
-  $("rodape").textContent = `Dados: TSE. Painel gerado em ${R.gerado_em}. Versão 1. Fluxos entre turnos são estimativas.`;
+$("rodape").innerHTML = `Dados: Tribunal Superior Eleitoral (resultados por seção, 2026). Fluxos entre turnos são estimativas de um modelo estatístico; o voto é secreto. <a href="metodologia.html">Metodologia</a>. Versão 2, gerada em ${esc(R.gerado_em)}.`;
+let rz = 0;
+const obs = new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(desenhar); });
+montarFiltros(); montarHipoteses(); render(); obs.observe($("fig"));
 }
-montarFiltros(); metodo(); render();
 </script>
 </body>
 </html>

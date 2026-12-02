@@ -825,4 +825,5 @@ Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com
 - **Conferências:** Brasil (soma das UFs) = fluxos nacionais da etapa 11; colunas de cada Sankey = totais oficiais do 2º turno; nomes de municípios e locais para todas as seções. JavaScript testado em Node (todos os níveis e cenários) e página conferida por captura de tela.
 - A etapa 11 foi rerodada para salvar as matrizes por UF de cada cenário (`matrizes_cenarios` em `transicao.json`).
 - **Abrir:** dar dois cliques em `painel/index.html` (funciona direto do disco).
+- **v2 (02/12/2026):** Sankey na ordem do 2º turno (Lula, Flávio…) e com a mesma escala nas duas pontas; rótulos sem colisão; "Não votou no 1º turno" / "Não votou no 2º turno"; o filme com entradas e saídas separadas e um bloco de novos eleitores do 2º turno; eixo com as cinco hipóteses; lugar escolhido sempre visível; acesso por teclado; página `metodologia.html`; pronta para GitHub Pages (`painel/README.md`). Plano visual revisado pelo Codex (`docs/avaliacoes/painel_plano_visual_*`). Conferida por captura de tela no modo claro, no escuro e em tela estreita.
 
