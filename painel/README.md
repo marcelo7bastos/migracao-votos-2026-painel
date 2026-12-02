@@ -1,14 +1,26 @@
-# Painel "Para onde foram os votos" (v2)
+# Para onde foram os votos? · Painel eleitoral 2026
 
-Página estática: `index.html` (painel), `metodologia.html` e `dados/` (resumo + um arquivo por UF). Gerada pelo notebook `15_painel.ipynb`; os modelos ficam em `scripts/painel_template.html` e `scripts/metodologia_template.html`.
+**[Acesse o painel no GitHub Pages](https://marcelo7bastos.github.io/migracao-votos-2026-painel/)**
 
-## Publicar no GitHub Pages (só esta pasta)
+Painel interativo sobre o 1º e o 2º turno da eleição presidencial de 2026. Ele apresenta resultados oficiais do TSE, limites garantidos pelos dados e estimativas de fluxos sob cinco hipóteses de comparecimento. A [página de metodologia](metodologia.html) explica a origem e a interpretação de cada número.
 
-Recomendado publicar **somente a pasta `painel/`** num repositório próprio (o projeto inteiro contém notas internas e dados de trabalho):
+## Como usar
 
-1. Crie um repositório novo no GitHub (ex.: `migracao-votos-2026-painel`).
-2. Copie o conteúdo desta pasta (`index.html`, `metodologia.html`, `.nojekyll`, `dados/`) para a raiz do repositório e faça o push.
-3. Em *Settings → Pages*, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-4. O endereço será `https://<usuario>.github.io/migracao-votos-2026-painel/`.
+- **Fluxos entre os turnos.** Selecione uma hipótese e explore o Sankey para o Brasil e exterior, uma região ou uma UF. As estimativas aparecem junto aos limites compatíveis com os dados.
+- **Escolha do lugar.** Filtre por região ou UF e busque o município pelo nome. Município, zona e seção exibem apenas números oficiais.
+- **O filme entre os turnos.** Os cartões de Lula, Flávio Bolsonaro, Abstenções e Brancos e nulos mostram os totais oficiais por turno. **Ver detalhes** abre as estimativas e os limites garantidos quando disponíveis.
+- **Compare e compartilhe.** Abra **Comparar duas hipóteses** para conferir os cenários lado a lado. Baixe a tabela de fluxos em CSV ou use **Copiar endereço desta visão** para compartilhar o recorte e a hipótese.
 
-Tamanho: cerca de 32 MB (maior arquivo: `dados/uf_SP.js`, 6,5 MB), dentro dos limites do GitHub Pages. A página também abre direto do disco (dois cliques em `index.html`).
+Para abrir pelo disco, mantenha a pasta `dados/` ao lado de `index.html` e abra o arquivo no navegador.
+
+## Regeneração no projeto de análise
+
+O notebook `15_painel.ipynb` gera `painel/dados/` e copia os modelos `scripts/painel_template.html` e `scripts/metodologia_template.html` para a pasta de publicação. Execute na raiz do projeto de análise.
+
+```powershell
+.venv\Scripts\python -X utf8 scripts\executar_notebook.py 15_painel.ipynb
+```
+
+## Publicação no GitHub Pages
+
+Use um repositório dedicado com `index.html`, `metodologia.html`, `README.md`, `.nojekyll` e `dados/` na raiz. Em **Settings → Pages**, configure **Deploy from a branch**, branch `main` e pasta `/ (root)`. Os notebooks, as notas internas e as bases de trabalho pertencem ao projeto de análise.
