@@ -63,7 +63,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;line-heig
 .legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
 #dica{position:fixed;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.14);max-width:320px;z-index:9}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--ink2);vertical-align:1px;white-space:nowrap}
-.tag.of{border-color:var(--ink)} .tag.es{border-style:dashed}
+.tag.of{border-color:var(--ink)} .tag.es{border-style:dashed} .tag.gar{border-color:var(--ink2);border-width:2px}
 .filme{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 32px;align-items:start}
 .filme article h3{font-size:17px;margin:0 0 4px}
 .filme p{margin:4px 0 8px}
@@ -418,9 +418,9 @@ function filme(o, U, F) {
   // novos eleitores e quem saiu
   const novos = F[9][0] + F[9][1] + F[9][2] + F[9][3], sairam = [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + F[i][4], 0);
   const faixaH = (f) => { const v = R.cenarios.map(cn => f(U.fluxos[cn.id])); return `${mi(Math.min(...v))} a ${mi(Math.max(...v))}`; };
-  const br = U.nivel === "pais" ? ` Para o Brasil, os dados garantem que pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º; somadas ao aumento do comparecimento, isso dá pelo menos cerca de 4,8 milhões que só votaram no 2º turno.` : "";
+  const br = U.nivel === "pais" ? `<p><span class="tag gar">garantido</span>Brasil: os dados garantem que pelo menos ${fmt(R.limites07[0])} pessoas votaram no 1º turno e não no 2º; somadas ao aumento do comparecimento, pelo menos cerca de 4,8 milhões só votaram no 2º turno.</p>` : "";
   h += `<article><h3>Quem só votou no 2º turno</h3><p class="sub2">Pessoas que não votaram no 1º turno e votaram no 2º — não são novos inscritos no cadastro.</p>` + of(`${esc(o.nome)}: ${fmt(o.aptos1 - o.t1[9])} votaram no 1º turno e ${fmt(o.aptos2 - o.t2[4])} no 2º (${sn((o.aptos2 - o.t2[4]) - (o.aptos1 - o.t1[9]))}). O saldo não diz quantos entraram e quantos saíram.`) +
-    `<p><span class="tag es">estimado</span>${onde}: <strong>${fmt(novos)}</strong> pessoas votaram só no 2º turno (faixa entre as hipóteses: ${faixaH(G => G[9][0] + G[9][1] + G[9][2] + G[9][3])}).${br}</p>` +
+    `<p><span class="tag es">estimado</span>${onde}: <strong>${fmt(novos)}</strong> pessoas votaram só no 2º turno (faixa entre as hipóteses: ${faixaH(G => G[9][0] + G[9][1] + G[9][2] + G[9][3])}).</p>${br}` +
     linhas([["votaram em Lula", fmt(F[9][1])], ["votaram em Flávio", fmt(F[9][0])], ["votaram branco ou nulo", fmt(F[9][2] + F[9][3])], ["Total que só votou no 2º turno", fmt(novos), true]]) +
     `<p>Na direção contrária, <strong>${fmt(sairam)}</strong> votaram no 1º turno e não no 2º (faixa entre as hipóteses: ${faixaH(G => [0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((a, i) => a + G[i][4], 0))}).</p></article>`;
   h += `<article><h3>Quem não votou no 2º turno</h3>` + of(`${esc(o.nome)}: ${fmt(o.t1[9])} não votaram no 1º turno e ${fmt(o.t2[4])} no 2º (${pct(o.t2[4], o.aptos2)} dos aptos).`) +
