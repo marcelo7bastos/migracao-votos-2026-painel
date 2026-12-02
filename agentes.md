@@ -28,24 +28,23 @@ O voto é secreto: os dados públicos mostram totais por seção, não o voto de
 | 04. Votos em cada turno | `04_votos_por_turno.ipynb` | `relatorios/votos/` | **Concluída em 01/12/2026** (não depende da escolha das variáveis) |
 | 05. A base de comparecimento por perfil agrega conhecimento? | `05_comparecimento_perfil.ipynb` | `relatorios/comparecimento/` e `dados.tratados/05_comparecimento/` | **Concluída em 01/12/2026, com uma pendência** |
 | 06. Plano de análise e linha de base (B0) | `06_linha_base.ipynb` | `relatorios/linha_base/` e `dados.tratados/06_linha_base/` | **Concluída em 01/12/2026: erro de referência de 3,508%** |
-| 07. Mínimos de quem deixou e de quem passou a votar | scripts fora dos notebooks | – | **Verificado; notebook a criar** (registro 07) |
-| 08. Compatibilizar as bases (transferidos na origem e no destino) | `08_compatibilizacao.ipynb` | `relatorios/compatibilizacao/` e `dados.tratados/08_compatibilizacao/` | **Piloto do Acre concluído em 01/12/2026** |
-| 09. Próximas análises | a definir | a definir | Rodar a etapa 08 para o Brasil; depois, estimar o perfil de quem compareceu por seção (IPF) |
+| 07. Mínimos e máximos de quem deixou e de quem passou a votar | `07_minimos_movimento.ipynb` (+ teste `07b`) | `relatorios/minimos/` e `dados.tratados/07_minimos/` | **Concluída em 02/12/2026** |
+| 08. Compatibilizar as bases (transferidos na origem e no destino) | `08_compatibilizacao.ipynb` | `relatorios/compatibilizacao/` e `dados.tratados/08_compatibilizacao/` | **Concluída para o Brasil em 02/12/2026** (piloto do Acre em 01/12) |
+| 09. Perfil de quem compareceu em cada seção (IPF) | `09_perfil_comparecimento.ipynb` | `relatorios/perfil_comparecimento/` e `dados.tratados/09_perfil/` | Em andamento |
+| 10 a 14 | ver `docs/METODOLOGIA.md` | | Planejadas (fluxo com avaliação do Codex, regras abaixo) |
 
 ---
 
-## Situação atual (atualizada em 01/12/2026 23:14)
+## Situação atual (atualizada em 02/12/2026)
 
 Seção para quem continuar o trabalho, inclusive em outra sessão ou no VS Code. **Confira os arquivos antes de confiar nesta seção.**
 
-- **Em execução:** notebook `07_minimos_movimento.ipynb`, Brasil, com `PROCESSOS=6`, iniciado pela sessão do aplicativo Claude. UFs já salvas em `dados.tratados/07_minimos/lp_*.parquet`: AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO (21 de 28). Se a execução parar, rode o notebook de novo: as UFs salvas são reaproveitadas. **Não rode dois notebooks pesados ao mesmo tempo** (a memória chegou a 82%).
-- **Como executar:** abra o notebook com o kernel do ambiente `.venv` do projeto, ou use `.venv\Scripts\python -X utf8 scripts\executar_notebook.py <notebook>`, que salva as saídas no próprio notebook.
-- **Próximos passos, em ordem:**
-  1. Conferir o resultado nacional do notebook 07 e registrá-lo (registro 07), incluindo zonas com folga e soluções fracionárias.
-  2. Rodar o notebook 08 para o Brasil (`UFS` com todas as UFs) e verificar onde ficam as diferenças de 597 e 1.566 eleitores.
-  3. Etapa 09: perfil de quem compareceu por seção (IPF), no critério da origem, conferindo que a movimentação estimada fica entre o mínimo e o máximo do notebook 07.
-- **Decisões do usuário que valem para tudo:** 4 covariáveis (gênero, idade, escolaridade, estado civil); B0 é só a referência mais simples (erro de 3,508%); diferenças nacionais de 597 e 1.566 são irrisórias; raça/cor só entra para dividir eleitores no cálculo de limites, nunca para interpretar grupos; a versão da programação linear com mais variáveis não será expandida para o Brasil, salvo nova decisão.
-- **Consultas externas:** enviar conteúdo do projeto a outro serviço, como o Codex, só com aprovação do usuário para o conteúdo enviado.
+- **Fluxo combinado com o usuário em 01/12/2026:** Claude executa as etapas 08 a 14 até o Sankey e o relatório final; o Codex só **avalia** cada etapa, como professor, pela `docs/RUBRICA_AVALIACAO.md` (nota ≥ 8 aprova; no máximo 2 avaliações por etapa; se a 2ª ficar abaixo de 8, Claude corrige o que valer a pena, registra pendências e segue). Ao Codex vai só um dossiê (resumo, dificuldades, resultados, pedido de conselho). Decisões metodológicas são tomadas pelo executor e ficam marcadas em `docs/METODOLOGIA.md` como **[decisão do executor — revisar]**; o usuário revisa depois.
+- **Etapa 08 concluída para o Brasil** (registro 08). Próximo: etapa 09 (IPF), depois 10 a 14.
+- **Versionamento:** o projeto passou a usar Git em 01/12/2026 (dados fora do repositório, ver `.gitignore`).
+- **Como executar:** `.venv\Scripts\python -X utf8 scripts\executar_notebook.py <notebook>` (salva as saídas no notebook). **Não rode dois notebooks pesados ao mesmo tempo.**
+- **Decisões do usuário que valem para tudo:** 4 covariáveis (gênero, idade, escolaridade, estado civil); B0 é só a referência mais simples (erro de 3,508%); diferenças nacionais de 597 e 1.566 são irrisórias; raça/cor só entra para dividir eleitores no cálculo de limites, nunca para interpretar grupos; a versão da programação linear com mais variáveis não será expandida para o Brasil, salvo nova decisão; intervalo garantido de quem votou só no 1º turno: 1.853.910 a 25.931.252.
+- **Consultas externas:** o envio de dossiês ao Codex foi autorizado pelo usuário em 01/12/2026, dentro do fluxo acima. Outros envios continuam dependendo de aprovação.
 
 ---
 
@@ -614,6 +613,39 @@ Mínimos da **Parte A** (só zona, sem programação linear), nas mesmas UFs: 4 
 **Recomendação (aguarda o usuário):** não expandir a versão com mais variáveis para o Brasil. Usar a **Parte A com 11 colunas** como mínimo nacional (1.853.910), concluir a execução do notebook 07 com 4 variáveis para obter o **máximo**, e incorporar ao notebook 07 o arredondamento conservador. Ressalva: o teste usou só AC e RR, UFs pequenas; o resultado pode ser diferente em UFs grandes.
 
 
+
+### Resultado nacional do notebook 07 (concluído em 02/12/2026)
+
+Execução retomada com `PROCESSOS=6`; as 17 UFs salvas foram reaproveitadas. Tempo da retomada: 36 minutos (São Paulo: 18,5 minutos). Sem erros.
+
+**Pessoas que votaram no 1º turno e não no 2º (Brasil e exterior):**
+
+| Cálculo | Pessoas |
+|---|---:|
+| Mínimo só por município e zona | 381.740 |
+| Mínimo só por seção (com intervalo dos transferidos) | 515.855 |
+| Mínimo por zona × 4 variáveis agrupadas | 841.418 |
+| Mínimo da programação linear (seção + zona × 4 agrupadas) | 854.204 |
+| **Mínimo por zona × 11 colunas de perfil (Parte A)** | **1.853.910** |
+| **Máximo da programação linear (4 agrupadas)** | **28.753.583** |
+
+- **Mínimo nacional recomendado: 1.853.910** (Parte A, 11 colunas). A programação linear acrescenta só 12.786 pessoas (1,5%) ao mínimo por zona e grupo agrupado, e fica abaixo da Parte A com categorias originais.
+- **Máximo: 28.753.583**, cerca de 18% do eleitorado e 15,5 vezes o mínimo. Os dados agregados restringem pouco a troca dentro dos grupos.
+- **Leitura:** entre **1,85 milhão e 28,75 milhões** de pessoas votaram no 1º turno e não no 2º. Como o saldo do comparecimento foi de +2.961.208, entre **4,82 milhões e 31,71 milhões** fizeram o contrário. Reduzir esse intervalo exige modelos com hipóteses (etapas seguintes).
+- **Conferências:** cadastro por seção igual à base de comparecimento em todas as zonas e grupos; mínimo combinado ≥ mínimos separados e ≤ máximo em todas as zonas; **nenhuma solução fracionária**, portanto os arredondamentos conservadores não mudaram os valores.
+- **Máximo por zona e grupo (02/12/2026, script fora dos notebooks; incorporar ao notebook 07):** em cada célula, o máximo de quem votou só no 1º turno é `min(c1, aptos − c2)`. Somando nas divisões da base de comparecimento:
+
+  | Divisão | Mínimo | Máximo | Máximo (% dos aptos) |
+  |---|---:|---:|---:|
+  | Só município e zona | 381.740 | 30.305.630 | 19,1% |
+  | Zona × 4 originais | 1.325.618 | 27.009.408 | 17,0% |
+  | Zona × 4 originais + raça/cor | 1.746.256 | 26.283.519 | 16,6% |
+  | **Zona × 11 colunas** | **1.853.910** | **25.931.252** | 16,3% |
+
+  **Intervalo garantido atualizado: de 1.853.910 a 25.931.252** pessoas votaram no 1º turno e não no 2º (e de 4.815.118 a 28.892.460 fizeram o contrário). O máximo da programação linear (28.753.583) é válido, mas mais largo, porque usou as 4 variáveis agrupadas.
+- **Folgas:** 70 das 6.292 zonas, somando 2.294 eleitores: **69 no exterior** (2.282) e 1 no Paraná (12). Nessas zonas, os limites são aproximados. A causa não foi investigada; pode estar ligada às seções não instaladas do exterior.
+- **Maiores problemas:** zona 29 de Palmas (TO, 50.348 células) e zonas 374 e 372 de São Paulo (cerca de 49 mil células cada).
+
 ---
 
 ## 08. Compatibilizar as bases: transferidos na origem e no destino
@@ -710,3 +742,16 @@ A revisão conferiu os 92 arquivos do manifesto por tamanho e SHA-256, os 34 rel
 - **Compatibilização territorial.** Pela chave UF, município, zona e turno, o comparecimento em transferência na base de perfil coincide integralmente com a soma pela origem no arquivo específico. Subtrair os comparecimentos das origens e somá-los aos destinos reduziu a soma das diferenças absolutas frente à apuração de 325.893 para 997 no primeiro turno e de 319.388 para 1.788 no segundo. Restam 123 e 125 combinações de município e zona com diferenças, respectivamente. O saldo nacional de cada turno continua em +597 e +1.566. A compatibilização por grupo ainda precisa ser conferida antes do IPF.
 - **Premissa dos limites de comparecimento.** A soma das quedas e dos aumentos por seção reproduziu 662.709 e 3.622.948. Em 55.722 seções o total de aptos variou entre turnos. Igualdade de contagem em uma célula também é insuficiente para demonstrar que ela contém as mesmas pessoas. Por município, zona e os grupos disponíveis no Parquet da etapa 05, os totais de aptos são iguais e as somas são 994.108 e 3.955.316. A classificação com 11 variáveis do registro 07 ficou fora do recálculo desta revisão. Os valores só servem como limites de fluxos individuais sob estabilidade da população de cada célula ou após contabilizar mudanças de composição documentadas.
 - **Artefatos.** O relatório da etapa 05 conserva a condição anterior à tolerância nacional registrada pelo usuário. Os dois resumos de qualidade continuam juntos, e a versão 2 é o arquivo com data no nome. Os Parquets por seção da etapa 03 contêm margens de uma variável por vez. Para usar o perfil conjunto como ponto de partida do IPF, é preciso construir a tabela conjunta por seção a partir dos arquivos de origem.
+
+### Resultado nacional (02/12/2026)
+
+Notebook revisado para cumprir a rubrica: testes sintéticos no início (18, com verdade conhecida), lógica em `scripts/compat08.py`, matriz origem-destino e tabela de resíduos como produtos próprios, identidade aptos = comparecimento + abstenção em todas as bases. Tempo: 1,2 minuto.
+
+- **Problema encontrado e corrigido:** com RR e depois com o Brasil, a divisão proporcional deixou seções especiais (voto em trânsito, presos provisórios; sem cadastro próprio) com comparecimento negativo na origem (até −11) — 371 seções-turno no Brasil. Correção: programação inteira nos pares de zonas que tocam essas seções, com o menor desvio da divisão proporcional, mantendo exato o total de cada par de zonas (1.172 pares alterados). Resta 1 seção-turno com inconsistência irredutível de 1 eleitor, limitada ao intervalo possível (`ajuste_residual`).
+- **Santarém (PA):** as bases atribuem alguns transferidos a zonas diferentes do município (zonas 20, 83, 104); por município, fecham. A conferência por zona virou ATENÇÃO e a por município, ERRO. 61 transferidos que votaram não puderam ser distribuídos por seção.
+- **Diferenças de 597 e 1.566:** estão no **exterior** (+606 e +1.646); no Brasil, −9 e −80.
+- **Os 39 aptos:** RN −38 (Natal −24) e PB −1; no exterior, as seções não instaladas têm 426 aptos no cadastro e 423 no oficial.
+- **Resíduos:** Σ|diferença de comparecimento| por zona caiu de 325.893 para 997 (1º turno) e de 319.388 para 1.788 (2º turno).
+- **Impacto sobre o 07:** os limites continuam válidos no universo da origem; a soma das seções na origem reproduz a base de comparecimento em 12.289 de 12.584 combinações de zona e turno.
+- Arquivos: `dados.tratados/08_compatibilizacao/*_BR.parquet` (zona_grupos_destino, secoes_origem, matriz_od, residuos) e `relatorios/compatibilizacao/compatibilizacao_BR.md`. Metodologia em `docs/METODOLOGIA.md`.
+

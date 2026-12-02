@@ -1,0 +1,61 @@
+# Metodologia — etapas 08 a 14
+
+**Projeto:** dinâmica eleitoral entre o 1º turno (04/10/2026) e o 2º turno (25/10/2026) da eleição presidencial.
+**Documento vivo.** Cada etapa registra: pergunta, dados, método, hipóteses, conferências, resultados, limites, decisões e a avaliação do revisor (Codex, pela `docs/RUBRICA_AVALIACAO.md`). Todo número citado aqui sai de um notebook com as saídas salvas; o caminho está indicado.
+
+**Convenções**
+- **Origem** = critério do cadastro (seção/zona onde o eleitor está inscrito). **Destino** = onde votou (resultado oficial por seção).
+- Quatro covariáveis (decisão do usuário, etapa 03): gênero, idade (7 faixas), escolaridade (4 níveis concluídos), estado civil (4 grupos); 359 combinações observadas, incluindo "(sem informação)".
+- Classificação epistêmica usada em todo o documento: **[O]** dado observado ou identidade contábil; **[L]** limite matemático garantido; **[E]** estimativa sob hipótese explícita; **[I]** interpretação/associação.
+- Decisões tomadas pelo executor (Claude) sem consulta prévia, por autorização do usuário em 01/12/2026, estão marcadas **[decisão do executor — revisar]**.
+
+---
+
+## 08 · Compatibilizar as bases por zona
+
+**Notebook:** `08_compatibilizacao.ipynb` (UFS = 27 UFs + ZZ) · **Código:** `scripts/compat08.py` · **Testes:** `scripts/testes_08_sinteticos.py` (18 testes) · **Relatório:** `relatorios/compatibilizacao/compatibilizacao_BR.md`
+
+### Pergunta
+Como converter as bases entre os critérios de origem e destino sem dupla contagem dos transferidos temporários?
+
+### Dados
+Cadastro por seção (perfil, origem), comparecimento por zona e grupo (origem), comparecimento dos transferidos (par de zonas × tipo × grupo, origem e destino), transferências por seção (par de seções × tipo) e resultado oficial por seção (destino). Todas lidas do `dados.raw` com hash conferido contra o manifesto.
+
+### Método
+1. **[O] Zona × grupo no destino**, conta exata, separadamente para aptos, comparecimento e abstenção:
+   `destino(z) = origem(z) − fluxos de z para outras zonas + fluxos de outras zonas para z`.
+2. **[E dentro de L] Seção no critério da origem:** `comp_origem = oficial − transferidos que votaram nela + transferidos dela que votaram fora`. O número de transferidos que votaram é exato por (turno, tipo, par de zonas) e é distribuído entre os pares de seções proporcionalmente ao número de transferidos, com arredondamento pelos maiores restos. Cada seção tem intervalo exato `[max(0, oficial − entraram), oficial + saíram]`, independente da distribuição.
+3. **Ajuste inteiro [decisão do executor — revisar].** A divisão proporcional não respeita `0 ≤ comp_origem ≤ cadastro`. Nas seções especiais (voto em trânsito, presos provisórios), o cadastro é zero e todo o comparecimento é de transferidos; nelas a proporcionalidade gerou valores negativos (até −11). Correção: nos pares de zonas que tocam seções violadas, programação inteira (HiGHS) minimiza `Σ|x − proporcional|` mantendo exato o total de cada par de zonas, com `0 ≤ comp_origem ≤ cadastro` como restrição flexível (penalidade 1000 por eleitor). Violações que restam são inconsistências irredutíveis entre as bases; nessas seções o valor é limitado ao intervalo e o ajuste fica em `ajuste_residual`.
+4. **Excedente de Santarém [decisão do executor — revisar].** Quando a base por zona informa mais votantes num par de zonas do que transferidos existentes na base por seção, distribui-se no máximo o número de transferidos; o excedente é contado como "não distribuído".
+5. **Resíduos por zona e turno** antes e depois da conversão, com motivo atribuído por regra verificável (seções não instaladas = diferença de aptos igual ao cadastro das seções sem resultado oficial).
+
+### Conferências (todas no notebook)
+- Testes sintéticos com verdade conhecida: transferência interna, entre zonas, para fora e de fora da UF, transferido que se absteve, categoria sem informação, maiores restos, seção especial sem cadastro, registro inconsistente, recorte com duas UFs e recorte fechado. **18/18 OK.**
+- Transferidos que saíram por zona e grupo: base dos transferidos = base de comparecimento em 331.488 combinações (0 diferenças).
+- Identidade aptos = comparecimento + abstenção na origem (3.452.126 linhas), na matriz origem-destino (888.459) e no destino (1.981.579): 0 diferenças. Nenhuma contagem negativa no destino.
+- Transferidos por município = por seção, na origem e no destino: 0 diferenças. Por zona: 6 diferenças, todas em Santarém (ver abaixo).
+- Seção na origem: 998.496 seções-turno; todas entre 0 e o cadastro e dentro do intervalo possível depois do ajuste.
+
+### Resultados (Brasil e exterior)
+| Turno | Comparecimento oficial (destino) | Transferidos que votaram | Comparecimento na origem | Cadastro |
+|---|---:|---:|---:|---:|
+| 1 | 125.275.835 | 560.236 (entraram) / 560.286 (saíram) | 125.275.885 | 158.745.463 |
+| 2 | 128.236.074 | 549.184 / 549.226 | 128.236.117 | 158.745.463 |
+
+- **[O] Resíduos:** antes da conversão, 6.184 de 6.292 zonas diferiam do oficial no 1º turno (Σ|dif. comparecimento| = 325.893); depois, 123 zonas (Σ = 997). No 2º turno, de 319.388 para 1.788.
+- **[O] Onde estão as diferenças nacionais de 597 e 1.566 (comparecimento):** saldo de **+606 e +1.646 no exterior**; no Brasil, −9 e −80. As maiores zonas são do exterior (até 155 eleitores numa zona) e uma de São Paulo (92) e uma de Goiás (−54) no 1º turno.
+- **[O] Onde estão os 39 aptos (cadastro 158.745.463 × oficial 158.745.502):** RN −38 (Natal −24 em 5 zonas) e PB −1. No exterior, as 41 seções não instaladas somam 426 aptos no cadastro e 423 no oficial; a diferença de 3 é compensada em outras zonas do exterior.
+- **[O] Santarém (PA, 5355):** as bases atribuem alguns transferidos a zonas diferentes do mesmo município (zonas 20, 83 e 104; ±36 no máximo); o total do município fecha.
+- **Ajuste inteiro:** 371 seções-turno violadas antes; 1.172 pares alterados (de 113.261 reotimizados); 1 seção-turno com inconsistência irredutível de 1 eleitor (PI, município 12190, zona 2, seção 570, 2º turno), limitada ao intervalo.
+- **Transferidos que votaram e não puderam ser distribuídos:** 61 (Santarém e pares de zonas sem par de seções), de 1.109.596.
+
+### Impacto sobre o notebook 07
+Os limites do 07 usam cadastro por seção e comparecimento por zona e grupo, ambos na origem — o mesmo universo de `secoes_origem` e do IPF da etapa 09. A soma das seções na origem reproduz a base de comparecimento em 12.289 de 12.584 combinações de zona e turno; as 295 restantes diferem por poucos eleitores (exterior, Santarém e o ajuste residual). **Os limites do 07 continuam válidos para o universo da origem.** Comparações com votos (destino) exigem a matriz origem-destino.
+
+### Limites
+- A distribuição por seção dos transferidos que votaram é estimada; o intervalo de cada seção não é.
+- O perfil é o cadastro de julho; transferidos temporários têm perfil conhecido só por par de zonas.
+- As diferenças residuais (exterior, RN, PB, Santarém) não foram explicadas por documentação do TSE; o usuário as classificou como irrisórias (registro 05).
+
+### Avaliação do revisor
+_(preenchida após a avaliação)_
