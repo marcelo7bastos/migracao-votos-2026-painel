@@ -1,24 +1,28 @@
 # Relatório final — o que mudou entre o 1º e o 2º turno da eleição presidencial de 2026
 
-Gerado em 02/12/2026 04:26 pelo notebook `14_sankey_relatorio.ipynb`. Metodologia completa e auditável em `docs/METODOLOGIA.md`; cada número abaixo vem do artefato indicado.
+Gerado em 02/12/2026 04:28 pelo notebook `14_sankey_relatorio.ipynb`. Metodologia completa e auditável em `docs/METODOLOGIA.md`; cada número abaixo vem do artefato indicado.
 
 > **Como ler.** [O] dado observado ou identidade contábil · [L] limite matemático garantido · [E] estimativa sob hipótese explícita · [I] associação/interpretação. O voto é secreto: nenhuma trajetória individual é observada; os fluxos entre turnos são reconstruções compatíveis com os totais.
 
 ## Resumo da leitura
 
-**O que é certo [O].** Entre os turnos, Lula ganhou 10.376.694 votos e Flávio Bolsonaro 3.721.538. Os outros dez candidatos somavam 9.316.747 votos no 1º turno; as abstenções caíram 2.960.239, os brancos 870.302 e os nulos 950.944. O comparecimento de quem tem 70 anos ou mais subiu 7,5 pontos (de 50,9% para 58,4%), contra 0,7 a 1,6 ponto nas outras faixas (base de comparecimento por perfil do TSE).
+**O que é certo [O].** Entre os turnos, Lula ganhou 10.376.694 votos e Flávio Bolsonaro 3.721.538. Os outros dez candidatos somavam 9.316.747 votos no 1º turno; as abstenções caíram 2.960.239, os brancos 870.302 e os nulos 950.944. O comparecimento de quem tem 70 anos ou mais subiu 7,5 pontos (de 50,9% para 58,4%), contra 0,7 a 1,6 ponto nas outras faixas (totais: `secoes_turnos.parquet`, etapa 04; comparecimento por idade: relatório da etapa 09, §5).
 
-**O que é garantido [L].** Pelo menos 1,85 milhão de pessoas votaram no 1º turno e não no 2º, e pelo menos 4,82 milhões fizeram o contrário (etapa 07). Os saldos escondem, portanto, movimentos nos dois sentidos. Os limites de cada fluxo de votos são largos: os dados por seção sozinhos não identificam, por exemplo, quantos eleitores de Cury foram para Lula.
+**O que é garantido pelos dados [L].** Pelo menos 1,85 milhão de pessoas votaram no 1º turno e não no 2º, e pelo menos 4,82 milhões fizeram o contrário (etapa 07). Os saldos escondem, portanto, movimentos nos dois sentidos. Os limites de cada fluxo de votos são largos: os dados por seção sozinhos não identificam, por exemplo, quantos eleitores de Cury foram para Lula.
 
-**O que é estimado com mais robustez [E].** Em todos os modelos e cenários admissíveis:
-- Lula e Flávio receberam milhões de votos dos candidatos derrotados — Lula entre 2,7 e 3,9 milhões, Flávio entre 2,2 e 3,5 milhões no modelo selecionado (LP por UF, que erra 2,96% contra 3,51% do B0 em municípios fora do ajuste e recupera fluxos simulados com erro de 0,5% contra 4,4%).
-- Os eleitores de Caiado e de Zema foram mais para Flávio; os de Cury e de Renan, mais para Lula.
-- Brancos e nulos do 1º turno foram sobretudo para Lula (cerca de 3,6 milhões no modelo selecionado, contra 0,1 milhão para Flávio).
-- A troca direta entre os finalistas foi pequena (no máximo algumas centenas de milhares e possivelmente artefato do modelo).
+**O que aparece em todos os cenários testados [E].** Modelo selecionado: LP por UF (M3), que erra 2,96% contra 3,51% do B0 em municípios fora do ajuste e recupera fluxos simulados com erro de 0,5% contra 4,4%. Comparações geradas pelo notebook a partir de `transicao.json`:
 
-**O que depende de hipóteses [E].** Quanto dos ganhos veio de quem não tinha votado no 1º turno depende fortemente de quanto as pessoas trocaram de comportamento entre os turnos, algo que nenhum dado público mede. No ajuste principal, que fica no menor movimento admissível, Lula recebeu 3,4 milhões de abstencionistas; com persistência intermediária (θ = 10), 8,3 milhões; no máximo admissível, 17,6 milhões — e, na mesma medida, perdeu mais eleitores para a abstenção. Para Flávio, de 0,9 a 8,3 milhões. **A composição "nova mobilização × conversão" do ganho de Lula não é identificada pelos dados; o ganho líquido é.**
+- Os dois finalistas receberam votos dos candidatos derrotados: Lula de 2,69 mi a 3,93 mi, Flávio de 2,23 mi a 3,51 mi (M3 no ajuste principal e nos 5 cenários; campo `fluxos.M3` e `sensibilidade_cenarios` de `transicao.json`). No B0 projetado, 6,86 mi e 2,46 mi.
+- Eleitores de Cury: mais para **Lula** em todos os cenários testados do M3.
+- Eleitores de Renan: a direção predominante muda entre os cenários do M3.
+- Eleitores de Caiado: mais para **Flávio** em todos os cenários testados do M3 (no B0 projetado, que divide todos os derrotados na mesma proporção, mais para Lula).
+- Eleitores de Zema: mais para **Flávio** em todos os cenários testados do M3 (no B0 projetado, que divide todos os derrotados na mesma proporção, mais para Lula).
+- Brancos e nulos do 1º turno: para Lula de 1,76 mi a 3,56 mi, para Flávio de 0,02 mi a 0,12 mi (M3, todos os cenários).
+- Troca direta entre os finalistas: de 0,05 mi a 0,16 mi somando os dois sentidos — pequena, e possivelmente artefato do modelo (na simulação, o M3 criou trocas espúrias dessa ordem).
 
-**Associações territoriais [I].** Os ganhos de Flávio concentraram-se em seções mais escolarizadas (14,5% com superior completo, contra 12,5% na sua base do 1º turno) e mais velhas; os de Lula ficaram próximos da média do eleitorado. Um grupo de seções (4,4% dos aptos), em que a abstenção subiu e Flávio perdeu votos, está concentrado em seções de eleitorado jovem e menos escolarizado (12% dos aptos desse perfil contra 2% nos demais; 9% a 16% contra 1% a 3% nas reamostragens). São associações entre seções, não comportamento individual.
+**O que depende de hipóteses [E].** Quanto dos ganhos veio de quem não tinha votado no 1º turno depende fortemente de quanto as pessoas trocaram de comportamento entre os turnos, algo que nenhum dado público mede. No ajuste principal, que fica no menor movimento admissível, Lula recebeu 3,4 milhões de abstencionistas; com persistência intermediária (θ = 10), 8,3 milhões; no máximo admissível, 17,6 milhões — e, na mesma medida, perdeu mais eleitores para a abstenção. Para Flávio, de 0,9 a 8,3 milhões (`transicao.json`: `fluxos.M3` e `sensibilidade_cenarios`; tabela 3.4). **A composição "nova mobilização × conversão" do ganho de Lula não é identificada pelos dados; o ganho líquido é.**
+
+**Associações territoriais [I].** Os ganhos de Flávio concentraram-se em seções mais escolarizadas (14,5% com superior completo, contra 12,5% na sua base do 1º turno) e mais velhas; os de Lula ficaram próximos da média do eleitorado. Um grupo de seções (4,4% dos aptos), em que a abstenção subiu e Flávio perdeu votos, está concentrado em seções de eleitorado jovem e menos escolarizado (12% dos aptos desse perfil contra 2% nos demais; 9% a 16% contra 1% a 3% nas reamostragens). São associações entre seções, não comportamento individual (`relatorios/exposicao/exposicao.md` §2; `relatorios/agrupamento/agrupamento.md` §3).
 
 **Pendência central do objetivo original.** O interesse especial no campo, na agricultura familiar e nos assentamentos **não pôde ser respondido** com as bases do projeto: exige o método espacial do colega e dados territoriais (classificação rural das seções, localização de assentamentos) que não estão no projeto.
 
@@ -45,22 +49,22 @@ Totais oficiais nas seções instaladas nos dois turnos (`dados.tratados/06_linh
 - **Quem votou no 1º turno e não no 2º:** entre **1.853.910 e 25.931.252** pessoas (etapa 07, Parte A com 11 colunas; universo da origem). Quem fez o contrário: entre 4.815.118 e 28.892.460.
 - **Fluxos de votos:** limites de identificação de cada fluxo nacional (soma, nas seções, dos limites de Duncan–Davis; `dados.tratados/11_transicao/transicao.json`):
 
-| Fluxo | Limite inferior [L] | Leitura |
-|---|---:|---:|
-| Abstenção → Lula | 4.550 | **garantido > 0** |
-| Abstenção → Flávio | 230 | **garantido > 0** |
-| Cury → Lula | 0 | pode ser zero |
-| Cury → Flávio | 0 | pode ser zero |
-| Renan → Flávio | 0 | pode ser zero |
-| Renan → Lula | 0 | pode ser zero |
-| Caiado → Flávio | 1 | **garantido > 0** |
-| Caiado → Lula | 0 | pode ser zero |
-| Flávio → Lula | 28 | **garantido > 0** |
-| Lula → Flávio | 24 | **garantido > 0** |
-| Flávio → Abstenção | 1.035 | **garantido > 0** |
-| Lula → Abstenção | 2.380 | **garantido > 0** |
-| Branco → Lula | 0 | pode ser zero |
-| Nulo → Lula | 4 | **garantido > 0** |
+| Fluxo | Limite inferior [L] | Limite superior [L] | Leitura |
+|---|---:|---:|---:|
+| Abstenção → Lula | 4.550 | 32.507.332 | **garantido pelos dados: > 0** |
+| Abstenção → Flávio | 230 | 31.500.581 | **garantido pelos dados: > 0** |
+| Cury → Lula | 0 | 3.448.559 | os dados admitem zero |
+| Cury → Flávio | 0 | 3.448.457 | os dados admitem zero |
+| Renan → Flávio | 0 | 2.675.809 | os dados admitem zero |
+| Renan → Lula | 0 | 2.675.828 | os dados admitem zero |
+| Caiado → Flávio | 1 | 2.604.790 | **garantido pelos dados: > 0** |
+| Caiado → Lula | 0 | 2.605.090 | os dados admitem zero |
+| Flávio → Lula | 28 | 43.630.511 | **garantido pelos dados: > 0** |
+| Lula → Flávio | 24 | 39.531.058 | **garantido pelos dados: > 0** |
+| Flávio → Abstenção | 1.035 | 28.781.064 | **garantido pelos dados: > 0** |
+| Lula → Abstenção | 2.380 | 28.973.359 | **garantido pelos dados: > 0** |
+| Branco → Lula | 0 | 2.300.815 | os dados admitem zero |
+| Nulo → Lula | 4 | 3.674.293 | **garantido pelos dados: > 0** |
 
 ## 3. Estimativas [E]
 
@@ -105,71 +109,53 @@ Modelo selecionado pela regra definida antes: **M3 · LP por UF**.
 | Abstenção | 960.161 | 3.392.776 | 211.520 | 250.140 | 28.655.095 | 33.469.693 |
 | **Total 2º turno** | **59.826.041** | **64.256.232** | **1.430.496** | **2.723.305** | **30.509.005** | 158.745.079 |
 
-**Fluxos nacionais — B0 (regra da etapa 06; referência preditiva)** — atenção: 9 dos 50 fluxos ficam fora dos limites de identificação (ex.: abstenção → abstenção acima do máximo possível); a regra não é uma reconstrução admissível.
+**B0** — a regra proporcional da etapa 06 é usada **só como referência preditiva** (erro de 3,508%). Como matriz de fluxos ela é inadmissível (9 dos 50 fluxos ficam fora dos limites de identificação), por isso **não é publicada**; em seu lugar entra o **B0 projetado**, a matriz mais próxima da regra (deslocamento de 1.560.031 eleitores) que respeita as margens e os 50 limites:
 
 | 1º turno → 2º turno | Flávio | Lula | Branco | Nulo | Abstenção | Total 1º turno |
 |---|---:|---:|---:|---:|---:|---:|
-| Flávio | 56.104.409 | 0 | 0 | 0 | 0 | 56.104.409 |
-| Lula | 0 | 53.879.169 | 0 | 0 | 0 | 53.879.169 |
+| Flávio | 55.721.821 | 58.631 | 0 | 0 | 323.958 | 56.104.409 |
+| Lula | 56.251 | 53.820.538 | 0 | 0 | 2.380 | 53.879.169 |
 | Cury | 910.318 | 2.538.248 | 0 | 0 | 0 | 3.448.566 |
 | Renan | 706.340 | 1.969.494 | 0 | 0 | 0 | 2.675.833 |
 | Caiado | 687.681 | 1.917.469 | 0 | 0 | 0 | 2.605.151 |
 | Zema | 86.181 | 240.301 | 0 | 0 | 0 | 326.482 |
 | Outros 6 | 68.803 | 191.844 | 0 | 0 | 0 | 260.648 |
-| Branco | 229.740 | 640.586 | 1.430.496 | 0 | 0 | 2.300.821 |
-| Nulo | 251.036 | 699.966 | 0 | 2.723.305 | 0 | 3.674.307 |
-| Abstenção | 781.533 | 2.179.155 | 0 | 0 | 30.509.005 | 33.469.693 |
-| **Total 2º turno** | **59.826.041** | **64.256.232** | **1.430.496** | **2.723.305** | **30.509.005** | 158.745.079 |
-
-**B0 projetado** — a matriz mais próxima do B0 (deslocamento de 1.560.026 eleitores) que respeita as margens e os 50 limites:
-
-| 1º turno → 2º turno | Flávio | Lula | Branco | Nulo | Abstenção | Total 1º turno |
-|---|---:|---:|---:|---:|---:|---:|
-| Flávio | 55.721.822 | 58.630 | 0 | 0 | 323.958 | 56.104.409 |
-| Lula | 56.251 | 53.820.539 | 0 | 0 | 2.379 | 53.879.169 |
-| Cury | 910.318 | 2.538.248 | 0 | 0 | 0 | 3.448.566 |
-| Renan | 706.340 | 1.969.494 | 0 | 0 | 0 | 2.675.833 |
-| Caiado | 687.681 | 1.917.469 | 0 | 0 | 0 | 2.605.151 |
-| Zema | 86.181 | 240.301 | 0 | 0 | 0 | 326.482 |
-| Outros 6 | 68.803 | 191.844 | 0 | 0 | 0 | 260.648 |
-| Branco | 229.740 | 640.586 | 1.268.429 | 0 | 162.067 | 2.300.821 |
-| Nulo | 251.036 | 699.966 | 127.751 | 2.425.260 | 170.293 | 3.674.307 |
-| Abstenção | 1.107.870 | 2.179.155 | 34.316 | 298.045 | 29.850.308 | 33.469.693 |
+| Branco | 229.740 | 640.586 | 1.268.428 | 0 | 162.068 | 2.300.821 |
+| Nulo | 251.036 | 699.966 | 127.753 | 2.425.259 | 170.292 | 3.674.307 |
+| Abstenção | 1.107.871 | 2.179.155 | 34.315 | 298.046 | 29.850.307 | 33.469.693 |
 | **Total 2º turno** | **59.826.041** | **64.256.232** | **1.430.496** | **2.723.305** | **30.509.005** | 158.745.079 |
 
 ### 3.3 Fluxos-chave: limites, B0, modelo e faixa nos cenários admissíveis
 
-| Fluxo | Limites de identificação [L] | B0 [E] | B0 projetado [E] | M3 · ajuste principal [E] | M3 · θ = 10 [E] | Modelo nos cenários admissíveis [E] |
-|---|---:|---:|---:|---:|---:|---:|
-| Abstenção → Lula | 4.550 – 32.507.332 | 2.179.155 | 2.179.155 | 3.392.776 | 8.253.079 | 3.408.063 – 17.564.788 |
-| Abstenção → Flávio | 230 – 31.500.581 | 781.533 | 1.107.870 | 960.161 | 4.506.541 | 936.097 – 8.323.511 |
-| Cury → Lula | 0 – 3.448.559 | 2.538.248 | 2.538.248 | 1.764.468 | 1.761.806 | 1.671.377 – 1.837.407 |
-| Cury → Flávio | 0 – 3.448.457 | 910.318 | 910.318 | 972.703 | 783.859 | 577.948 – 934.832 |
-| Renan → Flávio | 0 – 2.675.809 | 706.340 | 706.340 | 914.382 | 724.256 | 521.629 – 977.298 |
-| Renan → Lula | 0 – 2.675.828 | 1.969.494 | 1.969.494 | 1.035.107 | 758.463 | 411.196 – 997.411 |
-| Caiado → Flávio | 1 – 2.604.790 | 687.681 | 687.681 | 1.343.397 | 956.287 | 727.922 – 1.317.659 |
-| Caiado → Lula | 0 – 2.605.090 | 1.917.469 | 1.917.469 | 873.045 | 735.049 | 406.907 – 859.227 |
-| Flávio → Lula | 28 – 43.630.511 | 0 | 58.630 | 138.841 | 80.622 | 45.872 – 157.705 |
-| Lula → Flávio | 24 – 39.531.058 | 0 | 56.251 | 783 | 1.970 | 24 – 1.970 |
-| Flávio → Abstenção | 1.035 – 28.781.064 | 0 | 323.958 | 541.034 | 3.475.992 | 466.270 – 6.832.713 |
-| Lula → Abstenção | 2.380 – 28.973.359 | 0 | 2.379 | 500.350 | 4.167.209 | 514.377 – 11.679.405 |
-| Branco → Lula | 0 – 2.300.815 | 640.586 | 640.586 | 1.443.190 | 1.072.930 | 810.466 – 1.500.501 |
-| Nulo → Lula | 4 – 3.674.293 | 699.966 | 699.966 | 2.115.401 | 1.700.303 | 934.825 – 1.996.204 |
+| Fluxo | Limites de identificação [L] | B0 projetado [E] | M3 · ajuste principal [E] | M3 · θ = 10 [E] | Modelo nos cenários admissíveis [E] |
+|---|---:|---:|---:|---:|---:|
+| Abstenção → Lula | 4.550 – 32.507.332 | 2.179.155 | 3.392.776 | 8.253.079 | 3.408.063 – 17.564.788 |
+| Abstenção → Flávio | 230 – 31.500.581 | 1.107.871 | 960.161 | 4.506.541 | 936.097 – 8.323.511 |
+| Cury → Lula | 0 – 3.448.559 | 2.538.248 | 1.764.468 | 1.761.806 | 1.671.377 – 1.837.407 |
+| Cury → Flávio | 0 – 3.448.457 | 910.318 | 972.703 | 783.859 | 577.948 – 934.832 |
+| Renan → Flávio | 0 – 2.675.809 | 706.340 | 914.382 | 724.256 | 521.629 – 977.298 |
+| Renan → Lula | 0 – 2.675.828 | 1.969.494 | 1.035.107 | 758.463 | 411.196 – 997.411 |
+| Caiado → Flávio | 1 – 2.604.790 | 687.681 | 1.343.397 | 956.287 | 727.922 – 1.317.659 |
+| Caiado → Lula | 0 – 2.605.090 | 1.917.469 | 873.045 | 735.049 | 406.907 – 859.227 |
+| Flávio → Lula | 28 – 43.630.511 | 58.631 | 138.841 | 80.622 | 45.872 – 157.705 |
+| Lula → Flávio | 24 – 39.531.058 | 56.251 | 783 | 1.970 | 24 – 1.970 |
+| Flávio → Abstenção | 1.035 – 28.781.064 | 323.958 | 541.034 | 3.475.992 | 466.270 – 6.832.713 |
+| Lula → Abstenção | 2.380 – 28.973.359 | 2.380 | 500.350 | 4.167.209 | 514.377 – 11.679.405 |
+| Branco → Lula | 0 – 2.300.815 | 640.586 | 1.443.190 | 1.072.930 | 810.466 – 1.500.501 |
+| Nulo → Lula | 4 – 3.674.293 | 699.966 | 2.115.401 | 1.700.303 | 934.825 – 1.996.204 |
 
 ### 3.4 Decomposição do ganho líquido
 
 | Candidato | Modelo / cenário | do outro finalista | de outros candidatos | de brancos e nulos | de abstencionistas | para o outro finalista | para branco/nulo | para abstenção | **Ganho líquido** |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lula | B0 | 0 | 6.857.356 | 1.340.551 | 2.179.155 | -0 | -0 | -0 | **10.377.063** |
-| Lula | B0 projetado | 58.630 | 6.857.356 | 1.340.551 | 2.179.155 | -56.251 | -0 | -2.379 | **10.377.063** |
+| Lula | B0 projetado | 58.631 | 6.857.356 | 1.340.551 | 2.179.155 | -56.251 | -0 | -2.380 | **10.377.063** |
 | Lula | M3 (ajuste principal) | 138.841 | 3.873.588 | 3.558.591 | 3.392.776 | -783 | -85.600 | -500.350 | **10.377.063** |
 | Lula | M3 · Mínimo admissível | 157.705 | 3.932.000 | 3.496.706 | 3.408.063 | -1.936 | -101.098 | -514.377 | **10.377.063** |
 | Lula | M3 · Alta persistência | 118.502 | 3.496.161 | 3.086.907 | 5.501.414 | -24 | -43.462 | -1.782.435 | **10.377.063** |
 | Lula | M3 · Persistência intermediária | 80.622 | 3.462.721 | 2.773.233 | 8.253.079 | -1.970 | -23.414 | -4.167.209 | **10.377.063** |
 | Lula | M3 · Independência condicional | 66.123 | 2.873.251 | 2.051.560 | 14.681.285 | -24 | -15.320 | -9.279.814 | **10.377.063** |
 | Lula | M3 · Máximo admissível | 45.872 | 2.689.399 | 1.764.725 | 17.564.788 | -24 | -8.293 | -11.679.405 | **10.377.063** |
-| Flávio | B0 | 0 | 2.459.323 | 480.776 | 781.533 | -0 | -0 | -0 | **3.721.632** |
-| Flávio | B0 projetado | 56.251 | 2.459.323 | 480.776 | 1.107.870 | -58.630 | -0 | -323.958 | **3.721.632** |
+| Flávio | B0 projetado | 56.251 | 2.459.323 | 480.776 | 1.107.871 | -58.631 | -0 | -323.958 | **3.721.632** |
 | Flávio | M3 (ajuste principal) | 783 | 3.513.067 | 100.879 | 960.161 | -138.841 | -173.384 | -541.034 | **3.721.632** |
 | Flávio | M3 · Mínimo admissível | 1.936 | 3.454.286 | 116.064 | 936.097 | -157.705 | -162.776 | -466.270 | **3.721.632** |
 | Flávio | M3 · Alta persistência | 24 | 3.016.850 | 61.495 | 2.387.458 | -118.502 | -118.373 | -1.507.321 | **3.721.632** |
@@ -277,37 +263,29 @@ V de Cramér: 0,193 (seções) e 0,184 (ponderado pelos aptos do 2º turno). Per
 ## 5. Sensibilidade
 
 - **Modelo:** ver a decomposição acima para B0, o modelo selecionado e o modelo em cada cenário de comparecimento.
-- **Cenário de comparecimento:** **Universos.** Os limites do 07 e os cenários do 10 contam quem votou só no 1º turno na **origem** (seção do cadastro); a matriz usa as seções do **destino**. Só os transferidos temporários podem ser contados de forma diferente: 560.236 votaram como transferidos no 1º turno e 549.184 no 2º (etapa 08). A diferença entre os dois universos no total de quem votou só no 1º turno é, portanto, de no máximo cerca de 0,56 milhão — 30% do piso e 2% do teto; o piso aplicado ao destino é uma aproximação dessa ordem.
-
-| Cenário (etapa 10) | Só 1º turno imposto | Lula: de abstencionistas | Lula: de outros candidatos | Lula: de Flávio | Lula: para abstenção | Flávio: de abstencionistas | Flávio: de outros candidatos | Flávio: de Lula | Flávio: para abstenção |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mínimo admissível | 1.853.910 | 3.408.063 | 3.932.000 | 157.705 | 514.377 | 936.097 | 3.454.286 | 1.936 | 466.270 |
-| Alta persistência | 6.113.746 | 5.501.414 | 3.496.161 | 118.502 | 1.782.435 | 2.387.458 | 3.016.850 | 24 | 1.507.321 |
-| Persistência intermediária | 11.600.325 | 8.253.079 | 3.462.721 | 80.622 | 4.167.209 | 4.506.541 | 2.770.709 | 1.970 | 3.475.992 |
-| Independência condicional | 21.338.336 | 14.681.285 | 2.873.251 | 66.123 | 9.279.814 | 6.917.810 | 2.226.039 | 24 | 5.346.625 |
-| Máximo admissível | 25.931.252 | 17.564.788 | 2.689.399 | 45.872 | 11.679.405 | 8.323.511 | 2.276.897 | 24 | 6.832.713 |
-
-Nota do ajuste final: {'M3': 'ajuste conjunto (amostra de 2.000 seções por unidade) com a restrição nacional do 07 e os limites de identificação de cada fluxo'}
+- **Cenário de comparecimento:** a tabela 3.4 mostra a decomposição do M3 com o total de quem votou só no 1º turno fixado em cada cenário admissível da etapa 10.
+- **Universos:** "votou só no 1º turno" é atributo das pessoas; no total nacional, origem (limites do 07, cenários do 10) e destino (matriz) contam as mesmas pessoas, exceto os 384 aptos fora das seções instaladas nos dois turnos — o piso e o teto valem com folga de no máximo 384 pessoas. (O relatório da etapa 11 cita um limite mais conservador, de 0,56 milhão, substituído por este.)
+- **Escala:** a matriz aplica o 1º turno de cada seção na escala dos aptos do 2º turno (× aptos2/aptos1), como na medida de erro da etapa 06. Por isso o ganho decomposto difere do observado: Lula 10.377.063 (decomposto) × 10.376.694 (observado), diferença de 369; Flávio 3.721.632 × 3.721.538, diferença de 94 — efeito das seções com aptos diferentes entre turnos (transferências temporárias).
 - **Inicialização do IPF (etapa 09):** até 23.703 pessoas no total de quem votou só no 1º turno (etapa 10); até 0,008 p.p. nos índices de exposição (etapa 12).
 
 ## 6. Conclusões robustas × dependentes de hipóteses
 
-| Candidato | Componente | Mínimo (B0 projetado e M3 em todos os cenários) | Máximo | Sinal | Magnitude depende muito da hipótese (máx./mín. > 3)? |
-|---|---:|---:|---:|---:|---:|
-| Lula | do outro finalista | 45.872 | 157.705 | positivo em todos (robusto) | **sim** |
-| Lula | de outros candidatos | 2.689.399 | 6.857.356 | positivo em todos (robusto) | não |
-| Lula | de brancos e nulos | 1.340.551 | 3.558.591 | positivo em todos (robusto) | não |
-| Lula | de abstencionistas | 2.179.155 | 17.564.788 | positivo em todos (robusto) | **sim** |
-| Lula | para o outro finalista | -56.251 | -24 | negativo em todos (robusto) | **sim** |
-| Lula | para branco ou nulo | -101.098 | -0 | zero ou negativo (não robusto) | **sim** |
-| Lula | para abstenção | -11.679.405 | -2.379 | negativo em todos (robusto) | **sim** |
-| Flávio | do outro finalista | 24 | 56.251 | positivo em todos (robusto) | **sim** |
-| Flávio | de outros candidatos | 2.226.039 | 3.513.067 | positivo em todos (robusto) | não |
-| Flávio | de brancos e nulos | 15.126 | 480.776 | positivo em todos (robusto) | **sim** |
-| Flávio | de abstencionistas | 936.097 | 8.323.511 | positivo em todos (robusto) | **sim** |
-| Flávio | para o outro finalista | -157.705 | -45.872 | negativo em todos (robusto) | **sim** |
-| Flávio | para branco ou nulo | -173.384 | -0 | zero ou negativo (não robusto) | **sim** |
-| Flávio | para abstenção | -6.832.713 | -323.958 | negativo em todos (robusto) | **sim** |
+| Candidato | Componente | O volume varia de … a … (B0 projetado e M3 em todos os cenários) | Direção | Magnitude depende muito da hipótese (maior/menor > 3)? |
+|---|---:|---:|---:|---:|
+| Lula | do outro finalista | 45.872 a 157.705 | direção aparece em todos os cenários testados | **sim** |
+| Lula | de outros candidatos | 2.689.399 a 6.857.356 | direção aparece em todos os cenários testados | não |
+| Lula | de brancos e nulos | 1.340.551 a 3.558.591 | direção aparece em todos os cenários testados | não |
+| Lula | de abstencionistas | 2.179.155 a 17.564.788 | direção aparece em todos os cenários testados | **sim** |
+| Lula | para o outro finalista | -56.251 a -24 | direção aparece em todos os cenários testados | valor próximo de zero (< 0,1 mi): não aplicável |
+| Lula | para branco ou nulo | -101.098 a -0 | pode ser zero em algum cenário testado | **sim** |
+| Lula | para abstenção | -11.679.405 a -2.380 | direção aparece em todos os cenários testados | **sim** |
+| Flávio | do outro finalista | 24 a 56.251 | direção aparece em todos os cenários testados | valor próximo de zero (< 0,1 mi): não aplicável |
+| Flávio | de outros candidatos | 2.226.039 a 3.513.067 | direção aparece em todos os cenários testados | não |
+| Flávio | de brancos e nulos | 15.126 a 480.776 | direção aparece em todos os cenários testados | **sim** |
+| Flávio | de abstencionistas | 936.097 a 8.323.511 | direção aparece em todos os cenários testados | **sim** |
+| Flávio | para o outro finalista | -157.705 a -45.872 | direção aparece em todos os cenários testados | **sim** |
+| Flávio | para branco ou nulo | -173.384 a -0 | pode ser zero em algum cenário testado | **sim** |
+| Flávio | para abstenção | -6.832.713 a -323.958 | direção aparece em todos os cenários testados | **sim** |
 
 ## 7. Limites e pendências
 
@@ -333,9 +311,9 @@ Nota do ajuste final: {'M3': 'ajuste conjunto (amostra de 2.000 seções por uni
 
 | Conferência | Itens | Diferentes | Resultado |
 |---|---:|---:|---:|
-| B0: colunas = totais oficiais do 2º turno (±1 eleitor) | 5 | 0 | OK |
-| B0: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º) | 10 | 0 | OK |
-| B0: nenhum fluxo negativo | 50 | 0 | OK |
+| B0 (regra, só para conferência de margens): colunas = totais oficiais do 2º turno (±1 eleitor) | 5 | 0 | OK |
+| B0 (regra, só para conferência de margens): linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º) | 10 | 0 | OK |
+| B0 (regra, só para conferência de margens): nenhum fluxo negativo | 50 | 0 | OK |
 | M3: colunas = totais oficiais do 2º turno (±1 eleitor) | 5 | 0 | OK |
 | M3: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º) | 10 | 0 | OK |
 | M3: nenhum fluxo negativo | 50 | 0 | OK |
@@ -355,4 +333,4 @@ Nota do ajuste final: {'M3': 'ajuste conjunto (amostra de 2.000 seções por uni
 | Máximo admissível: linhas iguais às do B0 (mesma margem do 1º turno, escala dos aptos do 2º) | 10 | 0 | OK |
 | Máximo admissível: nenhum fluxo negativo | 50 | 0 | OK |
 | B0 original: fluxos fora dos limites de identificação (regra, não reconstrução) | 50 | 9 | ATENÇÃO |
-| B0 projetado: margens exatas e 50 fluxos dentro dos limites | 1 | 0 | OK |
+| B0 projetado: margens exatas (1e-6 relativo) e 50 fluxos dentro dos limites (1e-6 eleitor) | 1 | 0 | OK |
